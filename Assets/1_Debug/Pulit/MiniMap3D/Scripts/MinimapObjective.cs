@@ -12,7 +12,11 @@ public class MinimapObjective : MonoBehaviour
 
     [Header("Configuracoes do Grupo")]
     [SerializeField] private bool objetivoAtivo = true;
+
+    [SerializeField] private bool usarCorDoMaterial = true;
     [SerializeField] private Color corObjetivo = Color.yellow;
+
+    [SerializeField] private string referenciaCorMaterial = "_CorBase";
 
     [Min(0.1f)]
     [SerializeField] private float alcanceMaximo = 50f;
@@ -26,11 +30,15 @@ public class MinimapObjective : MonoBehaviour
     [Min(0f)]
     [SerializeField] private float margemBorda = 20f;
 
+
     private class Objetivo
     {
         public Renderer renderer;
         public Image indicador;
+
+        public int propriedadeSobrescrita = -1;
     }
+
 
     private readonly List<Objetivo> objetivos =
         new List<Objetivo>();
@@ -38,10 +46,21 @@ public class MinimapObjective : MonoBehaviour
     private MaterialPropertyBlock bloco;
 
     private Color ultimaCor;
+    private bool ultimoUsarCorDoMaterial;
+    private string ultimaReferencia;
     private bool corInicializada;
 
-    private static readonly int CorID =
+    private static readonly int CorObjetivoID =
         Shader.PropertyToID("_CorObjetivo");
+
+    private static readonly int CorBaseID =
+        Shader.PropertyToID("_CorBase");
+
+    private static readonly int BaseColorID =
+        Shader.PropertyToID("_BaseColor");
+
+    private static readonly int ColorID =
+        Shader.PropertyToID("_Color");
 
 
     private void Awake()
@@ -54,14 +73,22 @@ public class MinimapObjective : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (!corInicializada || ultimaCor != corObjetivo)
+        if (!corInicializada ||
+            ultimaCor != corObjetivo ||
+            ultimoUsarCorDoMaterial != usarCorDoMaterial ||
+            ultimaReferencia != referenciaCorMaterial)
+        {
             AtualizarCor();
+        }
 
         bool grupoVisivel =
             objetivoAtivo &&
             jogador != null &&
             cameraMinimapa != null &&
             cameraMinimapa.isActiveAndEnabled;
+
+        float alcanceQuadrado =
+            alcanceMaximo * alcanceMaximo;
 
         foreach (Objetivo objetivo in objetivos)
         {
@@ -75,11 +102,12 @@ public class MinimapObjective : MonoBehaviour
                 !objetivo.renderer.gameObject.activeInHierarchy)
             {
                 objetivo.renderer.enabled = false;
+
                 OcultarIndicador(objetivo);
+
                 continue;
             }
 
-            // Posicao individual de cada mesh.
             Vector3 posicao =
                 objetivo.renderer.bounds.center;
 
@@ -87,8 +115,7 @@ public class MinimapObjective : MonoBehaviour
                 (posicao - jogador.position).sqrMagnitude;
 
             bool dentroAlcance =
-                distanciaQuadrada <=
-                alcanceMaximo * alcanceMaximo;
+                distanciaQuadrada <= alcanceQuadrado;
 
             objetivo.renderer.enabled = dentroAlcance;
 
@@ -102,6 +129,9 @@ public class MinimapObjective : MonoBehaviour
 
     public void RefreshRenderers()
     {
+        foreach (Objetivo objetivo in objetivos)
+            RestaurarCorMaterial(objetivo);
+
         LimparIndicadores();
 
         objetivos.Clear();
@@ -231,6 +261,38 @@ public class MinimapObjective : MonoBehaviour
     }
 
 
+    private int ObterPropriedadeCor(Material material)
+    {
+        if (material == null)
+            return -1;
+
+        // Prioriza a referencia definida no Inspector.
+        if (!string.IsNullOrEmpty(referenciaCorMaterial))
+        {
+            int propriedadeID =
+                Shader.PropertyToID(referenciaCorMaterial);
+
+            if (material.HasProperty(propriedadeID))
+                return propriedadeID;
+        }
+
+        // Referencias alternativas.
+        if (material.HasProperty(CorBaseID))
+            return CorBaseID;
+
+        if (material.HasProperty(CorObjetivoID))
+            return CorObjetivoID;
+
+        if (material.HasProperty(BaseColorID))
+            return BaseColorID;
+
+        if (material.HasProperty(ColorID))
+            return ColorID;
+
+        return -1;
+    }
+
+
     private void AtualizarCor()
     {
         if (bloco == null)
@@ -238,21 +300,105 @@ public class MinimapObjective : MonoBehaviour
 
         foreach (Objetivo objetivo in objetivos)
         {
+            Color corFinal = corObjetivo;
+
             if (objetivo.renderer != null)
             {
-                objetivo.renderer.GetPropertyBlock(bloco);
+                Material material =
+                    objetivo.renderer.sharedMaterial;
 
-                bloco.SetColor(CorID, corObjetivo);
+                int propriedadeID =
+                    ObterPropriedadeCor(material);
 
-                objetivo.renderer.SetPropertyBlock(bloco);
+                if (usarCorDoMaterial)
+                {
+                    RestaurarCorMaterial(objetivo);
+
+                    // Utiliza a cor configurada no material.
+                    if (propriedadeID != -1)
+                    {
+                        corFinal =
+                            material.GetColor(propriedadeID);
+                    }
+                }
+                else if (propriedadeID != -1)
+                {
+                    // Restaura uma propriedade anterior,
+                    // caso a referencia tenha sido alterada.
+                    if (objetivo.propriedadeSobrescrita != -1 &&
+                        objetivo.propriedadeSobrescrita != propriedadeID)
+                    {
+                        RestaurarCorMaterial(objetivo);
+                    }
+
+                    // Sobrescreve somente quando o modo
+                    // de cor manual estiver ativado.
+                    objetivo.renderer.GetPropertyBlock(bloco);
+
+                    bloco.SetColor(
+                        propriedadeID,
+                        corObjetivo
+                    );
+
+                    objetivo.renderer.SetPropertyBlock(bloco);
+
+                    objetivo.propriedadeSobrescrita =
+                        propriedadeID;
+                }
             }
 
             if (objetivo.indicador != null)
-                objetivo.indicador.color = corObjetivo;
+            {
+                // Mantem o indicador totalmente visivel.
+                corFinal.a = 1f;
+
+                objetivo.indicador.color = corFinal;
+            }
         }
 
         ultimaCor = corObjetivo;
+
+        ultimoUsarCorDoMaterial =
+            usarCorDoMaterial;
+
+        ultimaReferencia =
+            referenciaCorMaterial;
+
         corInicializada = true;
+    }
+
+
+    private void RestaurarCorMaterial(Objetivo objetivo)
+    {
+        if (objetivo.renderer == null ||
+            objetivo.propriedadeSobrescrita == -1)
+        {
+            return;
+        }
+
+        Material material =
+            objetivo.renderer.sharedMaterial;
+
+        int propriedadeID =
+            objetivo.propriedadeSobrescrita;
+
+        if (material != null &&
+            material.HasProperty(propriedadeID))
+        {
+            if (bloco == null)
+                bloco = new MaterialPropertyBlock();
+
+            objetivo.renderer.GetPropertyBlock(bloco);
+
+            bloco.SetColor(
+                propriedadeID,
+                material.GetColor(propriedadeID)
+            );
+
+            objetivo.renderer.SetPropertyBlock(bloco);
+        }
+
+        objetivo.propriedadeSobrescrita = -1;
     }
 
 
@@ -292,6 +438,22 @@ public class MinimapObjective : MonoBehaviour
     public void DefinirCor(Color novaCor)
     {
         corObjetivo = novaCor;
+
+        corInicializada = false;
+    }
+
+
+    public void DefinirUsarCorDoMaterial(bool usar)
+    {
+        usarCorDoMaterial = usar;
+
+        corInicializada = false;
+    }
+
+
+    public void RefreshCores()
+    {
+        corInicializada = false;
     }
 
 
@@ -318,6 +480,9 @@ public class MinimapObjective : MonoBehaviour
 
     private void OnDestroy()
     {
+        foreach (Objetivo objetivo in objetivos)
+            RestaurarCorMaterial(objetivo);
+
         LimparIndicadores();
     }
 }
