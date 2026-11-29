@@ -7,6 +7,17 @@ public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance;
     public GameObject Player;
+    public LevelManager Get()
+    {
+        if(Instance == null) return null;
+        return Instance;
+    }
+    public GameObject GetPlayer()
+    {
+        if(Instance == null) return null;
+        if(Player == null) return null;
+        return Player;
+    }
     void Awake()
     {
         if(Instance != null && Instance != this)

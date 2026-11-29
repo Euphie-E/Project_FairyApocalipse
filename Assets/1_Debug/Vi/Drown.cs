@@ -5,6 +5,9 @@ public class Drown : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        FindAnyObjectByType<PlayerDeathController>().Drown();
+        if (other.CompareTag("Player"))
+        {
+            other.GetComponent<PlayerDeathController>().Drown();
+        }
     }
 }

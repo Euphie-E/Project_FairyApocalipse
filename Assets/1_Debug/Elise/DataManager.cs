@@ -59,7 +59,7 @@ public class DataManager : MonoBehaviour
         SceneManager.activeSceneChanged += SaveGame;
         SceneManager.sceneLoaded += Run;
         add.performed += AddNewTester;
-        StartCoroutine(Cycle());
+        //StartCoroutine(Cycle());
     }
     IEnumerator Cycle()
     {
@@ -87,6 +87,7 @@ public class DataManager : MonoBehaviour
 
     void SaveData()
     {
+        return;
         playerData.Duration = (int)((Time.time - strTime)*100)/100f;
         playerData.LevelData = LevelManager.Instance?.Save();
         string json = JsonUtility.ToJson(playerDataGroup, true);
@@ -142,6 +143,7 @@ public class DataManager : MonoBehaviour
     }
     void SaveGame(Scene current, Scene Next)
     {
+        return;
         if (testing) return;
         SaveData();
         SendData();
