@@ -8,8 +8,6 @@ public class TeleportTrigger : MonoBehaviour
     [Header("Teleport")]
     public Transform teleportPoint;
 
-    public bool nitghChange = false;
-
     [Header("Fade")]
     public CanvasGroup blackScreen;
     public Image blackImage;
@@ -109,10 +107,6 @@ public class TeleportTrigger : MonoBehaviour
 
         if (deathController != null)
             deathController.ResetFallAfterTeleport();
-
-        // Altera para noite, se configurado
-        if (nitghChange)
-            SkyboxManager.Instance.SetNight();
 
         // Inicia a música do Boss, se ativada
         if (playBossMusic)
