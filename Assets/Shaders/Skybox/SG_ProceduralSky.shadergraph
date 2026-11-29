@@ -103,9 +103,6 @@
             "m_Id": "7952a9c60a1b460f8a0dd73fe0b1a782"
         },
         {
-            "m_Id": "d56abc62ad0940788b9207dc68713c3a"
-        },
-        {
             "m_Id": "e22c147e0afc481f92e99cb9c62c5bc3"
         },
         {
@@ -1082,9 +1079,6 @@
         "m_Blocks": [
             {
                 "m_Id": "b8f0e86adfce4acf9c8d1505a7f3f032"
-            },
-            {
-                "m_Id": "d56abc62ad0940788b9207dc68713c3a"
             }
         ]
     },
@@ -5910,22 +5904,6 @@
 }
 
 {
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
-    "m_ObjectId": "bd1f1516f79b42c0a927e2d8c88d6278",
-    "m_Id": 0,
-    "m_DisplayName": "Alpha",
-    "m_SlotType": 0,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "Alpha",
-    "m_StageCapability": 2,
-    "m_Value": 1.0,
-    "m_DefaultValue": 1.0,
-    "m_Labels": [],
-    "m_LiteralMode": false
-}
-
-{
     "m_SGVersion": 3,
     "m_Type": "UnityEditor.ShaderGraph.Internal.ColorShaderProperty",
     "m_ObjectId": "be171021be8f42ec87a9c34465c41d0c",
@@ -6499,40 +6477,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.BlockNode",
-    "m_ObjectId": "d56abc62ad0940788b9207dc68713c3a",
-    "m_Group": {
-        "m_Id": ""
-    },
-    "m_Name": "SurfaceDescription.Alpha",
-    "m_DrawState": {
-        "m_Expanded": true,
-        "m_Position": {
-            "serializedVersion": "2",
-            "x": 0.0,
-            "y": 0.0,
-            "width": 0.0,
-            "height": 0.0
-        }
-    },
-    "m_Slots": [
-        {
-            "m_Id": "bd1f1516f79b42c0a927e2d8c88d6278"
-        }
-    ],
-    "synonyms": [],
-    "m_Precision": 0,
-    "m_PreviewExpanded": true,
-    "m_DismissedVersion": 0,
-    "m_PreviewMode": 0,
-    "m_CustomColors": {
-        "m_SerializableColors": []
-    },
-    "m_SerializedDescriptor": "SurfaceDescription.Alpha"
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
     "m_ObjectId": "d63bfde773ec4203929ccc0deebf0bd9",
     "m_Id": 3,
@@ -6939,11 +6883,11 @@
         "m_Id": "bf97e2087ba649009767af581b99caa6"
     },
     "m_AllowMaterialOverride": false,
-    "m_SurfaceType": 1,
+    "m_SurfaceType": 0,
     "m_ZTestMode": 4,
     "m_ZWriteControl": 2,
     "m_AlphaMode": 0,
-    "m_RenderFace": 0,
+    "m_RenderFace": 1,
     "m_AlphaClip": false,
     "m_CastShadows": false,
     "m_ReceiveShadows": true,
