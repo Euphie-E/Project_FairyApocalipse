@@ -58,7 +58,7 @@ public class DataManager : MonoBehaviour
             "playerData.json"
         );
 
-        testing = ENVIRONMENT == Environment.playtest;
+        testing = true;//ENVIRONMENT == Environment.playtest;
 
         // Carrega o save uma unica vez.
         LoadGame();
@@ -84,12 +84,12 @@ public class DataManager : MonoBehaviour
             LoadSceneMode.Single
         );
 
-        SceneManager.activeSceneChanged += SaveGame;
-        SceneManager.sceneLoaded += Run;
+        //SceneManager.activeSceneChanged += SaveGame;
+        //SceneManager.sceneLoaded += Run;
 
         add.performed += AddNewTester;
 
-        StartCoroutine(Cycle());
+        //StartCoroutine(Cycle());
 
         GnomeProgress.NotifyChanged();
     }
@@ -115,7 +115,7 @@ public class DataManager : MonoBehaviour
 
     void OnApplicationQuit()
     {
-        SaveData();
+        //SaveData();
     }
 
 
@@ -166,7 +166,7 @@ public class DataManager : MonoBehaviour
     }
     void Run(Scene scene, LoadSceneMode loaded)
     {
-
+        return;
         int index = CheckSceneIDX(scene);
         dataEvents.index = index;
 
@@ -207,6 +207,7 @@ public class DataManager : MonoBehaviour
     }
     void SaveGame(Scene current, Scene Next)
     {
+        return;
         if (testing) return;
         SaveData();
         SendData();
@@ -258,6 +259,7 @@ public class DataManager : MonoBehaviour
     
     public void AddData(Data data, int value)
     {
+        return;
         switch (data)
         {
             case Data.Death:
@@ -279,6 +281,7 @@ public class DataManager : MonoBehaviour
     }
     public void AddData(Data data, float value, int pos)
     {
+        return;
         switch (data)
         {
             case Data.TimeStamp:
@@ -291,7 +294,7 @@ public class DataManager : MonoBehaviour
     }
     bool TestInit()
     {
-        return dataEvents.isInitialized;
+        return false;//dataEvents.isInitialized;
     }
     public void SetTotalCheckpoints(int size)
     {
