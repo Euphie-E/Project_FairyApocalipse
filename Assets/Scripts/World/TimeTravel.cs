@@ -213,7 +213,8 @@ public class TimeTravel : MonoBehaviour
         isTravelling = true;
         travelDurationTimer = travelDuration;
 
-        GCamarada.AudioManager.I?.UpdateMusicTimeline(true);
+        GCamarada.AudioManager.I?.PlayClip("Ambiente");
+        GCamarada.AudioManager.I?.PlayClip("Ambiente1");
 
         PlayTravelSound();
         Debug.Log("Viajei pro passado");
@@ -272,7 +273,6 @@ public class TimeTravel : MonoBehaviour
         if (!force && !CheckTravel()) return;
         isTravelling = false;
         GCamarada.AudioManager.I?.UpdateMusicTimeline(false);
-        GCamarada.AudioManager.I?.StopClip("StartTravel");
         Debug.Log("Voltei pro futuro");
 
         // Física do futuro
@@ -384,9 +384,6 @@ public class TimeTravel : MonoBehaviour
         // Reseta o shader
         if (timeTravelMaterial != null)
             timeTravelMaterial.SetFloat("_SphereRadius", 0f);
-
-        // Para o som da viagem
-        GCamarada.AudioManager.I?.StopClip("StartTravel");
 
         Debug.Log("TimeTravel resetado após respawn");
     }
