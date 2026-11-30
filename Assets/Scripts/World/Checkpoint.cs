@@ -46,6 +46,7 @@ public class Checkpoint : Savable
             return;
 
         LevelManager.Get()?.SetLastCheckpoint(index);
+        GCamarada.AudioManager.I?.PlayClip("CheckPoint");
     }
 
     // Chamado pelo LevelManager quando ativado.
