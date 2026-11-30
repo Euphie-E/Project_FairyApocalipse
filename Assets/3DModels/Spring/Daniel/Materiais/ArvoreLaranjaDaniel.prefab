@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1325341059194711791
 Transform:
   m_ObjectHideFlags: 0
@@ -82,7 +82,7 @@ VFXRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2225326227999602033}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -246,6 +246,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 08e88da98f34ebe4abc9dbe06deb8d8d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 640566390491439845}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 08e88da98f34ebe4abc9dbe06deb8d8d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4851265166917460428}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 08e88da98f34ebe4abc9dbe06deb8d8d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3054869913566202069}
   m_SourcePrefab: {fileID: 100100000, guid: 08e88da98f34ebe4abc9dbe06deb8d8d, type: 3}
 --- !u!4 &189262840373801108 stripped
 Transform:
@@ -341,3 +347,38 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.79, y: 0.23, z: 0.74}
   m_Center: {x: -0.14, y: 0.48, z: 0.13}
+--- !u!114 &4851265166917460428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 714864116708747822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e198f80e399ed4da9d82e6fd5424ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProximityVFXController
+  vfxObject: {fileID: 2225326227999602033}
+  disableDelay: 2
+--- !u!65 &3054869913566202069
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 714864116708747822}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.5851138, y: 0.7704547, z: 1.5144491}
+  m_Center: {x: -0.017558416, y: 0.33089963, z: 0.15325122}
