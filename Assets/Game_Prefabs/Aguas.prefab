@@ -373,6 +373,7 @@ GameObject:
   - component: {fileID: 7793048744573909176}
   - component: {fileID: 3828354696425178297}
   - component: {fileID: 4981761022692086053}
+  - component: {fileID: 1594275217128922178}
   m_Layer: 0
   m_Name: DrownPlane
   m_TagString: Untagged
@@ -390,7 +391,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -0.6, z: 106.6}
-  m_LocalScale: {x: 50, y: 0.01, z: 50}
+  m_LocalScale: {x: 50, y: 1, z: 50}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4140775771063262408}
@@ -469,7 +470,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
@@ -486,6 +487,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f25defaf379ac5345b98662f80012c31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Drown
+--- !u!65 &1594275217128922178
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8483079607786912803}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 13.148788, z: 10}
+  m_Center: {x: 0, y: -6.574394, z: 0}
 --- !u!1 &8752034053737542949
 GameObject:
   m_ObjectHideFlags: 0
