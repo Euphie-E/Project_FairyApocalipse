@@ -1,6 +1,9 @@
+using GCamarada;
 using System.Collections.Generic;
 using System.IO;
+using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.VFX;
 
 public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
@@ -21,6 +24,7 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
     private PlayerAnimatorController playerAnimatorController;
     public CharacterController characterController { get; private set; }
     private TimeTravel timeTravel;
+    PlayerDeathController deathController;
 
     [Header("Movement")]
     [SerializeField] private float maxSpeed = 6f;
@@ -70,6 +74,7 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
     private bool hasJumped;
 
     [Header("Dash")]
+    public bool dashAvailable = true;
     [SerializeField] private float dashDistance = 3f;
     [SerializeField] private float dashDuration = 0.18f;
     [SerializeField] private float dashCooldown = 1f;
@@ -79,6 +84,7 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
     private Vector3 dashDirection;
     private float dashTraveled;
     private float DashSpeed => dashDistance / dashDuration;
+    [SerializeField] private CinemachineCamera cinemachineCamera;
 
     private void OnEnable()
     {
@@ -95,6 +101,7 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
         playerAnimatorController = GetComponent<PlayerAnimatorController>();
         characterController = GetComponent<CharacterController>();
         timeTravel = GetComponent<TimeTravel>();
+        deathController = GetComponent<PlayerDeathController>();
     }
 
     private void Start()
@@ -102,6 +109,9 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
         wasGrounded = true;
         cameraTransform = Camera.main.transform;
         FutureCollision();
+
+        if (SceneManager.GetActiveScene().name == "01Spring")
+            DisableDash();
     }
 
     private void Update()
@@ -485,6 +495,7 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
 
     private bool StartDash()
     {
+        if (!dashAvailable) return false;
         if (!canDash) return false;
         if (!PlayerInput.Instance.dashAction.WasPressedThisFrame()) return false;
 
@@ -514,8 +525,10 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
         transform.rotation = Quaternion.LookRotation(dashDirection);
 
         playerAnimatorController.PlayDash();
-        //Trigger audio
+        GCamarada.AudioManager.I?.OnShotClip("Dash");
 
+        //Trigger audio
+        
         return true;
     }
 
@@ -672,12 +685,39 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
         verticalVelocity = 0f;
         mushroomBounceActive = false;
 
+        Vector3 difference = teleportPoint.position - transform.position;
+
         // Teleporta exatamente o PlayerCharacter
-        transform.position = teleportPoint.position;
-        transform.rotation = teleportPoint.rotation;
+        transform.SetPositionAndRotation(teleportPoint.position, teleportPoint.rotation);
 
         // Liga novamente
         characterController.enabled = true;
+        
+        cinemachineCamera.OnTargetObjectWarped(
+            cinemachineCamera.Target.TrackingTarget,
+            difference
+        );
+        ResetMotionForDeath();
+        deathController.ResetFallAfterTeleport();
+    }
+    public void TeleportToCheckpoint(int index)
+    {
+        Checkpoint checkpoint = LevelManager.Get()?.GetCheckpoint(index);
+        if(checkpoint == null)
+        {
+            Debug.Log("Checkpoint nao encontrado");
+            return;
+        }
+        TeleportTo(checkpoint.transform);
+        if (checkpoint != null)
+        {
+            checkpoint.PlayRespawnEffect();
+        }
+    }
+    public void TeleportLastCheckpoint()
+    {
+        if(LevelManager.Get() == null) return;
+        TeleportToCheckpoint(LevelManager.Get().GetLastCheckpoint().index);
     }
     private void HandleFootsteps()
     {
@@ -724,5 +764,37 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
         isGrounded = false;
         isSliding = false;
         isDashing = false;
+    }
+
+    public void EnableDash()
+    {
+        dashAvailable = true;
+    }
+
+    public void DisableDash()
+    {
+        dashAvailable = false;
+    }
+
+    public void FaceCameraDirection(bool invert = false)
+    {
+        if (cameraTransform == null)
+            return;
+
+        Vector3 forward = cameraTransform.forward;
+        forward.y = 0f;
+
+        if (forward.sqrMagnitude < 0.001f)
+            return;
+
+        forward.Normalize();
+
+        // Inverte a direção em 180 graus quando necessário
+        if (invert)
+            forward = -forward;
+
+        transform.rotation = Quaternion.LookRotation(forward);
+
+        lastFacingDirection = forward;
     }
 }

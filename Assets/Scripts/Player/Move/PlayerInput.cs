@@ -13,6 +13,7 @@ public class PlayerInput : MonoBehaviour
     [Header("Input")]
     [SerializeField] private InputActionAsset inputActions;
     InputSystem_Actions inputSystemActions;
+    PlayerMovement playerMovement;
 
     public InputActionMap playerMap { get; private set; }
     public InputAction moveAction { get; private set; }
@@ -38,7 +39,7 @@ public class PlayerInput : MonoBehaviour
     public InputAction quatro { get; private set; }
     public InputAction cinco { get; private set; }
     public InputAction test { get; private set; }
-    Vector3[] tpPositions = new Vector3[4];
+    Vector3[] tpPositions = new Vector3[7];
 
 
     private void Awake()
@@ -70,29 +71,55 @@ public class PlayerInput : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
     }
 
-    // gambiarra
+    // Cheats de desenvolvimento: segurar Enter + tecla.
     void Start()
     {
-        um.performed += ctx => TeleportToCheckpoint(0);
-        dois.performed += ctx => TeleportToCheckpoint(1);
-        tres.performed += ctx => TeleportToCheckpoint(2);
-        quatro.performed += ctx => TeleportToCheckpoint(3);
-
-        cinco.performed += ctx =>
-        {
-            if (SceneManager.GetActiveScene().buildIndex == 1) SceneManager.LoadScene(2);
-            else if (SceneManager.GetActiveScene().buildIndex == 2) SceneManager.LoadScene(1);
-        };
-
-
+        playerMovement = GetComponent<PlayerMovement>();
         moveAction.performed += CheckControl;
     }
+
+    private void Update()
+    {
+        Keyboard teclado = Keyboard.current;
+        if (teclado == null || !(teclado.enterKey.isPressed || teclado.numpadEnterKey.isPressed))
+            return;
+
+        if (teclado.digit1Key.wasPressedThisFrame) TeleportarParaCheckpoint(1);
+        else if (teclado.digit2Key.wasPressedThisFrame) TeleportarParaCheckpoint(2);
+        else if (teclado.digit3Key.wasPressedThisFrame) TeleportarParaCheckpoint(3);
+        else if (teclado.digit4Key.wasPressedThisFrame) TeleportarParaCheckpoint(4);
+        else if (teclado.digit5Key.wasPressedThisFrame) TeleportarParaCheckpoint(5);
+        else if (teclado.digit6Key.wasPressedThisFrame) TeleportarParaCheckpoint(6);
+        else if (teclado.digit7Key.wasPressedThisFrame) TeleportarParaCheckpoint(7);
+        else if (teclado.digit0Key.wasPressedThisFrame) AlternarCena();
+        else if (teclado.rKey.wasPressedThisFrame) ReiniciarCena();
+        else if (teclado.lKey.wasPressedThisFrame) DamageRandomTrash();
+    }
+
+    private void TeleportarParaCheckpoint(int checkpoint)
+    {
+        if (playerMovement != null)
+            playerMovement.TeleportToCheckpoint(checkpoint);
+    }
+
+    private void AlternarCena()
+    {
+        int cenaAtual = SceneManager.GetActiveScene().buildIndex;
+        if (cenaAtual == 1) SceneManager.LoadScene(2);
+        else if (cenaAtual == 2) SceneManager.LoadScene(1);
+    }
+
+    private void ReiniciarCena()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
     //this should not be done but the idex starts at 1
-    Dictionary<Vector3,int> tpSort = new();
+    Dictionary<Vector3, int> tpSort = new();
     public void AddCheckpoint(GameObject position, int index)
     {
-        tpSort.Add(position.transform.position + Vector3.up * 1.5f,index);
-        List<KeyValuePair<Vector3,int>> valuePairs = new();
+        tpSort.Add(position.transform.position + Vector3.up * 1.5f, index);
+        List<KeyValuePair<Vector3, int>> valuePairs = new();
         foreach (var item in tpSort)
         {
             valuePairs.Add(item);
@@ -103,10 +130,11 @@ public class PlayerInput : MonoBehaviour
         {
             tpPositions[i] = item.Key;
             i++;
-            if(i>=tpPositions.Length) break;
+            if (i >= tpPositions.Length) break;
         }
     }
-    
+
+
     private void OnEnable()
     {
         playerMap.Enable();
@@ -172,7 +200,7 @@ public class PlayerInput : MonoBehaviour
         escapeAction.Enable();
         dashAction.Enable();
         if (DataManager.Instance != null)
-            DataManager.Instance.AddData(DataManager.Data.Death,1);
+            DataManager.Instance.AddData(DataManager.Data.Death, 1);
     }
     /// <summary>
     /// Type:<br />
@@ -185,37 +213,37 @@ public class PlayerInput : MonoBehaviour
     /// </summary>
     /// <param name="action"></param>
     /// <param name="type"></param>
-    public void AddAction(Action<InputAction.CallbackContext> action,int type)
+    public void AddAction(Action<InputAction.CallbackContext> action, int type)
     {
-        if(type == 1)
+        if (type == 1)
         {
             moveAction.performed += action;
         }
-        if(type == 2)
+        if (type == 2)
         {
             jumpAction.performed += action;
         }
-        if(type == 3)
+        if (type == 3)
         {
             interactAction.performed += action;
         }
-        if(type == 4)
+        if (type == 4)
         {
             resetAction.performed += action;
         }
-        if(type == 5)
+        if (type == 5)
         {
             travelAction.performed += action;
         }
-        if(type == 6)
+        if (type == 6)
         {
             escapeAction.performed += action;
         }
-        if(type == 7)
+        if (type == 7)
         {
             test.performed += action;
         }
-        
+
     }
 
     /// <summary>
@@ -229,29 +257,29 @@ public class PlayerInput : MonoBehaviour
     /// </summary>
     /// <param name="action"></param>
     /// <param name="type"></param>
-    public void AddCancelAction(Action<InputAction.CallbackContext> action,int type)
+    public void AddCancelAction(Action<InputAction.CallbackContext> action, int type)
     {
-        if(type == 1)
+        if (type == 1)
         {
             moveAction.canceled += action;
         }
-        if(type == 2)
+        if (type == 2)
         {
             jumpAction.canceled += action;
         }
-        if(type == 3)
+        if (type == 3)
         {
             interactAction.canceled += action;
         }
-        if(type == 4)
+        if (type == 4)
         {
             resetAction.canceled += action;
         }
-        if(type == 5)
+        if (type == 5)
         {
             travelAction.canceled += action;
         }
-        if(type == 6)
+        if (type == 6)
         {
             escapeAction.canceled += action;
         }
@@ -268,33 +296,33 @@ public class PlayerInput : MonoBehaviour
     /// </summary>
     /// <param name="action"></param>
     /// <param name="type"></param>
-    public void RemoveAction(Action<InputAction.CallbackContext> action,int type)
+    public void RemoveAction(Action<InputAction.CallbackContext> action, int type)
     {
-        if(type == 1)
+        if (type == 1)
         {
             moveAction.performed -= action;
         }
-        if(type == 2)
+        if (type == 2)
         {
             jumpAction.performed -= action;
         }
-        if(type == 3)
+        if (type == 3)
         {
             interactAction.performed -= action;
         }
-        if(type == 4)
+        if (type == 4)
         {
             resetAction.performed -= action;
         }
-        if(type == 5)
+        if (type == 5)
         {
             travelAction.performed -= action;
         }
-        if(type == 6)
+        if (type == 6)
         {
             escapeAction.performed -= action;
         }
-        
+
     }
 
     /// <summary>
@@ -308,29 +336,29 @@ public class PlayerInput : MonoBehaviour
     /// </summary>
     /// <param name="action"></param>
     /// <param name="type"></param>
-    public void RemoveCancelAction(Action<InputAction.CallbackContext> action,int type)
+    public void RemoveCancelAction(Action<InputAction.CallbackContext> action, int type)
     {
-        if(type == 1)
+        if (type == 1)
         {
             moveAction.canceled -= action;
         }
-        if(type == 2)
+        if (type == 2)
         {
             jumpAction.canceled -= action;
         }
-        if(type == 3)
+        if (type == 3)
         {
             interactAction.canceled -= action;
         }
-        if(type == 4)
+        if (type == 4)
         {
             resetAction.canceled -= action;
         }
-        if(type == 5)
+        if (type == 5)
         {
             travelAction.canceled -= action;
         }
-        if(type == 6)
+        if (type == 6)
         {
             escapeAction.canceled -= action;
         }
@@ -339,7 +367,7 @@ public class PlayerInput : MonoBehaviour
     List<Action<InputType>> KeyMappingList = new();
     public void KeyMapping(Action<InputType> action)
     {
-        if(!KeyMappingList.Contains(action)) KeyMappingList.Add(action);
+        if (!KeyMappingList.Contains(action)) KeyMappingList.Add(action);
     }
     public void RemoveKeyMapping(Action<InputType> action)
     {
@@ -348,56 +376,56 @@ public class PlayerInput : MonoBehaviour
     void CheckControl(InputAction.CallbackContext ctx)
     {
         InputType resp = InputType.Keyboard;
-        if(ctx.control.device is Gamepad && Gamepad.current != null)
+        if (ctx.control.device is Gamepad && Gamepad.current != null)
         {
-            if(Gamepad.current is XInputController || Gamepad.current.layout.Contains("Xbox"))
+            if (Gamepad.current is XInputController || Gamepad.current.layout.Contains("Xbox"))
             {
                 resp = InputType.Xbox;
             }
-            if(Gamepad.current is DualShockGamepad || Gamepad.current.layout.Contains("DualShock"))
+            if (Gamepad.current is DualShockGamepad || Gamepad.current.layout.Contains("DualShock"))
             {
                 resp = InputType.PlayStation;
             }
-        } 
+        }
         foreach (var item in KeyMappingList)
         {
             item(resp);
         }
-        Debug.Log(resp.ToString());
+//        Debug.Log(resp.ToString());
     }
 
-
-    private void TeleportToCheckpoint(int index)
+    private void DamageRandomTrash()
     {
-        if (index < 0 || index >= tpPositions.Length)
-            return;
+        Trash[] trashs = FindObjectsByType<Trash>(
+            FindObjectsSortMode.None
+        );
 
-        CharacterController characterController =
-            GetComponent<CharacterController>();
+        List<Trash> available = new List<Trash>();
 
-        characterController.enabled = false;
-        transform.position = tpPositions[index];
-        characterController.enabled = true;
-
-        PlayerDeathController deathController =
-            GetComponent<PlayerDeathController>();
-
-        if (deathController != null)
-            deathController.ResetFallAfterTeleport();
-
-        Checkpoint[] checkpoints =
-            FindObjectsByType<Checkpoint>(FindObjectsSortMode.None);
-
-        foreach (Checkpoint checkpoint in checkpoints)
+        foreach (Trash trash in trashs)
         {
-            if (checkpoint != null &&
-                Vector3.Distance(
-                    checkpoint.transform.position + Vector3.up * 1.5f,
-                    tpPositions[index]) < 0.1f)
+            if (trash != null && trash.IsAlive)
             {
-                checkpoint.PlayRespawnEffect();
-                break;
+                available.Add(trash);
             }
         }
+
+        if (available.Count == 0)
+        {
+            Debug.Log("[DEBUG] Todas as Trashs foram destruídas!");
+            return;
+        }
+
+        int randomIndex = UnityEngine.Random.Range(
+            0, available.Count
+        );
+
+        Trash selected = available[randomIndex];
+
+        selected.TakeDamage();
+
+        Debug.Log(
+            $"[DEBUG] Dano aplicado em: {selected.gameObject.name}"
+        );
     }
-    }
+}

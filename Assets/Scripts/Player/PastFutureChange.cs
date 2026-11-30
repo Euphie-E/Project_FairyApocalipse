@@ -8,10 +8,12 @@ public class PastFutureChange : Interactable
     [SerializeField] GameObject[] pastChangedObject;
     [SerializeField] GameObject[] futureObject;
     [SerializeField] GameObject[] futureChangedObject;
-    [SerializeField] private bool isChanged = false;
+    [SerializeField] public bool isChanged = false;
+    public bool planted;
 
     [SerializeField] private bool interactInFuture = false;
     [SerializeField] private bool isReversible = false;
+    [SerializeField] private bool isFinal = false;
     [SerializeField] private List<Seed> seeds;
     [SerializeField] private Seed plantedSeed = null;
     [SerializeField] private int id = -1;
@@ -23,21 +25,27 @@ public class PastFutureChange : Interactable
         ActiveAll(pastObject);
         ActiveAll(futureObject);
         saveData = new Save(Types.PastFutureChange,id);
-        LevelManager.Instance?.Add(this);
+        LevelManager.Get()?.Add(this);
+        planted = false;
     }
 
     protected override void Interact(InteractController player, GameObject attach)
     {
-        Debug.Log("interagi");
-        Debug.Log("Check seed:" + CheckSeed());
-        Debug.Log("is changed:" + isChanged);
-        if (player.GetComponent<TimeTravel>().isTravelling ^ interactInFuture && (CheckSeed() ^ isChanged)) // se for pra funcionar no passado funciona no passado, se for pra funcionar no futuro funciona no futuro
+        TimeTravel timeTravel = player.GetComponent<TimeTravel>();
+
+        if (timeTravel.isTravelling ^ interactInFuture &&
+            (CheckSeed() ^ isChanged))
         {
             Change();
+
+            if (isChanged && timeTravel.isTravelling)
+            {
+                timeTravel.ForceReturnToFuture();
+            }
         }
     }
 
-    private bool CheckSeed()
+    public bool CheckSeed()
     {
         if (seeds.Contains(PlayerPocket.Instance.seed))
         {
@@ -61,7 +69,14 @@ public class PastFutureChange : Interactable
                 plantedSeed = PlayerPocket.Instance.UseSeed();
             }
 
+            planted = true;
+            Debug.Log(planted);
             isChanged = !isChanged;
+
+            if (isFinal)
+            {
+                TransitionController.instance.NextLevel();
+            }
 
             DisableAll(pastObject);
             DisableAll(futureObject);
@@ -106,7 +121,7 @@ public class PastFutureChange : Interactable
         int b = saveData.Get("isChanged");
         if(b == 1) {
             isChanged = true;
-            plantedSeed = LevelManager.Instance?.GetSeed(saveData.Get("seedID"));
+            plantedSeed = LevelManager.Get()?.GetSeed(saveData.Get("seedID"));
             DisableAll(pastObject);
             DisableAll(futureObject);
             ActiveAll(pastChangedObject);
