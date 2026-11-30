@@ -1370,9 +1370,9 @@ ParticleSystem:
   UVModule:
     serializedVersion: 2
     enabled: 1
-    mode: 0
-    timeMode: 0
-    fps: 30
+    mode: 1
+    timeMode: 2
+    fps: 16
     frameOverTime:
       serializedVersion: 2
       minMaxState: 1
@@ -1428,8 +1428,8 @@ ParticleSystem:
         m_RotationOrder: 4
     startFrame:
       serializedVersion: 2
-      minMaxState: 0
-      scalar: 0
+      minMaxState: 3
+      scalar: 0.9999
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -1488,7 +1488,7 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 0}
+    - sprite: {fileID: 571271834, guid: ce41b02f81db6504a8629d7a29391da1, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:
@@ -4783,7 +4783,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: fdaf30074cf4a8843b8988a5ad0c2af5, type: 2}
+  - {fileID: 2100000, guid: 5e514e84426e7554ab392758fb38f2a3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4820,7 +4820,7 @@ ParticleSystemRenderer:
   m_RenderAlignment: 1
   m_Pivot: {x: 0, y: 0, z: 0}
   m_Flip: {x: 0, y: 0, z: 0}
-  m_EnableGPUInstancing: 1
+  m_EnableGPUInstancing: 0
   m_ApplyActiveColorSpace: 1
   m_AllowRoll: 1
   m_FreeformStretching: 0
@@ -4854,8 +4854,8 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 65
-  maxAnimals: 30
-  groupSize: 8
+  maxAnimals: 40
+  groupSize: 4
   groupRadius: 2.5
   spawnInterval: 1
   minSpawnDistance: 15
@@ -4864,23 +4864,66 @@ MonoBehaviour:
   spawnOutsideView: 1
   despawnOutsideView: 1
   visibilityPadding: 0.5
-  spawnAttempts: 8
-  walkSpeed: 0.4
-  fleeSpeed: 2.5
-  fleeRadius: 8.29
-  wanderSpeed: 0.3
+  spawnAttempts: 12
+  smartDirectionalSpawn: 1
+  directionReference: {fileID: 0}
+  useMovementDirection: 1
+  minMovementSpeed: 0.15
+  frontSpawnProbability: 0.8
+  frontSpawnAngle: 160
+  rearMaxSpawnDistance: 18
+  rearDespawnDistance: 25
+  checkOcclusion: 1
+  occlusionMask:
+    serializedVersion: 2
+    m_Bits: 65
+  occlusionSafetyMargin: 0.15
+  useTwoOcclusionSamples: 1
+  recycleHiddenAnimals: 1
+  rearRecycleDistance: 14
+  rearRetention: 0.3
+  maxRearSpawnFraction: 0.35
+  hardDespawnDistance: 0
+  walkSpeed: 0.35
+  fleeSpeed: 2.2
+  fleeRadius: 7
+  wanderSpeed: 5
+  turnSpeed: 540
   rayHeight: 3
   rayDistance: 8
   surfaceOffset: 0.015
   maxSlope: 55
   maxStepHeight: 0.25
+  checkMovementObstacles: 0
+  obstacleProbeHeight: 0.035
   alignToSurface: 1
   rotationOffset: {x: 0, y: 0, z: 0}
-  sizeRange: {x: 0.15, y: 0.25}
-  showGizmos: 0
+  sizeRange: {x: 0.1, y: 0.3}
+  nearGroundInterval: 0.08
+  farGroundInterval: 0.2
+  nearGroundDistance: 8
+  maxGroundChecksPerFrame: 12
+  populationCheckInterval: 0.25
+  maxSpawnCandidatesPerTick: 24
+  maxSpawnOcclusionRaysPerTick: 24
+  maxPopulationOcclusionRaysPerTick: 16
+  showGizmos: 1
+  showSpawnPoints: 1
   activeAnimals: 0
   visibleAnimals: 0
   hiddenAnimals: 0
+  frontAnimals: 0
+  rearAnimals: 0
+  recyclableAnimals: 0
+  recycledTotal: 0
+  despawnedTotal: 0
+  spawnedTotal: 0
+  groundRaysLastFrame: 0
+  obstacleRaysLastFrame: 0
+  spawnGroundRaysLastTick: 0
+  spawnOcclusionRaysLastTick: 0
+  populationOcclusionRaysLastTick: 0
+  spawnCandidatesLastTick: 0
 --- !u!1 &549362473499732381
 GameObject:
   m_ObjectHideFlags: 0
@@ -6437,7 +6480,7 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 0}
+    - sprite: {fileID: 1321189079, guid: ce41b02f81db6504a8629d7a29391da1, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:
@@ -9811,6 +9854,39 @@ MonoBehaviour:
   despawnOutsideView: 1
   visibilityPadding: 3
   spawnAttempts: 12
+  allowVisibleFrontBeyond: 0
+  smartDirectionalSpawn: 1
+  directionReference: {fileID: 0}
+  useMovementDirection: 1
+  minMovementSpeed: 0.15
+  frontSpawnProbability: 0.85
+  frontSpawnAngle: 160
+  rearMaxSpawnDistance: 45
+  rearDespawnDistance: 65
+  checkOcclusion: 1
+  occlusionMask:
+    serializedVersion: 2
+    m_Bits: 129
+  occlusionSafetyMargin: 0.15
+  useTwoOcclusionSamples: 1
+  checkSpawnOverlap: 1
+  spawnObstacleMask:
+    serializedVersion: 2
+    m_Bits: 129
+  spawnClearance: 1.2
+  useGroundHeightAtSpawn: 0
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 129
+  groundProbeAbovePlayer: 10
+  groundProbeBelowPlayer: 30
+  requireGroundAtSpawn: 0
+  recycleHiddenAnimals: 1
+  rearRecycleDistance: 40
+  rearRetention: 0.25
+  maxRearSpawnFraction: 0.25
+  hardDespawnDistance: 0
+  verticalDespawnDistance: 60
   minHeight: 20
   maxHeight: 50
   heightVariation: 2
@@ -9822,6 +9898,7 @@ MonoBehaviour:
   verticalStrength: 0.5
   cohesion: 0.7
   preferredGroupRadius: 7
+  formationSpread: 0.8
   fleeFromPlayer: 0
   fleeRadius: 8
   fleeSpeed: 8
@@ -9830,11 +9907,32 @@ MonoBehaviour:
   pulseEnabled: 0
   pulseSpeed: 0
   minBrightness: 1
+  staggerUpdates: 1
+  steeringInterval: 0.1
+  populationCheckInterval: 0.5
+  maxSpawnCandidatesPerTick: 24
+  maxSpawnOcclusionRaysPerTick: 24
+  maxPopulationOcclusionRaysPerTick: 8
+  maxSpawnOverlapChecksPerTick: 16
+  maxSpawnGroundRaysPerTick: 4
   showGizmos: 0
+  showSpawnPoints: 0
   activeAnimals: 0
   activeGroups: 0
   visibleAnimals: 0
   hiddenAnimals: 0
+  frontAnimals: 0
+  rearAnimals: 0
+  recyclableAnimals: 0
+  recycledTotal: 0
+  despawnedTotal: 0
+  spawnedTotal: 0
+  spawnCandidatesLastTick: 0
+  spawnOcclusionRaysLastTick: 0
+  populationOcclusionRaysLastTick: 0
+  spawnOverlapChecksLastTick: 0
+  spawnGroundRaysLastTick: 0
+  blockedSpawnPointsLastTick: 0
 --- !u!1 &7201631368088062317
 GameObject:
   m_ObjectHideFlags: 0
@@ -10059,7 +10157,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 1, g: 1, b: 1, a: 1}
+      maxColor: {r: 0.18867922, g: 0.18867922, b: 0.18867922, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -11323,7 +11421,8 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 0}
+    - sprite: {fileID: 1131072404, guid: ce41b02f81db6504a8629d7a29391da1, type: 3}
+    - sprite: {fileID: 1687710082, guid: ce41b02f81db6504a8629d7a29391da1, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:
@@ -14696,7 +14795,40 @@ MonoBehaviour:
   spawnOutsideView: 1
   despawnOutsideView: 1
   visibilityPadding: 0.5
-  spawnAttempts: 8
+  spawnAttempts: 12
+  allowVisibleFrontBeyond: 0
+  smartDirectionalSpawn: 1
+  directionReference: {fileID: 0}
+  useMovementDirection: 1
+  minMovementSpeed: 0.15
+  frontSpawnProbability: 0.8
+  frontSpawnAngle: 160
+  rearMaxSpawnDistance: 12
+  rearDespawnDistance: 25
+  checkOcclusion: 1
+  occlusionMask:
+    serializedVersion: 2
+    m_Bits: 65
+  occlusionSafetyMargin: 0.15
+  useTwoOcclusionSamples: 1
+  checkSpawnOverlap: 1
+  spawnObstacleMask:
+    serializedVersion: 2
+    m_Bits: 65
+  spawnClearance: 0.05
+  useGroundHeightAtSpawn: 1
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 65
+  groundProbeAbovePlayer: 5
+  groundProbeBelowPlayer: 15
+  requireGroundAtSpawn: 1
+  recycleHiddenAnimals: 1
+  rearRecycleDistance: 10
+  rearRetention: 0.3
+  maxRearSpawnFraction: 0.35
+  hardDespawnDistance: 0
+  verticalDespawnDistance: 20
   minHeight: 1
   maxHeight: 2.5
   heightVariation: 0.5
@@ -14708,6 +14840,7 @@ MonoBehaviour:
   verticalStrength: 2.5
   cohesion: 0.6
   preferredGroupRadius: 1.5
+  formationSpread: 0.65
   fleeFromPlayer: 1
   fleeRadius: 2
   fleeSpeed: 3.5
@@ -14716,11 +14849,32 @@ MonoBehaviour:
   pulseEnabled: 0
   pulseSpeed: 0
   minBrightness: 1
+  staggerUpdates: 1
+  steeringInterval: 0.033
+  populationCheckInterval: 0.25
+  maxSpawnCandidatesPerTick: 24
+  maxSpawnOcclusionRaysPerTick: 24
+  maxPopulationOcclusionRaysPerTick: 12
+  maxSpawnOverlapChecksPerTick: 16
+  maxSpawnGroundRaysPerTick: 6
   showGizmos: 1
+  showSpawnPoints: 0
   activeAnimals: 0
   activeGroups: 0
   visibleAnimals: 0
   hiddenAnimals: 0
+  frontAnimals: 0
+  rearAnimals: 0
+  recyclableAnimals: 0
+  recycledTotal: 0
+  despawnedTotal: 0
+  spawnedTotal: 0
+  spawnCandidatesLastTick: 0
+  spawnOcclusionRaysLastTick: 0
+  populationOcclusionRaysLastTick: 0
+  spawnOverlapChecksLastTick: 0
+  spawnGroundRaysLastTick: 0
+  blockedSpawnPointsLastTick: 0
 --- !u!1 &8796361701447231537
 GameObject:
   m_ObjectHideFlags: 0
@@ -14945,7 +15099,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 1, g: 1, b: 1, a: 1}
+      maxColor: {r: 0.8867924, g: 0.8721823, b: 0.09620863, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -16209,7 +16363,8 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 0}
+    - sprite: {fileID: 1131072404, guid: ce41b02f81db6504a8629d7a29391da1, type: 3}
+    - sprite: {fileID: 1687710082, guid: ce41b02f81db6504a8629d7a29391da1, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:
@@ -19578,11 +19733,44 @@ MonoBehaviour:
   spawnInterval: 1
   minSpawnDistance: 10
   maxSpawnDistance: 25
-  despawnDistance: 35
+  despawnDistance: 40
   spawnOutsideView: 1
   despawnOutsideView: 1
   visibilityPadding: 0.5
-  spawnAttempts: 8
+  spawnAttempts: 12
+  allowVisibleFrontBeyond: 0
+  smartDirectionalSpawn: 1
+  directionReference: {fileID: 0}
+  useMovementDirection: 1
+  minMovementSpeed: 0.15
+  frontSpawnProbability: 0.85
+  frontSpawnAngle: 160
+  rearMaxSpawnDistance: 16
+  rearDespawnDistance: 26
+  checkOcclusion: 1
+  occlusionMask:
+    serializedVersion: 2
+    m_Bits: 129
+  occlusionSafetyMargin: 0.15
+  useTwoOcclusionSamples: 1
+  checkSpawnOverlap: 1
+  spawnObstacleMask:
+    serializedVersion: 2
+    m_Bits: 0
+  spawnClearance: 0.2
+  useGroundHeightAtSpawn: 1
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 129
+  groundProbeAbovePlayer: 5
+  groundProbeBelowPlayer: 15
+  requireGroundAtSpawn: 1
+  recycleHiddenAnimals: 1
+  rearRecycleDistance: 12
+  rearRetention: 0.3
+  maxRearSpawnFraction: 0.3
+  hardDespawnDistance: 0
+  verticalDespawnDistance: 20
   minHeight: 1
   maxHeight: 3.5
   heightVariation: 1.2
@@ -19594,6 +19782,7 @@ MonoBehaviour:
   verticalStrength: 1.2
   cohesion: 0.2
   preferredGroupRadius: 4
+  formationSpread: 0.9
   fleeFromPlayer: 1
   fleeRadius: 2.5
   fleeSpeed: 2.5
@@ -19602,11 +19791,32 @@ MonoBehaviour:
   pulseEnabled: 0
   pulseSpeed: 0
   minBrightness: 1
+  staggerUpdates: 1
+  steeringInterval: 0.05
+  populationCheckInterval: 0.25
+  maxSpawnCandidatesPerTick: 24
+  maxSpawnOcclusionRaysPerTick: 24
+  maxPopulationOcclusionRaysPerTick: 12
+  maxSpawnOverlapChecksPerTick: 16
+  maxSpawnGroundRaysPerTick: 6
   showGizmos: 1
+  showSpawnPoints: 0
   activeAnimals: 0
   activeGroups: 0
   visibleAnimals: 0
   hiddenAnimals: 0
+  frontAnimals: 0
+  rearAnimals: 0
+  recyclableAnimals: 0
+  recycledTotal: 0
+  despawnedTotal: 0
+  spawnedTotal: 0
+  spawnCandidatesLastTick: 0
+  spawnOcclusionRaysLastTick: 0
+  populationOcclusionRaysLastTick: 0
+  spawnOverlapChecksLastTick: 0
+  spawnGroundRaysLastTick: 0
+  blockedSpawnPointsLastTick: 0
 --- !u!1 &9173282757137407533
 GameObject:
   m_ObjectHideFlags: 0
@@ -21095,7 +21305,8 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: 0}
+    - sprite: {fileID: 1131072404, guid: ce41b02f81db6504a8629d7a29391da1, type: 3}
+    - sprite: {fileID: 1687710082, guid: ce41b02f81db6504a8629d7a29391da1, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:
@@ -24464,11 +24675,44 @@ MonoBehaviour:
   spawnInterval: 1
   minSpawnDistance: 6
   maxSpawnDistance: 20
-  despawnDistance: 251
+  despawnDistance: 35
   spawnOutsideView: 1
   despawnOutsideView: 1
   visibilityPadding: 0.5
-  spawnAttempts: 8
+  spawnAttempts: 12
+  allowVisibleFrontBeyond: 0
+  smartDirectionalSpawn: 1
+  directionReference: {fileID: 0}
+  useMovementDirection: 1
+  minMovementSpeed: 0.15
+  frontSpawnProbability: 0.8
+  frontSpawnAngle: 160
+  rearMaxSpawnDistance: 12
+  rearDespawnDistance: 21
+  checkOcclusion: 1
+  occlusionMask:
+    serializedVersion: 2
+    m_Bits: 129
+  occlusionSafetyMargin: 0.15
+  useTwoOcclusionSamples: 1
+  checkSpawnOverlap: 1
+  spawnObstacleMask:
+    serializedVersion: 2
+    m_Bits: 129
+  spawnClearance: 0.1
+  useGroundHeightAtSpawn: 1
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 129
+  groundProbeAbovePlayer: 5
+  groundProbeBelowPlayer: 15
+  requireGroundAtSpawn: 1
+  recycleHiddenAnimals: 1
+  rearRecycleDistance: 10
+  rearRetention: 0.35
+  maxRearSpawnFraction: 0.35
+  hardDespawnDistance: 0
+  verticalDespawnDistance: 20
   minHeight: 1
   maxHeight: 3.5
   heightVariation: 0.6
@@ -24480,16 +24724,38 @@ MonoBehaviour:
   verticalStrength: 0.8
   cohesion: 0.3
   preferredGroupRadius: 3
+  formationSpread: 0.8
   fleeFromPlayer: 0
   fleeRadius: 2
   fleeSpeed: 1
   sizeRange: {x: 0.08, y: 0.15}
-  baseColor: {r: 1, g: 1, b: 1, a: 1}
-  pulseEnabled: 0
-  pulseSpeed: 0.7
+  baseColor: {r: 0.5228165, g: 0.9811321, b: 0.2082592, a: 1}
+  pulseEnabled: 1
+  pulseSpeed: 0.3
   minBrightness: 0.15
+  staggerUpdates: 1
+  steeringInterval: 0.1
+  populationCheckInterval: 0.3
+  maxSpawnCandidatesPerTick: 32
+  maxSpawnOcclusionRaysPerTick: 24
+  maxPopulationOcclusionRaysPerTick: 12
+  maxSpawnOverlapChecksPerTick: 20
+  maxSpawnGroundRaysPerTick: 6
   showGizmos: 1
+  showSpawnPoints: 0
   activeAnimals: 0
   activeGroups: 0
   visibleAnimals: 0
   hiddenAnimals: 0
+  frontAnimals: 0
+  rearAnimals: 0
+  recyclableAnimals: 0
+  recycledTotal: 0
+  despawnedTotal: 0
+  spawnedTotal: 0
+  spawnCandidatesLastTick: 0
+  spawnOcclusionRaysLastTick: 0
+  populationOcclusionRaysLastTick: 0
+  spawnOverlapChecksLastTick: 0
+  spawnGroundRaysLastTick: 0
+  blockedSpawnPointsLastTick: 0
