@@ -1,10 +1,11 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using static Unity.Collections.Unicode;
 
 public class TransitionController : MonoBehaviour
 {
-    public static TransitionController instance;
+    private static TransitionController instance;
     [SerializeField] Animator transition;
     void Start()
     {
@@ -17,20 +18,8 @@ public class TransitionController : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        Time.timeScale = 1f;
         SceneManager.sceneLoaded += End;
     }
-
-    void Awake()
-    {
-        Time.timeScale = 1f;
-        if(SceneManager.GetActiveScene().buildIndex == 0)
-        {
-            Cursor.visible= true;
-            Cursor.lockState = CursorLockMode.None;
-        }
-    }
-
     void End(Scene scene, LoadSceneMode loaded){
         if(SceneManager.GetActiveScene().buildIndex == 0)
         {
@@ -51,20 +40,6 @@ public class TransitionController : MonoBehaviour
         yield return new WaitForSeconds(1);
         SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex + 1);
         //transition.SetTrigger("Start");
-    }
-
-    public int scene;
-    public void Epside(int scene)
-    {
-        StartCoroutine(LoadEpsiode(scene));
-    }
-
-    IEnumerator LoadEpsiode(int index)
-    {
-        transition.SetTrigger("End");
-        yield return new WaitForSeconds(1);
-        SceneManager.LoadSceneAsync(index);
-        transition.SetTrigger("Start");
     }
 
     public void Quit()

@@ -22,16 +22,7 @@ public class PlayerAnimatorController : MonoBehaviour
 
         //else if (swing.enabled) UpdateSwingAnimation();
 
-        float speed;
-        if (movement.enabled == true)
-        {
-            speed = movement.horizontalVelocity.magnitude;
-        }   
-        else
-        {
-            speed = 0;
-        }
-
+        float speed = movement.horizontalVelocity.magnitude;
         bool isGrounded = movement.animatorGrounded;
         bool isSwinging = swing.isSwinging;
         float swingDir = swing.swingDir;

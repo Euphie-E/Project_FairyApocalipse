@@ -11,11 +11,10 @@ public class TongueTip : MonoBehaviour
             other.GetComponent<PlayerDeathController>().Pull(tongue.transform.position);
         }
 
-        else if (other.CompareTag("Weak Spot"))
+        /* else if (other.CompareTag("Trash"))
         {
-            Debug.Log("Entrou");
-            other.GetComponent<WeakSpot>().TakeDamage();
-        }
+            other.GetComponent<Trash>().BringDown();
+        } */
 
         tongue.OnCollision();
     }

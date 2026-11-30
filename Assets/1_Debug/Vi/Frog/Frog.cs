@@ -8,11 +8,10 @@ public class Frog : MonoBehaviour
     public Transform player;
     private Vector3 target;
 
-    [Header("Tongue Attack")]
+    //[Header("Tongue Attack")]
     public TongueController tongue;
 
-    [Header("Cry Attack")]
-    public EartquakeController cry;
+    //[Header("Cry Attack")]
 
     void Start()
     {

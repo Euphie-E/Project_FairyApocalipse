@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -11,8 +10,6 @@ public class TimeTravel : MonoBehaviour
     private InputActionMap playerMap;
     private InputAction resetAction;
     private InputAction travelAction; */
-
-
 
     [Header("Layers")]
     private int playerLayer;
@@ -35,33 +32,16 @@ public class TimeTravel : MonoBehaviour
     [Header("Cameras")]
     [SerializeField] private Camera playerCamera;
     [SerializeField] private Camera pastCamera;
-
-    [Header("Minimapa")]
-    [SerializeField] private MinimapController minimapController;
-
+    
     [Header("Time Shader")]
     [SerializeField] private Material timeTravelMaterial;
     [SerializeField] private Transform timeDomeTransform;
 
     [Header("Time Dome")]
     [SerializeField] private MeshRenderer timeDome;
-    [Header("Sphere Size")]
-    [SerializeField] private float sphereRadius = 2.5f;
-    [SerializeField] private float minSphereRadius = 1f;
-    [SerializeField] private float maxSphereRadius = 5f;
-    [SerializeField] private float scrollSensitivity = 1f;
-    [Header("Fada")]
-    [SerializeField] public bool hasFairy = false;
 
-    public bool HasFairy => hasFairy;
-
-    public bool TravelBlocked;//{ get; private set; }
+    public bool TravelBlocked ;//{ get; private set; }
     PlayerSwingController psc;
-
-    [Header("Time Travel Audio")]
-    [SerializeField] private AudioSource travelAudioSource;
-    [SerializeField] private float travelSoundDuration = 3f;
-
 
     public void SetTravelBlocked(bool blocked)
     {
@@ -91,8 +71,8 @@ public class TimeTravel : MonoBehaviour
     private void Start()
     {
         // Inputs
-        // PlayerInput.Instance.AddAction(HandleReset,4);
-        PlayerInput.Instance.AddAction(StartTravel, 5);
+        PlayerInput.Instance.AddAction(HandleReset,4);
+        PlayerInput.Instance.AddAction(StartTravel,5);
 
 
         // Estado físico inicial: FUTURO
@@ -106,14 +86,11 @@ public class TimeTravel : MonoBehaviour
 
         // Past Camera só será usada durante a habilidade.
         pastCamera.enabled = false;
-
+        
         // Dome começa desligado.
         //timeDome.enabled = false;
 
         psc = GetComponent<PlayerSwingController>();
-
-        // O jogador inicia no futuro.
-        SincronizarMinimapa(false);
     }
 
     /* private void OnEnable()
@@ -128,8 +105,8 @@ public class TimeTravel : MonoBehaviour
 
     private void Update()
     {
+        //HandleReset();
         HandleTravel();
-        HandleSphereSize();
         UpdateTimeShader();
     }
 
@@ -137,7 +114,7 @@ public class TimeTravel : MonoBehaviour
     {
         //if (resetAction.WasPressedThisFrame())
         //{
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         //}
     }
 
@@ -173,39 +150,14 @@ public class TimeTravel : MonoBehaviour
         //}
     }
 
-    IEnumerator Blinking()
-    {
-        TravelBlocked = true;
-        yield return new WaitForSeconds(0.3f);
-        TravelBlocked = false;
-        yield return new WaitForSeconds(0.3f);
-        TravelBlocked = true;
-        yield return new WaitForSeconds(0.3f);
-        TravelBlocked = false;
-        yield return new WaitForSeconds(0.3f);
-        blink = null;
-    }
-    Coroutine blink = null;
     private void StartTravel(InputAction.CallbackContext ctx)
     {
         if (!ctx.performed) return;
-
-        // Não permite viajar sem ter coletado a fada
-        if (!hasFairy && !isTravelling)
-        {
-            Debug.Log("Você precisa coletar a fada para viajar no tempo.");
-            return;
-        }
-
         if (onCooldown) return;
-        if (!CheckTravel())
-        {
-            blink ??= StartCoroutine(Blinking());
-            return;
-        }
+        if (!CheckTravel()) return;
         if (TravelBlocked)
             return;
-        if (isTravelling)
+        if (isTravelling) 
         {
             EndTravel();
             return;
@@ -213,65 +165,28 @@ public class TimeTravel : MonoBehaviour
         isTravelling = true;
         travelDurationTimer = travelDuration;
 
-        GCamarada.AudioManager.I?.UpdateMusicTimeline(true);
-
-        PlayTravelSound();
+        GCamarada.AudioManager.I?.PlayClip("StartTravel", true);
         Debug.Log("Viajei pro passado");
 
         // Física do passado
         Physics.IgnoreLayerCollision(playerLayer, futureLayer, true);
         Physics.IgnoreLayerCollision(playerLayer, pastLayer, false);
-        PlayerStateController.Instance.ActivatePastLayer();
-        notPlayer = 1 << futureLayer;
-        realPlayer = 1 << pastLayer;
+        PlayerStateController.Instance.ActivatePastLayer();     
+        notPlayer = 1 << futureLayer; 
+        realPlayer = 1 << pastLayer;  
 
         // Visual do passado
         pastCamera.enabled = true;
-        SincronizarMinimapa(true);
         //timeDome.enabled = true;
         if (DataManager.Instance != null)
-            DataManager.Instance.AddData(DataManager.Data.TimeTravel, 1);
-    }
-    private void OnDisable()
-    {
-        StopTravelSound();
-    }
-    private void PlayTravelSound()
-    {
-        if (travelAudioSource == null) return;
-
-        travelAudioSource.Stop();
-        travelAudioSource.loop = false;
-        travelAudioSource.time = 0f;
-
-        travelAudioSource.Play();
-
-        travelAudioSource.SetScheduledEndTime(
-            AudioSettings.dspTime + travelSoundDuration
-        );
-    }
-
-    private void StopTravelSound()
-    {
-        if (travelAudioSource == null) return;
-
-        travelAudioSource.Stop();
-    }
-
-    public void CollectFairy()
-    {
-        if (hasFairy) return;
-
-        hasFairy = true;
-
-        Debug.Log("Fada coletada! Viagem temporal liberada.");
+            DataManager.Instance.AddData(DataManager.Data.TimeTravel,1);
     }
 
     private void EndTravel(bool force = false)
     {
-        if (!force && !CheckTravel()) return;
+        if(!force && !CheckTravel()) return;
         isTravelling = false;
-        GCamarada.AudioManager.I?.UpdateMusicTimeline(false);
+
         GCamarada.AudioManager.I?.StopClip("StartTravel");
         Debug.Log("Voltei pro futuro");
 
@@ -284,19 +199,12 @@ public class TimeTravel : MonoBehaviour
 
         // Visual do passado desligado
         pastCamera.enabled = false;
-        SincronizarMinimapa(false);
         //timeDome.enabled = false;
-
+       
 
         // Cooldown
         onCooldown = true;
         cooldownTimer = cooldown;
-    }
-
-    private void SincronizarMinimapa(bool noPassado)
-    {
-        if (minimapController != null)
-            minimapController.DefinirLinhaTemporal(noPassado);
     }
 
     private void SetMainCameraToFuture()
@@ -313,110 +221,22 @@ public class TimeTravel : MonoBehaviour
 
         Vector3 center = timeDomeTransform.position;
 
+        float radius = timeDomeTransform.lossyScale.x * 0.5f;
+
         timeTravelMaterial.SetVector("_SphereCenter", center);
-        timeTravelMaterial.SetFloat("_SphereRadius",
-            isTravelling ? sphereRadius : 0f);
+        timeTravelMaterial.SetFloat("_SphereRadius", isTravelling ? radius : 0f);
     }
 
     bool CheckTravel()
     {
-        if (psc.enabled) return false;
-        bool notBody = layerCheckBody == null || Physics.CheckSphere(layerCheckBody.transform.position, layerCheckBody.radius, notPlayer);
-        bool notFeet = layerCheckFeet == null || Physics.CheckSphere(layerCheckFeet.transform.position, layerCheckFeet.radius, notPlayer);
-        bool feet = layerCheckFeet == null || Physics.CheckSphere(layerCheckFeet.transform.position, layerCheckFeet.radius, realPlayer);
-        bool genericFeet = layerCheckFeet == null || Physics.CheckSphere(layerCheckFeet.transform.position, layerCheckFeet.radius, 1 << 0);
+        if(psc.enabled) return false;
+        bool notBody = layerCheckBody == null || Physics.CheckSphere(layerCheckBody.transform.position,layerCheckBody.radius,notPlayer);
+        bool notFeet = layerCheckFeet == null || Physics.CheckSphere(layerCheckFeet.transform.position,layerCheckFeet.radius,notPlayer);
+        bool feet = layerCheckFeet == null || Physics.CheckSphere(layerCheckFeet.transform.position,layerCheckFeet.radius,realPlayer);
+        bool genericFeet = layerCheckFeet == null || Physics.CheckSphere(layerCheckFeet.transform.position,layerCheckFeet.radius,1 << 0);
         if (notBody) return false;
         if (genericFeet) return true;
         if (!notFeet && feet) return false;
         return true;
-    }
-
-
-    public void ForceReturnToFuture()
-    {
-        if (!isTravelling) return;
-
-        EndTravel(true);
-
-        onCooldown = false;
-        cooldownTimer = cooldown;
-    }
-
-    public void ResetAfterRespawn()
-    {
-        // Cancela qualquer bloqueio temporário
-        if (blink != null)
-        {
-            StopCoroutine(blink);
-            blink = null;
-        }
-
-        // Libera a viagem temporal
-        TravelBlocked = false;
-
-        // Reseta os estados
-        isTravelling = false;
-        onCooldown = false;
-
-        GCamarada.AudioManager.I?.UpdateMusicTimeline(false);
-
-        travelDurationTimer = travelDuration;
-        cooldownTimer = cooldown;
-
-        // Restaura a física do FUTURO
-        Physics.IgnoreLayerCollision(playerLayer, futureLayer, false);
-        Physics.IgnoreLayerCollision(playerLayer, pastLayer, true);
-
-        notPlayer = 1 << pastLayer;
-        realPlayer = 1 << futureLayer;
-
-        // Restaura o estado do jogador
-        if (PlayerStateController.Instance != null)
-            PlayerStateController.Instance.ActivateFutureLayer();
-
-        // Desliga a câmera do passado
-        if (pastCamera != null)
-            pastCamera.enabled = false;
-
-        // Restaura tambem a linha temporal do minimapa.
-        SincronizarMinimapa(false);
-
-        // Reseta o shader
-        if (timeTravelMaterial != null)
-            timeTravelMaterial.SetFloat("_SphereRadius", 0f);
-
-        // Para o som da viagem
-        GCamarada.AudioManager.I?.StopClip("StartTravel");
-
-        Debug.Log("TimeTravel resetado após respawn");
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        if (timeDomeTransform == null) return;
-
-        Gizmos.color = Color.cyan;
-        Gizmos.DrawWireSphere(
-            timeDomeTransform.position,
-            sphereRadius
-        );
-    }
-
-    private void HandleSphereSize()
-    {
-        if (!isTravelling) return;
-        if (Mouse.current == null) return;
-
-        float scroll = Mouse.current.scroll.ReadValue().y;
-
-        if (scroll == 0f) return;
-
-        sphereRadius -= Mathf.Sign(scroll) * scrollSensitivity;
-
-        sphereRadius = Mathf.Clamp(
-            sphereRadius,
-            minSphereRadius,
-            maxSphereRadius
-        );
     }
 }
