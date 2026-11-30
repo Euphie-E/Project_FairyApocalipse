@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-//using UnityEditorInternal;
+using UnityEditorInternal;
 using UnityEngine;
 using GCamarada;
 
@@ -10,7 +10,7 @@ public class LevelManager : MonoBehaviour
     static LevelManager Instance;
     private void Start()
     {
-        AudioManager.I.PlayFullMusic();
+        if(AudioManager.I != null) AudioManager.I.PlayFullMusic();
     }
     public static LevelManager Get()
     {
@@ -22,47 +22,17 @@ public class LevelManager : MonoBehaviour
     {
         Player = player;
     }
-
     public void SetLastCheckpoint(int id)
     {
-        Checkpoint checkpoint = Checkpoints
-            .OfType<Checkpoint>()
-            .FirstOrDefault(c => c.index == id);
-
-        if (checkpoint == null)
-        {
-            Debug.LogWarning(
-                $"Checkpoint {id} nao encontrado!"
-            );
-            return;
-        }
-
-        // Substitui o ultimo checkpoint.
         lastCKP = id;
-
-        // Incrementa a ordem de ativacao.
-        checkpointActivationOrder++;
-
-        // Atualiza os dados do checkpoint.
-        checkpoint.RegisterActivation(
-            checkpointActivationOrder
-        );
-
-        // Atualiza os dados em memoria.
-        SaveMe(checkpoint);
-
-        Debug.Log($"Ultimo checkpoint atualizado: {id}");
     }
-
     public Checkpoint GetCheckpoint(int index)
     {
         return (Checkpoint)Checkpoints[index];
     }
     public Checkpoint GetLastCheckpoint()
     {
-        return Checkpoints
-            .OfType<Checkpoint>()
-            .FirstOrDefault(c => c.index == lastCKP);
+        return (Checkpoint)Checkpoints[lastCKP];
     }
     void Awake()
     {
@@ -79,7 +49,6 @@ public class LevelManager : MonoBehaviour
     List<Savable> List = new();
     List<Savable> Checkpoints = new();
     int lastCKP = 0;
-    int checkpointActivationOrder = 0;
     List<Savable> PastFutureChange = new();
     [SerializeField]
     List<Seed> Seeds = new();
@@ -148,103 +117,44 @@ public class LevelManager : MonoBehaviour
     {
         return Seeds.FirstOrDefault(k => k.seedIndex == index);
     }
-
-
     public void Load(List<Save> save)
     {
-        if (save == null)
-            return;
-
-        Saves = save.Where(s => s != null).ToList();
-
-        foreach (var item in List)
-        {
-            item.Load(Saves);
-        }
-
         int ck = -1;
         Save sv = null;
-
-        foreach (var item in Saves)
+        foreach (var item in List)
         {
-            if (item.Key != Savable.Types.Checkpoint)
-                continue;
-
-            int count = item.Get("Count");
-
-            if (count > ck)
+            item.Load(save);
+        }
+        foreach (var item in save)
+        {
+            if(item.Key == Savable.Types.Checkpoint && item.Get("Count") > ck)
             {
-                ck = count;
+                ck = item.Get("Count");
                 sv = item;
             }
         }
-
-        // Recupera a ordem da ultima ativacao.
-        checkpointActivationOrder = Mathf.Max(0, ck);
-
-        if (sv == null || ck == -1)
-            return;
-
-        // Recupera o ID do ultimo checkpoint.
-        lastCKP = sv.ID;
-
-        Checkpoint checkpoint = GetLastCheckpoint();
-
-        if (checkpoint != null && Player != null)
-        {
-            PlayerMovement movement =
-                Player.GetComponent<PlayerMovement>();
-
-            if (movement != null)
-            {
-                movement.TeleportTo(checkpoint.transform);
-            }
-        }
+        if(sv != null && ck != -1) 
+            Player.GetComponent<PlayerMovement>().TeleportTo(Checkpoints.FirstOrDefault(k => k.saveData.ID == sv.ID)?.transform);
     }
-
-    public void SaveMe(Savable s)
-    {
-        if (s == null)
-        {
-            Debug.LogWarning("[SAVE] Tentativa de salvar Savable nulo.");
-            return;
-        }
-
-        Save updated = s.Save();
-
-        if (updated == null)
-        {
-            Debug.LogError(
-                $"[SAVE] O objeto {s.gameObject.name} retornou Save NULL!",
-                s.gameObject
-            );
-            return;
-        }
-
-        // Remove registros nulos e versões anteriores
-        Saves.RemoveAll(k =>
-            k == null ||
-            (k.Key == updated.Key && k.ID == updated.ID)
-        );
-
-        Saves.Add(updated);
-    }
-
     public List<Save> Save()
     {
         Debug.Log("Saving");
-
+        List<Save> temp = new();
+        temp.AddRange(Saves);
         foreach (var item in List)
         {
-            if (!item.enabled)
-                continue;
-
-            SaveMe(item);
+            if(item.enabled == false) continue;
+            Saves.Add(item.Save());
         }
-
-        return new List<Save>(Saves);
+        return Saves;
     }
-
+    public void SaveMe(Savable s)
+    {
+        Save temp = Saves.FirstOrDefault(k => k.Key == s.saveData.Key && k.ID == s.saveData.ID);
+        if(temp == null)
+            Saves.Add(s.Save());
+        else{
+            temp = s.Save();
+        }
+    }
 }
-
-
