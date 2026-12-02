@@ -12,12 +12,12 @@ GameObject:
   - component: {fileID: 1110449663676512138}
   - component: {fileID: 8800100186464953238}
   - component: {fileID: 7303020508195978995}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: JumpyShroomSmall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &6893529321484711747
 Transform:
@@ -27,9 +27,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4470061899241383933}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: -0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 100, y: 100, z: 100}
+  m_LocalScale: {x: 100, y: 80, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7992141318155267949}
@@ -124,12 +124,12 @@ GameObject:
   m_Component:
   - component: {fileID: 7992141318155267949}
   - component: {fileID: 2825177601367965440}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: JumpyShroomSmall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &7992141318155267949
 Transform:
@@ -142,7 +142,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 6566788668483406491}
   - {fileID: 6893529321484711747}
@@ -160,7 +160,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b1f47d3af63a4649aba45fbcc0b9f25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MushroomTransformSpringVisual
-  mushroomVisual: {fileID: 6566788668483406491}
+  mushroomVisual: {fileID: 7992141318155267949}
   squashY: 0.35
   stretchXZ: 0.2
   squashTime: 0.08
@@ -181,12 +181,12 @@ GameObject:
   - component: {fileID: 2426048460361730605}
   - component: {fileID: 4150147173987297608}
   - component: {fileID: 4519825523201654597}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: JumpyShroomCapSmall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &6566788668483406491
 Transform:
@@ -196,8 +196,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9004241569879670900}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -1.0300007, z: 0}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -294,7 +294,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 688aed664b8fda6498357cb2ae76fb43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MushroomTransformBounce
-  bounceHeight: 5
+  bounceHeight: 3
   cooldown: 0.3
   audioSource: {fileID: 4519825523201654597}
   bounceSound: {fileID: 8300000, guid: f077975f091606247bb3277e922c0723, type: 3}
