@@ -19,7 +19,7 @@ public class PastFutureChange : Interactable
     [SerializeField] private int id = -1;
 
     void Start()
-    {
+    {       
         DisableAll(pastChangedObject);
         DisableAll(futureChangedObject);
         ActiveAll(pastObject);
