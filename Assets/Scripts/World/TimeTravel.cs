@@ -325,7 +325,16 @@ public class TimeTravel : MonoBehaviour
         bool notFeet = layerCheckFeet == null || Physics.CheckSphere(layerCheckFeet.transform.position, layerCheckFeet.radius, notPlayer);
         bool feet = layerCheckFeet == null || Physics.CheckSphere(layerCheckFeet.transform.position, layerCheckFeet.radius, realPlayer);
         bool genericFeet = layerCheckFeet == null || Physics.CheckSphere(layerCheckFeet.transform.position, layerCheckFeet.radius, 1 << 0);
-        if (notBody) return false;
+        if (notBody)
+        {
+            /* Collider[] hits = Physics.OverlapSphere(layerCheckBody.transform.position, layerCheckBody.radius, notPlayer);
+            foreach (Collider hit in hits)
+            {
+                Debug.Log("Objeto encontrado: " + hit.name, hit.gameObject);
+            }
+            Debug.Log("Layer == null: " + layerCheckBody); */
+            return false;
+        }
         if (genericFeet) return true;
         if (!notFeet && feet) return false;
         return true;
