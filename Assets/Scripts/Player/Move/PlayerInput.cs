@@ -24,6 +24,9 @@ public class PlayerInput : MonoBehaviour
     public InputAction escapeAction { get; private set; }
     public InputAction dashAction { get; private set; }
 
+    [Header("Cheat")]
+    public FairyAmberPickup fairyAbility;
+
     public enum InputType
     {
         Xbox,
@@ -74,6 +77,7 @@ public class PlayerInput : MonoBehaviour
     // Cheats de desenvolvimento: segurar Enter + tecla.
     void Start()
     {
+        if (SceneManager.GetActiveScene().name == "01Spring") fairyAbility = GameObject.FindFirstObjectByType<FairyAmberPickup>().GetComponent<FairyAmberPickup>();
         playerMovement = GetComponent<PlayerMovement>();
         moveAction.performed += CheckControl;
     }
@@ -83,6 +87,8 @@ public class PlayerInput : MonoBehaviour
         Keyboard teclado = Keyboard.current;
         if (teclado == null || !(teclado.enterKey.isPressed || teclado.numpadEnterKey.isPressed))
             return;
+
+        if (fairyAbility != null && fairyAbility.collected == false) fairyAbility.Collect(GetComponent<TimeTravel>());
 
         if (teclado.digit1Key.wasPressedThisFrame) TeleportarParaCheckpoint(1);
         else if (teclado.digit2Key.wasPressedThisFrame) TeleportarParaCheckpoint(2);
@@ -412,7 +418,7 @@ public class PlayerInput : MonoBehaviour
 
         if (available.Count == 0)
         {
-            Debug.Log("[DEBUG] Todas as Trashs foram destruídas!");
+            Debug.Log("[DEBUG] Todas as Trashs foram destruï¿½das!");
             return;
         }
 
