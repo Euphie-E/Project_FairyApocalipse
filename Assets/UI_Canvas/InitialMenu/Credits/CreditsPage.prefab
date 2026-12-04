@@ -49,7 +49,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 2720, y: 0}
+  m_AnchoredPosition: {x: -2720, y: 0}
   m_SizeDelta: {x: 0, y: 703}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &5733842336648349868
@@ -521,7 +521,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6595221648756482259}
   m_HandleRect: {fileID: 4650922002344368752}
   m_Direction: 0
-  m_Value: 0
+  m_Value: 1
   m_Size: 0.24444444
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -2105,6 +2105,22 @@ PrefabInstance:
     - target: {fileID: 3347426204133094537, guid: aa7dbfcb77c477b48b6dc5a541248005, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4207803923235169582, guid: aa7dbfcb77c477b48b6dc5a541248005, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4207803923235169582, guid: aa7dbfcb77c477b48b6dc5a541248005, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -30
+      objectReference: {fileID: 0}
+    - target: {fileID: 5213159036549530805, guid: aa7dbfcb77c477b48b6dc5a541248005, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 96295ab5af1757e47be72ea6539a3009, type: 3}
+    - target: {fileID: 5213159036549530805, guid: aa7dbfcb77c477b48b6dc5a541248005, type: 3}
+      propertyPath: m_PreserveAspect
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5947974652970063328, guid: aa7dbfcb77c477b48b6dc5a541248005, type: 3}
       propertyPath: m_Name
