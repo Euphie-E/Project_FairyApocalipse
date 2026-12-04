@@ -6,11 +6,11 @@ public class GnomeCollectible : MonoBehaviour
     [Header("Identificacao")]
     [SerializeField, Range(1, 14)]
     private int gnomeId = 1;
+    bool cl;
 
     private void Start()
     {
-        if (GnomeProgress.IsCollected(gnomeId))
-            gameObject.SetActive(false);
+        cl = DataManager.GetI()?.gnomes[gnomeId-1] ?? false;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -19,16 +19,21 @@ public class GnomeCollectible : MonoBehaviour
             return;
 
         // Registra a coleta apenas uma vez.
-        if (!GnomeProgress.Collect(gnomeId))
-            return;
-
-        // Exibe a contagem da fase.
-        if (GnomeCollectionNotice.Instance != null)
+        if (!cl)
         {
-            GnomeCollectionNotice.Instance
-                .ShowCollected(gnomeId);
+            if(DataManager.GetI() != null)
+                DataManager.GetI().gnomes[gnomeId-1] = true;  
+            // Exibe a contagem da fase.
+            if (GnomeCollectionNotice.Instance != null)
+            {
+                GnomeCollectionNotice.Instance
+                    .ShowCollected(gnomeId);
+            }
+            if (GnomeHUD.Self != null)
+            {
+                GnomeHUD.Self.RefreshHUD();
+            }
         }
-
         gameObject.SetActive(false);
     }
 }

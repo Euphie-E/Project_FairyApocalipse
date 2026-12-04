@@ -28,7 +28,7 @@ public class MenuController : MonoBehaviour
             Destroy(this.gameObject);
         }
         
-        timeTravel = FindFirstObjectByType<TimeTravel>();
+        timeTravel = LevelManager.Get().Player.GetComponent<TimeTravel>();
         iconTimeTravel.sprite = iconTimeAvalible;
     }
     void OnEnable()
@@ -64,7 +64,7 @@ public class MenuController : MonoBehaviour
         Time.timeScale = 0;
         pausePanel.SetActive(true);
         Cursor.visible = true;
-        Cursor.lockState = CursorLockMode.Confined;
+        Cursor.lockState = CursorLockMode.None;
     }
 
     public void UnPauseEffect()
@@ -120,6 +120,10 @@ public class MenuController : MonoBehaviour
 
     public void EntryMechanic(int i)
     {
+        if(DataManager.GetI() != null)
+        {
+            DataManager.GetI().meca[i] = true;
+        }
         indexMechanic = i;
         mechanicEntries.FillArchiveEntry(i);
     }

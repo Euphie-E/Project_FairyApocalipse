@@ -106,7 +106,6 @@ public class PlayerDeathController : MonoBehaviour
 
         checkpoints[0] = transform.parent.gameObject; // colocar o spawn como inicio, meio gambiarra aproveitando que o player pai não se mexe;
         DataManager.Instance?.SetTotalCheckpoints(checkpoints.Length); */
-        LevelManager.Get()?.SetPlayer(this.gameObject);
         respawnAnimatorStates = Animator.StringToHash(respawnAnimatorStatesSTR);
     }
 
