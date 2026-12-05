@@ -72,8 +72,8 @@ public class TransitionController : MonoBehaviour
         loadingAnim.SetTrigger("End");
         yield return new WaitForSeconds(1);
         SceneManager.LoadSceneAsync(index);
-        transition.SetTrigger("Start");
-        loadingAnim.SetTrigger("Start");
+        //transition.SetTrigger("Start");
+        //wloadingAnim.SetTrigger("Start");
     }
 
     public void Quit()
