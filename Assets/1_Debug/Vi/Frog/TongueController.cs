@@ -86,7 +86,7 @@ public class TongueController : MonoBehaviour
 
     void Update()
     {
-        if (isLicking) 
+        if (isLicking/*  && animator.GetCurrentAnimatorStateInfo(0).IsName("Lick") */) 
         {
             if (isGoing)
             {
