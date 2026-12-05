@@ -12,20 +12,24 @@ public class FairyAmberPickup : MonoBehaviour
 
     public bool collected = false;
 
+    void Start()
+    {
+        timeTravel = LevelManager.Get().Player.GetComponent<TimeTravel>();
+        fairy = LevelManager.Get().Player.transform.parent.GetChild(0).gameObject;
+        timeTravel.hasFairy = false;
+        if (fairy != null)
+            fairy.SetActive(false);
+
+        if (amber != null)
+            amber.SetActive(true);
+    }
     private void OnTriggerEnter(Collider other)
     {
         if (collected) return;
-
-        // Verifica se quem entrou � o jogador
-        TimeTravel player = other.GetComponentInParent<TimeTravel>();
-
-        if (player == null) return;
-
-        // Verifica se � o jogador configurado
-        if (timeTravel != null && player != timeTravel)
-            return;
-
-        Collect(player);
+        if (other.CompareTag("Player"))
+        {
+            Collect(timeTravel);  
+        }
     }
 
     public void Collect(TimeTravel player)
