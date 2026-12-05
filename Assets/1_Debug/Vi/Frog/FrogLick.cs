@@ -35,13 +35,15 @@ public class FrogLick : IFrogState
 
         if (!CheckAim())
         {
-            PlayRotate();
-            //tongue.transform.rotation = Quaternion.LookRotation(frog.player.position - tongue.transform.position);
+            tongue.animator.SetBool("Jumping", true);
+
+            HandleRotate();
         }
 
         else if (waitTime <= 0)
         {
-            Lick();
+            tongue.animator.SetBool("Jumping", false);
+            if (tongue.animator.GetCurrentAnimatorStateInfo(0).IsName("Idle")) Lick();
         }
     }
 
@@ -58,9 +60,11 @@ public class FrogLick : IFrogState
         return math.dot(frogAim, correctAim.normalized) > 0.99996f;
     }
 
-    public void PlayRotate()
+    public void HandleRotate()
     {
-        tongue.animator.SetBool("rotating", true);
+        Quaternion target = Quaternion.LookRotation(correctAim);
+        Debug.Log("rotation: " + frog.transform.rotation + "\nnew rotation: " + Quaternion.RotateTowards(frog.transform.rotation, target, frog.rotationSpeed * Time.deltaTime));
+        frog.transform.rotation = Quaternion.RotateTowards(frog.transform.rotation, target, frog.rotationSpeed * Time.deltaTime);
     }
 
     public void Lick()
