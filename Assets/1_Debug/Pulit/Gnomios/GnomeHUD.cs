@@ -36,6 +36,7 @@ public class GnomeHUD : MonoBehaviour
 
     private void Start()
     {
+        Debug.Log(name);
         Self = this;
         gm = DataManager.GetI()?.gnomes;
         if(gm == null || gm.Length != slots.Count) gm = new bool[slots.Count];

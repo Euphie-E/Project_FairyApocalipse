@@ -13,7 +13,7 @@ public class ArchiveEntries : MonoBehaviour
             a = DataManager.GetI()?.meca;
         else
             a = DataManager.GetI()?.diario;
-        if (a==null || a.Length < archiveEntries.Length)
+        if (a==null || a.Length != archiveEntries.Length)
         {
             a=new bool[archiveEntries.Length];
             if (DataManager.GetI() != null)
@@ -55,7 +55,6 @@ public class ArchiveEntries : MonoBehaviour
 
     public void FillMechanicEntry(int i)
     {
-        Debug.Log("GAY");
         if(DataManager.GetI() != null)
         {
             DataManager.GetI().meca[i] = true;
