@@ -1,83 +1,53 @@
-
-using System.Collections;
+using System.ComponentModel;
 using UnityEngine;
 
 public class DebrisSpawner : MonoBehaviour
 {
-    [Header("References")]
-    [SerializeField] private Transform rockDebris;
-    [SerializeField] private ShadowEffect shadowEffect;
-
-    [Header("Drop Settings")]
-    [SerializeField] private float delayBeforeDrop = 2f;
-    [SerializeField] private float speed = 2f;
-    [SerializeField] private float size = 2f;
-
+    private Transform rockDebris;
     private Rigidbody rockDebrisRB;
-    private Vector3 initialPosition;
-    private Coroutine dropCoroutine;
-    private bool isDropping = false;
+    [HideInInspector] public float size = 1;
+    [Description("sizeRange não pode ser maior que size. Ele varia tanto positivamente quanto negativamente")]
+    [HideInInspector] public float sizeRange = 1;
+    [HideInInspector] public float speed = 1;
+    [Description("speedRange não pode ser maior que speed. Ele varia tanto positivamente quanto negativamente")]
+    [HideInInspector] public float speedRange = 1;
+    
+    private ShadowEffect shadowEffect;
+    private ParticleSystem trail;
 
-    private void Start()
+    void Start()
     {
+        
+        rockDebris = transform.GetChild(0);
         rockDebrisRB = rockDebris.GetComponent<Rigidbody>();
-
-        initialPosition = rockDebris.localPosition;
-
         rockDebris.gameObject.SetActive(false);
-        shadowEffect.HideShadow();
+
+        shadowEffect = rockDebris.transform.GetChild(0).GetComponent<ShadowEffect>();
     }
 
     public void Drop(float startHeight, bool randomize)
     {
-        // Impede outra queda enquanto a pedra ainda est� caindo
-        if (isDropping) return;
-
-        isDropping = true;
-
-        dropCoroutine = StartCoroutine(
-            DropRoutine(startHeight, randomize)
-        );
-    }
-
-    private IEnumerator DropRoutine(float startHeight, bool randomize)
-    {
-        // RESET
-        rockDebris.gameObject.SetActive(false);
-
-        rockDebris.localPosition = initialPosition;
-
         rockDebrisRB.linearVelocity = Vector3.zero;
-        rockDebrisRB.angularVelocity = Vector3.zero;
-
-        float dropSize = randomize
-            ? Random.Range(1f, 4f)
-            : size;
-
-        rockDebris.localScale = Vector3.one * dropSize;
-
-        // 1. MOSTRA A SOMBRA
-        shadowEffect.ShowWarning(rockDebris, startHeight);
-
-        // 2. ESPERA X SEGUNDOS
-        yield return new WaitForSeconds(delayBeforeDrop);
-
-        // 3. ATIVA A PEDRA
+        rockDebris.gameObject.SetActive(false);
+        rockDebris.localPosition = new Vector3(0, 0, 0);
         rockDebris.gameObject.SetActive(true);
+        shadowEffect.StartDrop(startHeight);
 
-        // 4. INICIA A QUEDA
-        shadowEffect.StartDrop();
+        if (randomize)
+        {
+            float randomSize = Random.Range(size - sizeRange, size + sizeRange);
+            float randomSpeed = Mathf.Max(Random.Range(speed - speedRange, speed + speedRange) * 100, 100);
+            rockDebrisRB.AddForce(Vector3.down * randomSpeed, ForceMode.Acceleration);
+            rockDebris.localScale = Vector3.one * randomSize;
+        }
 
-        rockDebrisRB.useGravity = false;
+        else
+        {
+            rockDebrisRB.AddForce(Vector3.down * speed, ForceMode.Acceleration);
+            rockDebris.localScale = Vector3.one * size;
+        }
 
-       
-
-        rockDebrisRB.linearVelocity = Vector3.down * speed;
-
-        dropCoroutine = null;
+        rockDebris.gameObject.SetActive(true);
     }
-    public void FinishDrop()
-    {
-        isDropping = false;
-    }
+
 }
