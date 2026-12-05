@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -23,27 +24,34 @@ public class GnomeHUD : MonoBehaviour
     [Header("Lista de gnomios")]
     [SerializeField]
     private List<GnomeSlot> slots = new();
+    bool[] gm;
+    public static GnomeHUD Self;
 
     private void OnEnable()
     {
-        GnomeProgress.OnProgressChanged += RefreshHUD;
+        //GnomeProgress.OnProgressChanged += RefreshHUD;
 
         RefreshHUD();
     }
 
     private void Start()
     {
+        Self = this;
+        gm = DataManager.GetI()?.gnomes;
+        if(gm == null || gm.Length != slots.Count) gm = new bool[slots.Count];
         RefreshHUD();
     }
 
     private void OnDisable()
     {
-        GnomeProgress.OnProgressChanged -= RefreshHUD;
+        //GnomeProgress.OnProgressChanged -= RefreshHUD;
     }
 
     [ContextMenu("Atualizar HUD")]
     public void RefreshHUD()
     {
+        if(gm == null) return; 
+        int c = 0;
         foreach (GnomeSlot slot in slots)
         {
             if (slot.image == null)
@@ -55,13 +63,12 @@ public class GnomeHUD : MonoBehaviour
                 continue;
             }
 
-            bool collected =
-                GnomeProgress.IsCollected(slot.gnomeId);
+            bool collected = gm[c];
 
             Sprite selectedSprite = collected
                 ? slot.collectedSprite
                 : silhouetteSprite;
-
+            c++;
             if (selectedSprite == null)
             {
                 Debug.LogWarning(

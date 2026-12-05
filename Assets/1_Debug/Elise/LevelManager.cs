@@ -17,10 +17,6 @@ public class LevelManager : MonoBehaviour
         return Instance;
     }
     public GameObject Player;
-    public void SetPlayer(GameObject player)
-    {
-        Player = player;
-    }
     public void SetLastCheckpoint(int id)
     {
         lastCKP = id;
@@ -43,6 +39,7 @@ public class LevelManager : MonoBehaviour
         {
             Instance = this;
         }
+        Player = GameObject.FindGameObjectWithTag("Player");
     }
     [SerializeField]
     List<Savable> List = new();

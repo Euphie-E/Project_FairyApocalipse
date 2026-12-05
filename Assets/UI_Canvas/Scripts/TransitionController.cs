@@ -38,12 +38,16 @@ public class TransitionController : MonoBehaviour
         }
         transition.SetTrigger("Start");
     }
-   public void NextLevel()
-   {
+    public void NextLevel()
+    {
+        if(DataManager.GetI() != null || SceneManager.GetActiveScene().buildIndex == 1)
+           DataManager.GetI().complete[0]=true;
+        if(DataManager.GetI() != null || SceneManager.GetActiveScene().buildIndex == 2)
+           DataManager.GetI().complete[1]=true;
         //transition.SetTrigger("End");
         //SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex + 1);
         StartCoroutine(LoadScene());    
-   }
+    }
 
     IEnumerator LoadScene()
     {

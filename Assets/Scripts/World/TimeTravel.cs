@@ -51,10 +51,7 @@ public class TimeTravel : MonoBehaviour
     [SerializeField] private float maxSphereRadius = 5f;
     [SerializeField] private float scrollSensitivity = 1f;
     [Header("Fada")]
-    [SerializeField] public bool hasFairy = false;
-
-    public bool HasFairy => hasFairy;
-
+    [SerializeField] public bool hasFairy = true;
     public bool TravelBlocked;//{ get; private set; }
     PlayerSwingController psc;
 

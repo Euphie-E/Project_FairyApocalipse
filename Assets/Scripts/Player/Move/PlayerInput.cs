@@ -52,7 +52,7 @@ public class PlayerInput : MonoBehaviour
         else
             Destroy(this);
 
-        playerMap = inputActions.FindActionMap("Player");
+        playerMap = inputActions?.FindActionMap("Player");
         inputSystemActions = new InputSystem_Actions();
         moveAction = inputSystemActions.Player.Move;//playerMap.FindAction("Move");
         jumpAction = inputSystemActions.Player.Jump;//playerMap.FindAction("Jump");
@@ -120,30 +120,9 @@ public class PlayerInput : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
-    //this should not be done but the idex starts at 1
-    Dictionary<Vector3, int> tpSort = new();
-    public void AddCheckpoint(GameObject position, int index)
-    {
-        tpSort.Add(position.transform.position + Vector3.up * 1.5f, index);
-        List<KeyValuePair<Vector3, int>> valuePairs = new();
-        foreach (var item in tpSort)
-        {
-            valuePairs.Add(item);
-        }
-        valuePairs.Sort((pair1, pair2) => pair1.Value.CompareTo(pair2.Value));
-        int i = 0;
-        foreach (var item in valuePairs)
-        {
-            tpPositions[i] = item.Key;
-            i++;
-            if (i >= tpPositions.Length) break;
-        }
-    }
-
-
     private void OnEnable()
     {
-        playerMap.Enable();
+        playerMap?.Enable();
         moveAction.Enable();
         jumpAction.Enable();
         interactAction.Enable();
@@ -164,7 +143,7 @@ public class PlayerInput : MonoBehaviour
 
     private void OnDisable()
     {
-        playerMap.Disable();
+        playerMap?.Disable();
         moveAction.Disable();
         jumpAction.Disable();
         interactAction.Disable();
@@ -185,7 +164,7 @@ public class PlayerInput : MonoBehaviour
 
     public void OnDeath()
     {
-        playerMap.Disable();
+        playerMap?.Disable();
         moveAction.Disable();
         jumpAction.Disable();
         interactAction.Disable();
@@ -197,7 +176,7 @@ public class PlayerInput : MonoBehaviour
 
     public void OnRevive()
     {
-        playerMap.Enable();
+        playerMap?.Enable();
         moveAction.Enable();
         jumpAction.Enable();
         interactAction.Enable();
