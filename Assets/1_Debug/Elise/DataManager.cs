@@ -270,9 +270,13 @@ public class DataManager : MonoBehaviour
         playerDataGroup = data;
         if(playerDataGroup.group == null || playerDataGroup.group.Length == 0) playerDataGroup = new PlayerDataGroup(5);
         meca = playerDataGroup.Meca;
+        if(meca==null || meca.Length == 0) meca = new bool[10]; 
         diario = playerDataGroup.Diario;
+        if(diario==null || diario.Length == 0) diario = new bool[10];
         gnomes = playerDataGroup.CollectedGnomes;
+        if(gnomes==null || gnomes.Length == 0) gnomes = new bool[14];
         complete = playerDataGroup.Complete;
+        if(complete==null || complete.Length == 0) complete = new bool[4];
     }
     
     public void AddData(Data data, int value)

@@ -30,7 +30,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4539774835215402394}
   - {fileID: 326122470968865897}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -46,11 +45,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75138772cf2d3e64d99a650c3a6382bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  rockDebris: {fileID: 326122470968865897}
-  shadowEffect: {fileID: 5151199657585182433}
-  delayBeforeDrop: 1.5
-  speed: 50
   size: 2
+  sizeRange: 1
+  speed: 50
+  speedRange: 1
 --- !u!1 &406933645503177053
 GameObject:
   m_ObjectHideFlags: 0
@@ -82,7 +80,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5544408462727078690}
+  m_Father: {fileID: 326122470968865897}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &8763406191855682093
 MonoBehaviour:
@@ -96,7 +94,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0777d029ed3dffa4692f417d4aba19ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.DecalProjector
-  m_Material: {fileID: 2100000, guid: f0fc643d466c78b4cb1cfc86223b2a9d, type: 2}
+  m_Material: {fileID: 2100000, guid: a588a9ab7f1fbd7419bd0d1074d40be3, type: 2}
   m_DrawDistance: 1000
   m_FadeScale: 0.9
   m_StartAngleFade: 180
@@ -108,7 +106,7 @@ MonoBehaviour:
     m_Bits: 1
   m_ScaleMode: 1
   m_Offset: {x: 0, y: 0, z: 50}
-  m_Size: {x: 2, y: 2, z: 100}
+  m_Size: {x: 1.5, y: 1.5, z: 100}
   m_FadeFactor: 0.75
   version: 1
   m_DecalLayerMask: 1
@@ -124,7 +122,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7870c2a524e52d45a24cf18ca8af2e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  groundOffset: 0.05
 --- !u!1 &8982220838573848543
 GameObject:
   m_ObjectHideFlags: 0
@@ -155,6 +152,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
+  - {fileID: 4539774835215402394}
   - {fileID: 3122692542295807014}
   m_Father: {fileID: 5544408462727078690}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -285,8 +283,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9a1a9f5a1aa0954ab5bfdff73d5214d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  spawner: {fileID: 3609737971560088472}
-  finishDelay: 0.5
 --- !u!64 &5867463573844245568
 MeshCollider:
   m_ObjectHideFlags: 0
