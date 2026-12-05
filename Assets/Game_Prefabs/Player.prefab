@@ -453,6 +453,7 @@ GameObject:
   - component: {fileID: 5671333806328644038}
   - component: {fileID: 6235956394809265416}
   - component: {fileID: 4285460171558593203}
+  - component: {fileID: 4514003997712290207}
   m_Layer: 3
   m_Name: PlayerCharacter
   m_TagString: Player
@@ -579,7 +580,7 @@ MonoBehaviour:
   gravity: -15
   maxGravityVelocity: -10
   animatorGrounded: 0
-  groundedDelay: 0.15
+  groundedDelay: 0.3
   ledgePushSpeed: 2.5
   groundLayerMaskPast:
     serializedVersion: 2
@@ -826,6 +827,28 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &4514003997712290207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2664642316351876537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 744396f68787b1c4e998a9119a32c196, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  rotationSpeed: 720
+  minSpeedToRotate: 0.1
+  groundLayerMask:
+    serializedVersion: 2
+    m_Bits: 192
+  rayStartHeight: 0.5
+  maxSnapDistance: 1.5
+  snapSpeed: 30
+  gravity: -25
+  maxFallSpeed: -20
 --- !u!1 &2911940494488221763
 GameObject:
   m_ObjectHideFlags: 0
