@@ -10,7 +10,6 @@ public class PlayerStateController : MonoBehaviour
 
     public PlayerMovement playerMovement { get; private set; }
     public PlayerSwingController playerSwingController { get; private set; }
-    public PlayerCutsceneMovement playerCutsceneMovement { get; private set; }
     public PlayerAnimatorController playerAnimatorController { get; private set; }
 
     [Header("Camera")]
@@ -35,7 +34,6 @@ public class PlayerStateController : MonoBehaviour
         playerAnimatorController = GetComponent<PlayerAnimatorController>();
         playerMovement = GetComponent<PlayerMovement>();
         playerSwingController = GetComponent<PlayerSwingController>();
-        playerCutsceneMovement = GetComponent<PlayerCutsceneMovement>();
 
         playerCamera.Priority = 10;
 
@@ -44,7 +42,6 @@ public class PlayerStateController : MonoBehaviour
 
     public void StartMovement()
     {
-        if (playerCutsceneMovement != null) playerCutsceneMovement.enabled = false;
         playerMovement.enabled = true;
         playerSwingController.enabled = false;
     }
@@ -59,7 +56,6 @@ public class PlayerStateController : MonoBehaviour
         playerSwingController.SetCurrentBar(swingPivot, currentBar);
         
         DropshadowController.Instance.DisableDropshadow();
-        //ChangeCameraTracking(currentPlayerState);
     }
 
     public void EndSwing()
@@ -71,20 +67,6 @@ public class PlayerStateController : MonoBehaviour
         playerSwingController.enabled = false;
         playerMovement.Launch();
         DropshadowController.Instance.ActiveDropshadow();
-        //ChangeCameraTracking(currentPlayerState);
-    }
-
-    private void ChangeCameraTracking(PlayerState state)
-    {
-        switch (state)
-        {
-            case PlayerState.Walking:
-                playerCamera.Target.TrackingTarget = transform;
-                break;
-            case PlayerState.Swinging:
-                playerCamera.Target.TrackingTarget = playerSwingTarget;
-                break;
-        }
     }
 
     public void ActivatePastLayer()
@@ -101,11 +83,11 @@ public class PlayerStateController : MonoBehaviour
     {
         currentPlayerState = PlayerState.Cutscene;
         playerMovement.enabled = false;
-        //playerCutsceneMovement.enabled = false;
     }
 
     public void StopCutsceneState()
     {
         currentPlayerState = PlayerState.Walking;
+        playerMovement.enabled = true;
     }
 }
