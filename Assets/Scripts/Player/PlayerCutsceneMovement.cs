@@ -3,21 +3,29 @@ using UnityEngine;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerCutsceneMovement : MonoBehaviour
 {
-    [SerializeField] private float gravity = -25f;
+    [Header("Ground")]
+    [SerializeField] private LayerMask groundLayerMask;
+    [SerializeField] private float rayStartHeight = 0.5f;
+    [SerializeField] private float checkDistance = 1.5f;
 
-    private CharacterController characterController;
-    private float verticalVelocity;
+    public bool IsGrounded { get; private set; }
 
-    private void Awake()
+    private void LateUpdate()
     {
-        characterController = GetComponent<CharacterController>();
+        CheckGround();
     }
 
-    private void Update()
+    private void CheckGround()
     {
-        if (characterController.isGrounded && verticalVelocity < 0f)
-            verticalVelocity += gravity * Time.deltaTime;
+        Vector3 origin = transform.position + Vector3.up * rayStartHeight;
+        float distance = rayStartHeight + checkDistance;
 
-        characterController.Move(Vector3.up * verticalVelocity * Time.deltaTime);
+        IsGrounded = Physics.Raycast(
+            origin,
+            Vector3.down,
+            distance,
+            groundLayerMask,
+            QueryTriggerInteraction.Ignore
+        );
     }
 }
