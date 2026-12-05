@@ -7,11 +7,13 @@ public class PlayerAnimatorController : MonoBehaviour
     public Animator animator;
 
     private PlayerMovement movement;
+    private PlayerCutsceneMovement cutsceneMovement;
     private PlayerSwingController swing;
 
     private void Awake()
     {
         movement = GetComponent<PlayerMovement>();
+        cutsceneMovement = GetComponent<PlayerCutsceneMovement>();
         swing = GetComponent<PlayerSwingController>();
     }
 
@@ -32,7 +34,11 @@ public class PlayerAnimatorController : MonoBehaviour
             speed = 0;
         }
 
-        bool isGrounded = movement.animatorGrounded;
+        bool isGrounded = false;
+        if (PlayerStateController.Instance.currentPlayerState == PlayerStateController.PlayerState.Walking)
+            isGrounded = movement.animatorGrounded;
+        else if (PlayerStateController.Instance.currentPlayerState == PlayerStateController.PlayerState.Cutscene)
+            isGrounded = cutsceneMovement.IsGrounded;
         bool isSwinging = swing.isSwinging;
         float swingDir = swing.swingDir;
 
