@@ -7,10 +7,8 @@ public class WeakSpot : MonoBehaviour
 
     public void TakeDamage()
     {
-        Debug.Log("Chamou tomar dano");
         if (!takedDamage)
         {
-            Debug.Log("entro no if");
             trash.TakeDamage();
             Destroy(gameObject);
         }

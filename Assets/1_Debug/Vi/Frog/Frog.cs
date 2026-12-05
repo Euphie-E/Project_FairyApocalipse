@@ -7,6 +7,7 @@ public class Frog : MonoBehaviour
 
     public Transform player;
     private Vector3 target;
+    public float rotationSpeed = 15;
 
     [Header("Tongue Attack")]
     public TongueController tongue;

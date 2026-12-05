@@ -40,10 +40,15 @@ public class GnomeCollectionNotice : MonoBehaviour
             messageText == null)
             return;
 
-        int phase = gnomeId <= 7 ? 1 : 2;
+        int phase = gnomeId <= 7 ? 0 : 1;
 
-        int collected =
-            GnomeProgress.GetPhaseCollected(phase);
+        int collected = 0;
+        if(DataManager.GetI() == null) return;
+        bool[] gm = DataManager.GetI().gnomes;
+        for (int i = 7 * phase;i < (phase + 1) * 7; i++)
+        {
+            if(gm[i]) collected++;
+        }
 
         if (collected >= 7)
         {

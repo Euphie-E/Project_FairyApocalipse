@@ -94,6 +94,9 @@ public class PlayerDataGroup
     public int TimeTravelTotal;
 
     public bool[] CollectedGnomes = new bool[14];
+    public bool[] Meca;
+    public bool[] Diario;
+    public bool[] Complete = new bool[4];
     public PlayerDataGroup(int size)
     {
         group = new PlayerData[size];

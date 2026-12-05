@@ -8,10 +8,20 @@ using UnityEngine.SceneManagement;
 
 public class DataManager : MonoBehaviour
 {
+    //Quase tudo ficou obsoleto
     private static WaitForSeconds _waitForSeconds180 = new WaitForSeconds(30);
     [Header("Gnomos")]
     private const int TotalGnomes = 14;
+    public bool[] gnomes = new bool[TotalGnomes];
+    public bool[] diario;
+    public bool[] meca;
+    public bool[] complete;
     public static DataManager Instance {get; private set;}
+    public static DataManager GetI()
+    {
+        if(Instance == null) return null;
+        return Instance;
+    }
     public readonly DataEvents dataEvents = new();
     string savePath;
     PlayerDataGroup playerDataGroup = new(5);
@@ -46,12 +56,12 @@ public class DataManager : MonoBehaviour
 
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);
+            Destroy(this);
             return;
         }
 
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+        //DontDestroyOnLoad(gameObject);
 
         savePath = Path.Combine(
             Application.persistentDataPath,
@@ -63,7 +73,7 @@ public class DataManager : MonoBehaviour
         // Carrega o save uma unica vez.
         LoadGame();
 
-        EnsureGnomeData();
+        //EnsureGnomeData();
 
         // No Editor ou em playtest:
         // nova execucao = nova colecao.
@@ -84,14 +94,14 @@ public class DataManager : MonoBehaviour
             LoadSceneMode.Single
         );
 
-        //SceneManager.activeSceneChanged += SaveGame;
+        SceneManager.activeSceneChanged += SaveGame;
         //SceneManager.sceneLoaded += Run;
 
         add.performed += AddNewTester;
 
         //StartCoroutine(Cycle());
 
-        GnomeProgress.NotifyChanged();
+        //GnomeProgress.NotifyChanged();
     }
 
     IEnumerator Cycle()
@@ -115,30 +125,35 @@ public class DataManager : MonoBehaviour
 
     void OnApplicationQuit()
     {
-        //SaveData();
+        SaveData();
     }
 
 
     void SaveData()
     {
-        if (playerData != null)
+        //if (playerData != null)
+        //{
+        //    playerData.Duration =
+        //        (int)((Time.time - strTime) * 100) / 100f;
+        //
+        //    LevelManager level = LevelManager.Get();
+        //
+        //    if (level != null)
+        //    {
+        //        playerData.LevelData = level.Save();
+        //    }
+        //}
+        playerDataGroup = new(5)
         {
-            playerData.Duration =
-                (int)((Time.time - strTime) * 100) / 100f;
-
-            LevelManager level = LevelManager.Get();
-
-            if (level != null)
-            {
-                playerData.LevelData = level.Save();
-            }
-        }
-
+            CollectedGnomes = gnomes,
+            Meca = meca,
+            Diario = diario,
+            Complete = complete
+        };
         string json = JsonUtility.ToJson(
             playerDataGroup,
             true
         );
-
         File.WriteAllText(savePath, json);
     }
 
@@ -191,10 +206,10 @@ public class DataManager : MonoBehaviour
             playerData.CheckPoints = new double[ckpSize];
         }
 
-        Debug.Log(
+        /* Debug.Log(
             $"[DATA MANAGER] Cena: {scene.name} | " +
             $"Gnomos coletados: {GnomeProgress.GetTotalCollected()}/14"
-        );
+        ); */
         //if(reset) return;
         //if(!(index >= 0 && index <= 3)) return;
         //GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -207,10 +222,10 @@ public class DataManager : MonoBehaviour
     }
     void SaveGame(Scene current, Scene Next)
     {
-        return;
-        if (testing) return;
+        //return;
+        //if (testing) return;
         SaveData();
-        SendData();
+        //SendData();
     }
 
     int CheckSceneIDX(Scene scene)
@@ -253,8 +268,15 @@ public class DataManager : MonoBehaviour
         // 3. Convert the JSON string back into your C# object type
         PlayerDataGroup data = JsonUtility.FromJson<PlayerDataGroup>(json);
         playerDataGroup = data;
-        playerDataGroup ??= new PlayerDataGroup(5);
         if(playerDataGroup.group == null || playerDataGroup.group.Length == 0) playerDataGroup = new PlayerDataGroup(5);
+        meca = playerDataGroup.Meca;
+        if(meca==null || meca.Length == 0) meca = new bool[10]; 
+        diario = playerDataGroup.Diario;
+        if(diario==null || diario.Length == 0) diario = new bool[10];
+        gnomes = playerDataGroup.CollectedGnomes;
+        if(gnomes==null || gnomes.Length == 0) gnomes = new bool[14];
+        complete = playerDataGroup.Complete;
+        if(complete==null || complete.Length == 0) complete = new bool[4];
     }
     
     public void AddData(Data data, int value)
@@ -296,15 +318,6 @@ public class DataManager : MonoBehaviour
     {
         return false;//dataEvents.isInitialized;
     }
-    public void SetTotalCheckpoints(int size)
-    {
-        ckpSize = size;
-        if(playerData != null)
-        {
-            if(playerData.CheckPoints == null || playerData.CheckPoints.Length != ckpSize)
-                playerData.CheckPoints = new double[ckpSize];
-        }
-    }
     void AddNewTester(InputAction.CallbackContext ctx = new())
     {
         testing = true;
@@ -325,7 +338,6 @@ public class DataManager : MonoBehaviour
         }
         PlayerPrefs.SetInt("TotalTester", user);
         PlayerPrefs.Save();
-        GnomeProgress.ResetAll();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
@@ -334,69 +346,6 @@ public class DataManager : MonoBehaviour
         return playerData.LevelData;
     }
 
-    private void EnsureGnomeData()
-    {
-        if (playerDataGroup == null)
-            playerDataGroup = new PlayerDataGroup(5);
 
-        if (playerDataGroup.CollectedGnomes == null ||
-            playerDataGroup.CollectedGnomes.Length != TotalGnomes)
-        {
-            bool[] old = playerDataGroup.CollectedGnomes;
-
-            playerDataGroup.CollectedGnomes = new bool[TotalGnomes];
-
-            if (old != null)
-            {
-                Array.Copy(
-                    old,
-                    playerDataGroup.CollectedGnomes,
-                    Mathf.Min(old.Length, TotalGnomes)
-                );
-            }
-        }
-    }
-
-    public bool IsGnomeCollected(int id)
-    {
-        if (id < 1 || id > TotalGnomes)
-            return false;
-
-        EnsureGnomeData();
-
-        return playerDataGroup.CollectedGnomes[id - 1];
-    }
-
-    public bool CollectGnome(int id)
-    {
-        if (id < 1 || id > TotalGnomes)
-            return false;
-
-        EnsureGnomeData();
-
-        if (playerDataGroup.CollectedGnomes[id - 1])
-            return false;
-
-        playerDataGroup.CollectedGnomes[id - 1] = true;
-
-        Debug.Log($"[GNOMOS] Gnomo {id} coletado!");
-
-        // Salva imediatamente na partida normal.
-        if (!testing)
-            SaveData();
-
-        return true;
-    }
-
-    public void ResetGnomes()
-    {
-        EnsureGnomeData();
-
-        playerDataGroup.CollectedGnomes = new bool[TotalGnomes];
-
-        if (!testing)
-            SaveData();
-
-        Debug.Log("[GNOMOS] Colecao resetada!");
-    }
+    //public void Add
 }
