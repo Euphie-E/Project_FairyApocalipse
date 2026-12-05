@@ -17,6 +17,13 @@ public class EartquakeController : MonoBehaviour
     [Header("Spawn Position")]
     [SerializeField] private float height = 25;
     [SerializeField] private float range = 5;
+
+    [Header("Debris Properties")]
+    [SerializeField] private float size = 2;
+    [SerializeField] private float sizeRange = 1;
+    [SerializeField] private float speed = 2;
+    [SerializeField] private float speedRange = 1;
+
     void Start()
     {
         /* try // Quando tirar o renderer do prefab não precisa mais disso
@@ -89,6 +96,10 @@ public class EartquakeController : MonoBehaviour
 
             Vector3 newPosition = new Vector3(x, y, z);
 
+            spawners[i].speed = speed;
+            spawners[i].speedRange = speedRange;
+            spawners[i].size = size;
+            spawners[i].sizeRange = sizeRange;
             spawners[i].transform.position = newPosition;
             spawners[i].Drop(height, randomize);
         }
