@@ -3,7 +3,7 @@ using UnityEngine;
 public class TongueController : MonoBehaviour
 {
     public Frog frog;
-    [SerializeField] Animator animator;
+    public Animator animator;
     [SerializeField] Transform tongueBase;
     [SerializeField] Transform[] bones;
     [SerializeField] float maxRange;
@@ -34,7 +34,7 @@ public class TongueController : MonoBehaviour
     public void StartLick()
     {
         if (isLicking) return;
-        transform.rotation = Quaternion.LookRotation(frog.player.position - transform.position);
+        //transform.rotation = Quaternion.LookRotation(frog.player.position - transform.position);
         direction = (frog.player.position - tongueBase.position).normalized;
         
         /* Debug.Log("player position: " + frog.player.position);
