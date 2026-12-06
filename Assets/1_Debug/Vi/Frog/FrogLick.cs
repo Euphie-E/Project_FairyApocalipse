@@ -1,4 +1,4 @@
-using Unity.VisualScripting;
+using Unity.Mathematics;
 using UnityEngine;
 
 public class FrogLick : IFrogState
@@ -6,6 +6,8 @@ public class FrogLick : IFrogState
     Frog frog;
     TongueController tongue;
     float waitTime;
+    Vector3 correctAim;
+    bool rotating = false;
 
     public FrogLick(Frog frog)
     {
@@ -16,6 +18,7 @@ public class FrogLick : IFrogState
 
     public void Enter()
     {
+
         waitTime = tongue.lickInterval;
     }
 
@@ -23,15 +26,45 @@ public class FrogLick : IFrogState
     {
         if (frog.tongue.isLicking) return;
 
+        
+
         if (waitTime > 0 && !tongue.isLicking)
         {
             waitTime -= Time.deltaTime;
         }
 
-        else 
+        if (!CheckAim())
         {
-            Lick();
+            tongue.animator.SetBool("Jumping", true);
+
+            HandleRotate();
         }
+
+        else if (waitTime <= 0)
+        {
+            tongue.animator.SetBool("Jumping", false);
+            if (tongue.animator.GetCurrentAnimatorStateInfo(0).IsName("Idle")) Lick();
+        }
+    }
+
+    public bool CheckAim()
+    {
+        Vector3 frogAim = frog.transform.forward;
+        frogAim.y = 0;
+        frogAim.Normalize();
+
+        correctAim = frog.player.transform.position - frog.transform.position;
+        correctAim.y = 0;
+        correctAim.Normalize();
+        
+        return math.dot(frogAim, correctAim.normalized) > 0.99996f;
+    }
+
+    public void HandleRotate()
+    {
+        Quaternion target = Quaternion.LookRotation(correctAim);
+        Debug.Log("rotation: " + frog.transform.rotation + "\nnew rotation: " + Quaternion.RotateTowards(frog.transform.rotation, target, frog.rotationSpeed * Time.deltaTime));
+        frog.transform.rotation = Quaternion.RotateTowards(frog.transform.rotation, target, frog.rotationSpeed * Time.deltaTime);
     }
 
     public void Lick()

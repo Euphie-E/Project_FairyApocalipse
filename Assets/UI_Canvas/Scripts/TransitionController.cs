@@ -63,6 +63,10 @@ public class TransitionController : MonoBehaviour
     public int scene;
     public void Epside(int scene)
     {
+        if(DataManager.GetI() != null || SceneManager.GetActiveScene().buildIndex == 1)
+           DataManager.GetI().complete[0]=true;
+        if(DataManager.GetI() != null || SceneManager.GetActiveScene().buildIndex == 2)
+           DataManager.GetI().complete[1]=true;
         StartCoroutine(LoadEpsiode(scene));
     }
 

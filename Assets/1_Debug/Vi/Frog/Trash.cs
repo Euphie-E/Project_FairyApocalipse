@@ -5,42 +5,46 @@ public class Trash : MonoBehaviour
     [SerializeField] TrashManager manager;
     [SerializeField] int life = 3;
     [SerializeField] GameObject[] pileStates;
+    [SerializeField] TrashStateEffects[] pileStatesEffects;
+    [SerializeField] GameObject trashAura;
 
     public bool IsAlive => life > 0;
 
+    void Start()
+    {
+        if (life != pileStates.Length) Debug.LogError("NÃºmero de estados do lixo errado");
+        
+        pileStatesEffects = new TrashStateEffects[pileStates.Length];
+
+        for (int i = 0; i < pileStates.Length; i++)
+        {
+            pileStates[i].SetActive(false);
+            pileStatesEffects[i] = pileStates[i].GetComponent<TrashStateEffects>();
+        }
+
+        pileStates[life - 1].SetActive(true);
+    }
+
     public void TakeDamage()
     {
-        if (life <= 0) return;
+        if (life < 0) return;
 
         life--;
 
-        if (pileStates != null &&
-            life >= 0 &&
-            life < pileStates.Length)
+        if (life > 0)
         {
-            GameObject state = pileStates[life];
+            pileStates[life].SetActive(false);
+            pileStatesEffects[life]?.PlayEffects();
 
-            if (state != null)
-            {
-                // Verifica se o estado possui efeitos
-                TrashStateEffects effects =
-                    state.GetComponent<TrashStateEffects>();
-
-                // Executa os efeitos, caso existam
-                if (effects != null)
-                {
-                    effects.PlayEffects();
-                }
-
-                // Desativa o estado destruído
-                state.SetActive(false);
-            }
+            pileStates[life - 1]?.SetActive(true);
         }
 
-        if (life == 0)
+        else
         {
-            if (manager != null)
-                manager.DestroyPile();
+            pileStates[life].SetActive(false);
+            pileStatesEffects[life]?.PlayEffects();
+            
+            if (manager != null) manager.DestroyPile(trashAura);
         }
     }
 }
