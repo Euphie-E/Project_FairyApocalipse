@@ -27,6 +27,7 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
     PlayerDeathController deathController;
 
     [Header("Movement")]
+    public bool canMove { get; private set; }
     [SerializeField] private float maxSpeed = 6f;
     [SerializeField] private float acceleration = 25f;
     [SerializeField] private float deceleration = 30f;
@@ -119,6 +120,7 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
     private void Start()
     {
         wasGrounded = true;
+        isGrounded = true;
         cameraTransform = Camera.main.transform;
         FutureCollision();
 
@@ -130,15 +132,19 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
     {
         if (!characterController.enabled) return;
 
+        UpdateDashStatus();
         if (isDashing)
         {
             UpdateDash();
             return;
         }
 
-        UpdateDashStatus();
+        
         CheckGrounded();
         UpdateAnimatorGrounded();
+
+        if (!canMove) return;
+
         HandleLandingVFX();
 
         if (StartDash())
@@ -923,5 +929,14 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
         weakImpactOrigin = null;
         weakImpactStartTime = 0f;
         weakImpactEndTime = 0f;
+    }
+    public void StopMovement()
+    {
+        canMove = false;
+    }
+
+    public void AllowMovement()
+    {
+        canMove = true;
     }
 }

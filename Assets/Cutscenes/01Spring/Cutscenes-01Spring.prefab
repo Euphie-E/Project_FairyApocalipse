@@ -46,7 +46,7 @@ PlayableDirector:
   m_Enabled: 1
   serializedVersion: 3
   m_PlayableAsset: {fileID: 11400000, guid: 3fd28a6dd1dcb494e9cc4d6de9339bdd, type: 2}
-  m_InitialState: 1
+  m_InitialState: 0
   m_WrapMode: 2
   m_DirectorUpdateMode: 0
   m_InitialTime: 0
@@ -735,6 +735,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   startCutscene: 1
+  girlAnimator: {fileID: 0}
   startingCutscene: {fileID: 2259569981167443431}
   midgameCutscenes:
   - {fileID: 2455752393397368800}
@@ -1105,8 +1106,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7900150749123146499}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.4053809, z: 0, w: 0.91414785}
-  m_LocalPosition: {x: -42.01, y: -133.27, z: 128.84981}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1115,7 +1116,7 @@ Transform:
   - {fileID: 760655041178255443}
   - {fileID: 999089265459127527}
   m_Father: {fileID: 1465678588573764318}
-  m_LocalEulerAnglesHint: {x: 0, y: 47.83, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!320 &2455752393397368800
 PlayableDirector:
   m_ObjectHideFlags: 0
