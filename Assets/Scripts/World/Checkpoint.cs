@@ -45,8 +45,13 @@ public class Checkpoint : Savable
         if (hasBeenActivated && !allowReactivation)
             return;
 
-        LevelManager.Get()?.SetLastCheckpoint(index);
-        GCamarada.AudioManager.I?.PlayClip("CheckPoint");
+       LevelManager.Get()?.SetLastCheckpoint(index);
+
+        if (!hasBeenActivated)
+        {
+            hasBeenActivated = true;
+            GCamarada.AudioManager.I?.PlayClip("CheckPoint");
+        }
     }
 
     // Chamado pelo LevelManager quando ativado.

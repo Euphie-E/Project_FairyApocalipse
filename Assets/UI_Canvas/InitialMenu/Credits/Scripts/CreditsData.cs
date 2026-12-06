@@ -4,6 +4,6 @@ using UnityEngine;
 public class CreditsData : ScriptableObject
 {
     public Sprite image, logo;
-    [TextArea] public string texto;
+    [TextArea (3,10)] public string texto;
     public string name;
 }
