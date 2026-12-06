@@ -18,12 +18,17 @@ public class PlantTrunkGrowth : MonoBehaviour
     [Header("Rotacao")]
     public Transform rotacaoPivot;
 
+
+
     [Tooltip("Rotacao adicional no inicio do crescimento")]
     public Vector3 rotacaoInicial =
         new Vector3(0f, 60f, 10f);
 
     public AnimationCurve curvaRotacao =
         AnimationCurve.EaseInOut(0, 0, 1, 1);
+
+    [Header("Minimapa")]
+    [SerializeField] private GameObject arvoreMinimap;
 
     private Quaternion rotacaoFinal;
 
@@ -48,6 +53,8 @@ public class PlantTrunkGrowth : MonoBehaviour
 
     private bool crescendo;
 
+  
+
     private void Awake()
     {
         if (troncoRenderer == null)
@@ -69,6 +76,11 @@ public class PlantTrunkGrowth : MonoBehaviour
             Debug.LogError("Mesh do tronco nao encontrada!", this);
             enabled = false;
             return;
+        }
+
+        if (arvoreMinimap != null)
+        {
+            arvoreMinimap.SetActive(false);
         }
 
         Bounds bounds = filtro.sharedMesh.bounds;
@@ -152,7 +164,14 @@ public class PlantTrunkGrowth : MonoBehaviour
 
             DefinirCrescimento(1f);
             AplicarRotacao(1f);
+
+            if (arvoreMinimap != null)
+            {
+                arvoreMinimap.SetActive(true);
+            }
         }
+
+        
     }
 
     [ContextMenu("Reiniciar Crescimento")]
