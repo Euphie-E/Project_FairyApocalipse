@@ -521,6 +521,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 139.351, y: -7.947998, z: -5.1970215}
+--- !u!1 &1334804431 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1436695795526473202, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
+  m_PrefabInstance: {fileID: 8736053941206171024}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1884721215 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4521223746699546522, guid: 200499a01927aee4fa2e615ca9130631, type: 3}
@@ -587,7 +592,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
-  m_FirstSelected: {fileID: 0}
+  m_FirstSelected: {fileID: 1334804431}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!4 &1913625641
@@ -38961,6 +38966,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3585679168446528331, guid: 919865054a568f74ebdd5e96209c7e3b, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4948675190035576257, guid: 919865054a568f74ebdd5e96209c7e3b, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -50222,6 +50231,30 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: InitialMenuController, Assembly-CSharp
       objectReference: {fileID: 0}
+    - target: {fileID: 1655622464610672573, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
+      propertyPath: m_Type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655622464610672573, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1740820879, guid: 6a3a9db14f1b79d4597179c71cd3df0c, type: 3}
+    - target: {fileID: 1655622464610672573, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
+      propertyPath: m_Color.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655622464610672573, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655622464610672573, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1655622464610672573, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3188256280474862856, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
       propertyPath: m_Name
       value: Canvas
@@ -50273,6 +50306,38 @@ PrefabInstance:
     - target: {fileID: 6145977875434038199, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
       propertyPath: m_PresetInfoIsWorld
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6756237999456744308, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
+      propertyPath: m_Colors.m_NormalColor.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6756237999456744308, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
+      propertyPath: m_Colors.m_PressedColor.b
+      value: 0.08566214
+      objectReference: {fileID: 0}
+    - target: {fileID: 6756237999456744308, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
+      propertyPath: m_Colors.m_PressedColor.g
+      value: 0.5188679
+      objectReference: {fileID: 0}
+    - target: {fileID: 6756237999456744308, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
+      propertyPath: m_Colors.m_PressedColor.r
+      value: 0.25875983
+      objectReference: {fileID: 0}
+    - target: {fileID: 6756237999456744308, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
+      propertyPath: m_Colors.m_SelectedColor.b
+      value: 0.4481132
+      objectReference: {fileID: 0}
+    - target: {fileID: 6756237999456744308, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
+      propertyPath: m_Colors.m_SelectedColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6756237999456744308, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
+      propertyPath: m_Colors.m_SelectedColor.r
+      value: 0.53867584
+      objectReference: {fileID: 0}
+    - target: {fileID: 6756237999456744308, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
+      propertyPath: m_Colors.m_HighlightedColor.a
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6756237999456744308, guid: 78b2194cdbb27f44b963c211da664bf2, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size

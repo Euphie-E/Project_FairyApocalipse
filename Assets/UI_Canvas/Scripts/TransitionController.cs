@@ -6,6 +6,7 @@ public class TransitionController : MonoBehaviour
 {
     public static TransitionController instance;
     [SerializeField] Animator transition;
+    [SerializeField] Animator loadingAnim;
     void Start()
     {
         if (instance == null)
@@ -37,6 +38,7 @@ public class TransitionController : MonoBehaviour
             return;
         }
         transition.SetTrigger("Start");
+        loadingAnim.SetTrigger("Start");
     }
     public void NextLevel()
     {
@@ -52,6 +54,7 @@ public class TransitionController : MonoBehaviour
     IEnumerator LoadScene()
     {
         transition.SetTrigger("End");
+        loadingAnim.SetTrigger("End");
         yield return new WaitForSeconds(1);
         SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex + 1);
         //transition.SetTrigger("Start");
@@ -70,9 +73,11 @@ public class TransitionController : MonoBehaviour
     IEnumerator LoadEpsiode(int index)
     {
         transition.SetTrigger("End");
+        loadingAnim.SetTrigger("End");
         yield return new WaitForSeconds(1);
         SceneManager.LoadSceneAsync(index);
-        transition.SetTrigger("Start");
+        //transition.SetTrigger("Start");
+        //wloadingAnim.SetTrigger("Start");
     }
 
     public void Quit()
