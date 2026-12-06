@@ -115,7 +115,7 @@ public class PlayerInput : MonoBehaviour
         else if (cenaAtual == 2) SceneManager.LoadScene(1);
     }
 
-    private void ReiniciarCena()
+    public void ReiniciarCena()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
