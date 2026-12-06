@@ -86,6 +86,17 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
     private float DashSpeed => dashDistance / dashDuration;
     [SerializeField] private CinemachineCamera cinemachineCamera;
 
+    [Header("External Impact")]
+    private Transform weakImpactOrigin;
+
+    private float weakImpactStartTime;
+    private float weakImpactEndTime;
+
+    private float weakImpactGroundSpeed;
+    private float weakImpactAirSpeed;
+
+    private bool weakImpactAllowed = true;
+
     private void OnEnable()
     {
         canDash = true;
@@ -93,7 +104,8 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
 
     private void OnDisable()
     {
-        isDashing = false;        
+        isDashing = false;
+        ClearWeakImpact();
     }
 
     private void Awake()
@@ -141,7 +153,23 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
         HandleFootsteps();
 
         Vector3 velocity = CalculateFinalVelocity();
+
+        Vector3 weakImpactVelocity = GetWeakImpactVelocity();
+
+        // Respeita a inclinação do terreno
+        if (isGrounded && verticalVelocity <= 0f)
+        {
+            weakImpactVelocity = Vector3.ProjectOnPlane(
+                weakImpactVelocity,
+                groundNormal
+            );
+        }
+
+        // Soma o impacto à movimentação normal
+        velocity += weakImpactVelocity;
+
         velocity = ApplySteepContact(velocity);
+
         bool groundedBeforeMove = isGrounded;
 
         CollisionFlags flags = characterController.Move(velocity * Time.deltaTime);
@@ -161,14 +189,33 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
             }
         }
 
-        if ((flags & CollisionFlags.Above) != 0 && verticalVelocity > 0f) //Bateu no teto
-            verticalVelocity *= 0.5f;
-
         if ((flags & CollisionFlags.Sides) != 0)
         {
-            Vector3 actual = characterController.velocity; actual.y = 0f;
-            if (actual.sqrMagnitude < horizontalVelocity.sqrMagnitude)
+            Vector3 actual = characterController.velocity;
+            actual.y = 0f;
+
+            if (weakImpactVelocity.sqrMagnitude > 0.0001f)
+            {
+                float speed = horizontalVelocity.magnitude;
+
+                if (speed > 0.0001f)
+                {
+                    Vector3 direction = horizontalVelocity / speed;
+
+                    float actualSpeed = Vector3.Dot(
+                        actual,
+                        direction
+                    );
+
+                    horizontalVelocity = direction *
+                        Mathf.Clamp(actualSpeed, 0f, speed);
+                }
+            }
+            else if (actual.sqrMagnitude <
+                     horizontalVelocity.sqrMagnitude)
+            {
                 horizontalVelocity = actual;
+            }
         }
 
         if (groundedBeforeMove && !characterController.isGrounded)
@@ -746,13 +793,17 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
     public void PastCollision()
     {
         groundLayerMask = groundLayerMaskPast;
+
+        weakImpactAllowed = false;
+        ClearWeakImpact();
     }
 
     public void FutureCollision()
     {
         groundLayerMask = groundLayerMaskFuture;
-    }
 
+        weakImpactAllowed = true;
+    }
     public void ResetMotionForDeath()
     {
         horizontalVelocity = Vector3.zero;
@@ -760,7 +811,7 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
 
         hasJumped = false;
         mushroomBounceActive = false;
-
+        ClearWeakImpact();
         isGrounded = false;
         isSliding = false;
         isDashing = false;
@@ -796,5 +847,81 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
         transform.rotation = Quaternion.LookRotation(forward);
 
         lastFacingDirection = forward;
+    }
+
+    public void StartWeakImpact(
+    Transform origin,
+    float duration,
+    float groundSpeed,
+    float airSpeed)
+    {
+        if (!weakImpactAllowed ||
+            origin == null ||
+            duration <= 0f ||
+            !characterController.enabled)
+            return;
+
+        weakImpactOrigin = origin;
+
+        weakImpactStartTime = Time.unscaledTime;
+        weakImpactEndTime = Time.unscaledTime + duration;
+
+        weakImpactGroundSpeed = Mathf.Max(0f, groundSpeed);
+        weakImpactAirSpeed = Mathf.Max(0f, airSpeed);
+    }
+
+    private Vector3 GetWeakImpactVelocity()
+    {
+        if (!weakImpactAllowed ||
+            weakImpactOrigin == null ||
+            Time.unscaledTime >= weakImpactEndTime)
+        {
+            ClearWeakImpact();
+            return Vector3.zero;
+        }
+
+        // Direção contrária à origem do impacto
+        Vector3 direction =
+            transform.position - weakImpactOrigin.position;
+
+        // Impede que o impacto altere a altura do pulo
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude < 0.0001f)
+        {
+            direction = weakImpactOrigin.forward;
+            direction.y = 0f;
+
+            if (direction.sqrMagnitude < 0.0001f)
+                direction = Vector3.forward;
+        }
+
+        direction.Normalize();
+
+        // Verifica se a menina está no chão ou no ar
+        bool grounded = isGrounded && verticalVelocity <= 0f;
+
+        float speed = grounded
+            ? weakImpactGroundSpeed
+            : weakImpactAirSpeed;
+
+        // Progresso do impacto
+        float progress = Mathf.InverseLerp(
+            weakImpactStartTime,
+            weakImpactEndTime,
+            Time.unscaledTime
+        );
+
+        // Começa forte e termina suave
+        float intensity = Mathf.Lerp(1f, 0.25f, progress);
+
+        return direction * speed * intensity;
+    }
+
+    private void ClearWeakImpact()
+    {
+        weakImpactOrigin = null;
+        weakImpactStartTime = 0f;
+        weakImpactEndTime = 0f;
     }
 }
