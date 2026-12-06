@@ -24,21 +24,19 @@ public class PlayerAnimatorController : MonoBehaviour
 
         //else if (swing.enabled) UpdateSwingAnimation();
 
-        float speed;
-        if (movement.enabled == true)
-        {
-            speed = movement.horizontalVelocity.magnitude;
-        }   
-        else
-        {
-            speed = 0;
-        }
-
+        float speed = 0;
         bool isGrounded = false;
         if (PlayerStateController.Instance.currentPlayerState == PlayerStateController.PlayerState.Walking)
+        {
+            speed = movement.horizontalVelocity.magnitude;
             isGrounded = movement.animatorGrounded;
+        }
         else if (PlayerStateController.Instance.currentPlayerState == PlayerStateController.PlayerState.Cutscene)
+        {
             isGrounded = true;
+            speed = 0;
+        }
+            
         bool isSwinging = swing.isSwinging;
         float swingDir = swing.swingDir;
 
