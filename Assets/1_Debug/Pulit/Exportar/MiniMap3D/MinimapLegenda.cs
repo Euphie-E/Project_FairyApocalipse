@@ -11,12 +11,15 @@ public sealed class MinimapLegenda : MonoBehaviour
     [SerializeField] private MinimapController controller;
     [SerializeField] private GameObject painelMinimapa;
     [SerializeField] private TMP_Text textoEpoca;
+    [Tooltip("Objeto visual exibido quando o mapa esta desbloqueado, mas fechado. Deve ficar fora do painel do mapa.")]
+    [SerializeField] private GameObject papelAmassado;
 
     [Header("Textos")]
     [SerializeField] private string textoPassado = "PASSADO";
     [SerializeField] private string textoFuturo = "FUTURO";
 
     private bool configurado;
+    private bool papelValido;
     private MinimapController controllerInscrito;
 
     private void OnEnable()
@@ -31,6 +34,10 @@ public sealed class MinimapLegenda : MonoBehaviour
                 "O painel nao pode conter o controller, a camera ou este componente.", this);
             return;
         }
+
+        papelValido = ValidarPapel();
+        if (papelAmassado != null && !papelValido)
+            Debug.LogWarning("MinimapLegenda: o papel amassado deve ser um objeto visual separado do painel, sem conter o controller, a camera ou este componente.", this);
 
         controllerInscrito = controller;
         controllerInscrito.EpocaMapaAlterada += AtualizarEpoca;
@@ -79,6 +86,21 @@ public sealed class MinimapLegenda : MonoBehaviour
         return textoEpoca.transform.IsChildOf(painel);
     }
 
+    private bool ValidarPapel()
+    {
+        if (papelAmassado == null) return false;
+        Transform papel = papelAmassado.transform;
+        Transform painel = painelMinimapa.transform;
+        if (papel == painel || papel.IsChildOf(painel) || painel.IsChildOf(papel) ||
+            transform == papel || transform.IsChildOf(papel) ||
+            controller.transform == papel || controller.transform.IsChildOf(papel))
+            return false;
+
+        Camera cameraMapa = controller.CameraMinimapa;
+        return cameraMapa == null || (cameraMapa.transform != papel &&
+            !cameraMapa.transform.IsChildOf(papel));
+    }
+
     private void AtualizarEpoca(bool noPassado)
     {
         if (textoEpoca == null) return;
@@ -90,10 +112,16 @@ public sealed class MinimapLegenda : MonoBehaviour
     private void AtualizarVisibilidade()
     {
         if (painelMinimapa == null) return;
-        bool visivel = controller != null && controller.isActiveAndEnabled &&
-            controller.MapaVisivel;
+        bool desbloqueado = controller != null && controller.isActiveAndEnabled &&
+            controller.MapaDesbloqueado;
+        bool visivel = desbloqueado && controller.MapaVisivel;
+        bool mostrarPapel = desbloqueado && !visivel;
+
         if (painelMinimapa.activeSelf != visivel)
             painelMinimapa.SetActive(visivel);
+
+        if (papelValido && papelAmassado != null && papelAmassado.activeSelf != mostrarPapel)
+            papelAmassado.SetActive(mostrarPapel);
     }
 
     private void OnDisable()
@@ -104,6 +132,9 @@ public sealed class MinimapLegenda : MonoBehaviour
 
         if (configurado && painelMinimapa != null && painelMinimapa.activeSelf)
             painelMinimapa.SetActive(false);
+        if (papelValido && papelAmassado != null && papelAmassado.activeSelf)
+            papelAmassado.SetActive(false);
+        papelValido = false;
         configurado = false;
     }
 }
