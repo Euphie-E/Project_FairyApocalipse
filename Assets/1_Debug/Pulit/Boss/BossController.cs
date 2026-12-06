@@ -97,6 +97,15 @@ public class BossController : MonoBehaviour
     [SerializeField]
     private ParticleSystem[] weakImpactRockfalls;
 
+
+    [Header("Finalizacao do Boss")]
+    public string sleepState = "Base Layer.IdleSleep";
+
+    [Min(0f)]
+    public float sleepTransitionTime = 3f;
+
+    private bool fightEnded;
+    private bool sleeping;
     private void Awake()
     {
         if (animator == null)
@@ -117,6 +126,9 @@ public class BossController : MonoBehaviour
 
     private void Update()
     {
+        if (fightEnded)
+            return;
+
         if (attacking || Time.time < nextAttackTime)
             return;
 
@@ -158,7 +170,7 @@ public class BossController : MonoBehaviour
 
     public void EnterZone(BossAttackZone zone)
     {
-        if (zone == null)
+        if (fightEnded || zone == null)
             return;
 
         Debug.Log("EnterZone: " + zone.name +
@@ -442,5 +454,91 @@ public class BossController : MonoBehaviour
     public void Event_StrongEarthquake()
     {
         Debug.Log("Animation Event STRONG ignorado");
+    }
+
+    [ContextMenu("Boss/Finalizar Boss Fight")]
+    public void FinalizarBossFight()
+    {
+        if (fightEnded)
+            return;
+
+        fightEnded = true;
+
+        // Cancela o ataque atual
+        if (attackRoutine != null)
+        {
+            StopCoroutine(attackRoutine);
+            attackRoutine = null;
+        }
+
+        attacking = false;
+        impactTriggered = false;
+
+        // Limpa as zonas de ataque
+        quakeZones.Clear();
+        activeAttackZones.Clear();
+
+        // Desativa danos e avisos
+        if (damageEvents != null)
+            damageEvents.DisableAll();
+
+        if (warningEvents != null)
+            warningEvents.HideAll();
+
+        // Encerra os efeitos dos terremotos
+        if (strongEarthquakeVFX != null)
+            strongEarthquakeVFX.Stop();
+
+        if (weakEarthquakeVFX != null)
+            weakEarthquakeVFX.Stop();
+
+        // Encerra a emissão das pedras
+        if (weakImpactRockfalls != null)
+        {
+            foreach (ParticleSystem rocks in weakImpactRockfalls)
+            {
+                if (rocks != null)
+                    rocks.Stop();
+            }
+        }
+
+        // Retorna para o Idle
+        if (animator != null)
+        {
+            animator.CrossFadeInFixedTime(
+                idleState,
+                transitionTime,
+                0
+            );
+        }
+    }
+
+    [ContextMenu("Boss/Dormir")]
+    public void BossDormir()
+    {
+        if (sleeping || animator == null)
+            return;
+
+        if (!animator.HasState(
+            0, Animator.StringToHash(sleepState)))
+        {
+            Debug.LogError(
+                "Estado nao encontrado: " + sleepState,
+                this
+            );
+
+            return;
+        }
+
+        FinalizarBossFight();
+
+        sleeping = true;
+
+        animator.CrossFadeInFixedTime(
+            sleepState,
+            sleepTransitionTime,
+            0,
+            0f
+        );
     }
 }
