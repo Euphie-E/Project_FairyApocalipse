@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class PlantTrunkGrowth : MonoBehaviour
@@ -32,10 +33,10 @@ public class PlantTrunkGrowth : MonoBehaviour
         Shader.PropertyToID("_GrowthHeight");
 
     private static readonly int GrowthAxis =
-    Shader.PropertyToID("_GrowthAxis");
+        Shader.PropertyToID("_GrowthAxis");
 
     private static readonly int EnableGrowth =
-    Shader.PropertyToID("_EnableGrowth");
+        Shader.PropertyToID("_EnableGrowth");
 
     private Vector3 eixoCrescimento = Vector3.up;
 
@@ -55,7 +56,7 @@ public class PlantTrunkGrowth : MonoBehaviour
 
         if (troncoRenderer == null)
         {
-            Debug.LogError("Tronco nao encontrado!");
+            Debug.LogError("Tronco nao encontrado!", this);
             enabled = false;
             return;
         }
@@ -65,36 +66,49 @@ public class PlantTrunkGrowth : MonoBehaviour
 
         if (filtro == null || filtro.sharedMesh == null)
         {
-            Debug.LogError("Mesh do tronco nao encontrada!");
+            Debug.LogError("Mesh do tronco nao encontrada!", this);
             enabled = false;
             return;
         }
 
         Bounds bounds = filtro.sharedMesh.bounds;
 
-        // Descobre o eixo escolhido no material.
+        // Le o eixo diretamente do material,
+        // respeitando direcoes positivas e negativas.
         Material material = troncoRenderer.sharedMaterial;
 
         if (material != null && material.HasProperty(GrowthAxis))
         {
             Vector4 eixo = material.GetVector(GrowthAxis);
 
-            if (eixo.x > 0.5f)
-                eixoCrescimento = Vector3.right;
-            else if (eixo.z > 0.5f)
-                eixoCrescimento = Vector3.forward;
+            Vector3 direcao = new Vector3(
+                eixo.x,
+                eixo.y,
+                eixo.z
+            );
+
+            if (direcao.sqrMagnitude > 0.000001f)
+                eixoCrescimento = direcao.normalized;
             else
                 eixoCrescimento = Vector3.up;
         }
 
-        // Calcula os limites no eixo escolhido.
-        alturaMinima = Vector3.Dot(
-            bounds.min, eixoCrescimento
-        ) - 0.01f;
+        // Calcula os limites corretamente,
+        // inclusive em eixos negativos e diagonais.
+        Vector3 extensoes = bounds.extents;
 
-        alturaMaxima = Vector3.Dot(
-            bounds.max, eixoCrescimento
-        ) + 0.01f;
+        float centroProjetado = Vector3.Dot(
+            bounds.center,
+            eixoCrescimento
+        );
+
+        float raioProjetado =
+            Mathf.Abs(eixoCrescimento.x) * extensoes.x +
+            Mathf.Abs(eixoCrescimento.y) * extensoes.y +
+            Mathf.Abs(eixoCrescimento.z) * extensoes.z;
+
+        alturaMinima = centroProjetado - raioProjetado - 0.01f;
+        alturaMaxima = centroProjetado + raioProjetado + 0.01f;
 
         propriedades = new MaterialPropertyBlock();
 
@@ -122,7 +136,7 @@ public class PlantTrunkGrowth : MonoBehaviour
         tempo += Time.deltaTime;
 
         float progresso = Mathf.Clamp01(
-            tempo / duracao
+            tempo / Mathf.Max(0.1f, duracao)
         );
 
         float crescimento = Mathf.Clamp01(
@@ -144,7 +158,9 @@ public class PlantTrunkGrowth : MonoBehaviour
     [ContextMenu("Reiniciar Crescimento")]
     public void IniciarCrescimento()
     {
-        if (!Application.isPlaying)
+        if (!Application.isPlaying ||
+            propriedades == null ||
+            troncoRenderer == null)
             return;
 
         tempo = 0f;
@@ -152,6 +168,7 @@ public class PlantTrunkGrowth : MonoBehaviour
 
         DefinirCrescimento(0f);
         AplicarRotacao(0f);
+
         GCamarada.AudioManager.I?.PlayClip("Folha");
     }
 
@@ -170,6 +187,7 @@ public class PlantTrunkGrowth : MonoBehaviour
             valor
         );
 
+        // Preserva outras propriedades do Renderer.
         troncoRenderer.GetPropertyBlock(propriedades);
 
         propriedades.SetFloat(

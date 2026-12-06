@@ -59,6 +59,22 @@ public class MinimapController : MonoBehaviour
     [SerializeField] private float inclinacaoMaxima = 65f;
 
 
+    [Header("Colisao da Camera")]
+    [SerializeField] private bool evitarColisaoCamera = true;
+    [Tooltip("Layers dos colliders originais comuns as duas epocas. Nao inclua Player nem as layers do minimapa.")]
+    [SerializeField] private LayerMask colisaoComum;
+    [Tooltip("Opcional: colliders originais exclusivos do passado.")]
+    [SerializeField] private LayerMask colisaoPassado;
+    [Tooltip("Opcional: colliders originais exclusivos do futuro.")]
+    [SerializeField] private LayerMask colisaoFuturo;
+    [Min(0.05f)]
+    [SerializeField] private float raioColisaoCamera = 0.3f;
+    [Min(0f)]
+    [SerializeField] private float margemColisaoCamera = 0.15f;
+    [Min(0f)]
+    [SerializeField] private float alturaOrigemColisao = 0.8f;
+
+
     [Header("Suavizacao")]
 
     [Min(0.01f)]
@@ -774,6 +790,8 @@ public class MinimapController : MonoBehaviour
             rotacao * Vector3.forward *
             configuracaoAtual.distanciaCamera;
 
+        posicaoCamera = CorrigirColisaoCamera(posicaoCamera);
+
         cameraMinimapa.transform.SetPositionAndRotation(
             posicaoCamera,
             rotacao
@@ -784,6 +802,49 @@ public class MinimapController : MonoBehaviour
                 0.1f,
                 configuracaoAtual.tamanhoOrtografico
             );
+    }
+
+
+    private Vector3 CorrigirColisaoCamera(Vector3 posicaoDesejada)
+    {
+        if (!evitarColisaoCamera || jogador == null)
+            return posicaoDesejada;
+
+        int mascara = colisaoComum.value |
+            (mapaNoPassado ? colisaoPassado.value : colisaoFuturo.value);
+
+        if (mascara == 0)
+            return posicaoDesejada;
+
+        float raio = Mathf.Max(0.05f, raioColisaoCamera);
+        Vector3 origem = jogador.position + Vector3.up * alturaOrigemColisao;
+
+        // SphereCast nao detecta corretamente uma sobreposicao inicial.
+        // Tenta uma origem alternativa, um pouco acima do jogador.
+        if (Physics.CheckSphere(origem, raio, mascara, QueryTriggerInteraction.Ignore))
+        {
+            Vector3 alternativa = origem + Vector3.up * (raio * 2f);
+            if (Physics.CheckSphere(alternativa, raio, mascara, QueryTriggerInteraction.Ignore))
+                return posicaoDesejada; // Sem origem livre: nao inventa uma posicao segura.
+            origem = alternativa;
+        }
+
+        Vector3 deslocamento = posicaoDesejada - origem;
+        float distancia = deslocamento.magnitude;
+        if (distancia <= 0.0001f)
+            return posicaoDesejada;
+
+        Vector3 direcao = deslocamento / distancia;
+        if (Physics.SphereCast(origem, raio, direcao, out RaycastHit impacto,
+            distancia, mascara, QueryTriggerInteraction.Ignore))
+        {
+            // Recuo imediato: nao suavizar atraves de uma parede.
+            float distanciaSegura = Mathf.Max(0f,
+                impacto.distance - Mathf.Max(0f, margemColisaoCamera));
+            return origem + direcao * distanciaSegura;
+        }
+
+        return posicaoDesejada;
     }
 
 
