@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class FairyAmberPickup : MonoBehaviour
@@ -23,6 +22,10 @@ public class FairyAmberPickup : MonoBehaviour
         if (amber != null)
             amber.SetActive(true);
     }
+    void TocarAudio()
+    {
+        GCamarada.AudioManager.I?.PlayClip("fadinha uiui2");
+    }
     private void OnTriggerEnter(Collider other)
     {
         if (collected) return;
@@ -30,6 +33,8 @@ public class FairyAmberPickup : MonoBehaviour
         {
             Collect(timeTravel);  
         }
+        GCamarada.AudioManager.I?.PlayClip("fadinha uiui");
+        Invoke("TocarAudio", 2f);
     }
 
     public void Collect(TimeTravel player)
