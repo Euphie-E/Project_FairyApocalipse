@@ -210,8 +210,9 @@ public class TimeTravel : MonoBehaviour
         isTravelling = true;
         travelDurationTimer = travelDuration;
 
-        GCamarada.AudioManager.I?.PlayClip("Ambiente");
-        GCamarada.AudioManager.I?.PlayClip("Ambiente1");
+        GCamarada.AudioManager.I?.PlayClip("Ambiente", true);
+        GCamarada.AudioManager.I?.PlayClip("Ambiente1", true);
+        GCamarada.AudioManager.I?.StopClip("AmbienteFuturo");
 
         PlayTravelSound();
         Debug.Log("Viajei pro passado");
@@ -270,6 +271,9 @@ public class TimeTravel : MonoBehaviour
         if (!force && !CheckTravel()) return;
         isTravelling = false;
         GCamarada.AudioManager.I?.UpdateMusicTimeline(false);
+        GCamarada.AudioManager.I?.StopClip("Ambiente");
+        GCamarada.AudioManager.I?.StopClip("Ambiente1");
+        GCamarada.AudioManager.I?.PlayClip("AmbienteFuturo", true);
         Debug.Log("Voltei pro futuro");
 
         // Física do futuro

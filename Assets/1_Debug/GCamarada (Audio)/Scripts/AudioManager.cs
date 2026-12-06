@@ -1,5 +1,6 @@
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -89,6 +90,7 @@ namespace GCamarada
                     timeTravel.isTravelling
                 );
             }
+            StartCoroutine(StartAmbientWithFade("AmbienteFuturo"));
         }
 
         private void OnDestroy()
@@ -673,5 +675,69 @@ namespace GCamarada
                 slider.GetComponentInChildren<TextMeshProUGUI>()
             );
         }
+
+        private IEnumerator StartAmbientWithFade(string clipName)
+        {
+            for (int i = 0; i < audioInfo.Count; i++)
+            {
+                var audio = audioInfo[i];
+
+                if (audio.clipName != clipName)
+                    continue;
+
+                AudioClip clipToPlay = GetRandomClip(audio);
+
+                if (clipToPlay == null)
+                {
+                    Debug.LogWarning($"Nenhum AudioClip configurado: {clipName}");
+                    yield break;
+                }
+
+                AudioSource source = GetRuntimeSource(
+                    i,
+                    audio,
+                    clipSources
+                );
+
+                if (source == null)
+                    yield break;
+
+                float targetVolume = audio.source.volume;
+
+                source.Stop();
+                source.clip = clipToPlay;
+                source.loop = true;
+                source.volume = 0f;
+                source.mute = !CanPlayAudio(audio.timeline);
+                source.Play();
+
+                // Espera 7 segundos
+                yield return new WaitForSeconds(7f);
+
+                // Aumenta o volume gradualmente durante 3 segundos
+                float timer = 0f;
+                float fadeDuration = 3f;
+
+                while (timer < fadeDuration)
+                {
+                    timer += Time.deltaTime;
+
+                    source.volume = Mathf.Lerp(
+                        0f,
+                        targetVolume,
+                        timer / fadeDuration
+                    );
+
+                    yield return null;
+                }
+
+                source.volume = targetVolume;
+
+                yield break;
+            }
+
+            Debug.LogWarning($"Áudio não encontrado: {clipName}");
+        }
+
     }
 }
