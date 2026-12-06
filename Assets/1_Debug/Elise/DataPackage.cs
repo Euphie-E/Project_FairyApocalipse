@@ -97,6 +97,7 @@ public class PlayerDataGroup
     public bool[] Meca;
     public bool[] Diario;
     public bool[] Complete = new bool[4];
+    public float[] Floats;
     public PlayerDataGroup(int size)
     {
         group = new PlayerData[size];

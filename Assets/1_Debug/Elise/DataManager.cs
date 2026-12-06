@@ -16,6 +16,7 @@ public class DataManager : MonoBehaviour
     public bool[] diario;
     public bool[] meca;
     public bool[] complete;
+    public float[] floats;
     public static DataManager Instance {get; private set;}
     public static DataManager GetI()
     {
@@ -148,7 +149,8 @@ public class DataManager : MonoBehaviour
             CollectedGnomes = gnomes,
             Meca = meca,
             Diario = diario,
-            Complete = complete
+            Complete = complete,
+            Floats = floats
         };
         string json = JsonUtility.ToJson(
             playerDataGroup,
@@ -277,6 +279,8 @@ public class DataManager : MonoBehaviour
         if(gnomes==null || gnomes.Length == 0) gnomes = new bool[14];
         complete = playerDataGroup.Complete;
         if(complete==null || complete.Length == 0) complete = new bool[4];
+        floats = playerDataGroup.Floats;
+        if(floats==null || floats.Length == 0) floats = new float[10];
     }
     
     public void AddData(Data data, int value)
