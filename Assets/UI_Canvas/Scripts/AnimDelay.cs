@@ -1,16 +1,29 @@
 using UnityEngine;
+using System.Collections;
 
 public class AnimDelay : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public Animator animator;
+    public float tempoDeDelay;
+
+    public bool inChild;
+
     void Start()
     {
+        if(inChild)
+        {
+            animator = GetComponentInChildren<Animator>();
+        }
+        else
+        {
+            animator = GetComponent<Animator>();
+        }
         
+        Invoke(nameof(PlayAnim), tempoDeDelay);
     }
 
-    // Update is called once per frame
-    void Update()
+    void PlayAnim()
     {
-        
+        animator.SetTrigger("Play");
     }
 }
