@@ -153,19 +153,26 @@ public class MinimapController : MonoBehaviour
     [SerializeField] private bool mapaVisivel = true;
 
 
+    [Header("Linha Temporal do Mapa")]
+    [SerializeField] private bool mapaNoPassado = true;
+    [Tooltip("Desativado: o mapa nao acompanha a viagem temporal do jogador.")]
+    [SerializeField] private bool seguirLinhaTemporalJogador = false;
+
     [Header("Controles")]
 
     [SerializeField] private bool utilizarAtalhos = true;
 
 #if ENABLE_INPUT_SYSTEM
 
-    [SerializeField] private Key teclaExpandir = Key.Tab;
+    [UnityEngine.Serialization.FormerlySerializedAs("teclaExpandir")]
+    [SerializeField] private Key teclaAlternarEpoca = Key.Tab;
     [SerializeField] private Key teclaVisibilidade = Key.M;
     [SerializeField] private Key teclaPulso = Key.Q;
 
 #elif ENABLE_LEGACY_INPUT_MANAGER
 
-    [SerializeField] private KeyCode teclaExpandir = KeyCode.Tab;
+    [UnityEngine.Serialization.FormerlySerializedAs("teclaExpandir")]
+    [SerializeField] private KeyCode teclaAlternarEpoca = KeyCode.Tab;
     [SerializeField] private KeyCode teclaVisibilidade = KeyCode.M;
     [SerializeField] private KeyCode teclaPulso = KeyCode.Q;
 
@@ -252,13 +259,22 @@ public class MinimapController : MonoBehaviour
     private float duracaoRetornoAtual;
 
     private bool inicializado;
+    private bool mapaDesbloqueado = true;
+    private bool epocaAplicada;
+    private bool ultimaEpocaAplicada;
 
 
     // Propriedades publicas para outros sistemas.
 
     public bool MapaExpandido => mapaExpandido;
 
-    public bool MapaVisivel => mapaVisivel;
+    public bool MapaDesbloqueado => mapaDesbloqueado;
+    public bool MapaVisivel => mapaDesbloqueado && mapaVisivel;
+    public bool MapaNoPassado => mapaNoPassado;
+    public Transform Jogador => jogador;
+    public Camera CameraMinimapa => cameraMinimapa;
+    public RectTransform InterfaceMinimapa => interfaceMinimapa;
+    public event System.Action<bool> EpocaMapaAlterada;
     public bool RenderizarNesteFrame => renderizarNesteFrame;
     public int QuantidadeMateriaisRuntime => materiaisRuntime.Count;
 
@@ -273,7 +289,7 @@ public class MinimapController : MonoBehaviour
     public bool PulsoDisponivel =>
         inicializado &&
         permitirPulso &&
-        mapaVisivel &&
+        MapaVisivel &&
         !PulsoAtivo &&
         Time.unscaledTime >= proximoPulso;
 
@@ -315,6 +331,7 @@ public class MinimapController : MonoBehaviour
         InicializarValores();
 
         inicializado = true;
+        DefinirEpocaMapa(mapaNoPassado);
 
         AtualizarVisibilidade();
         AtualizarCamera(1f);
@@ -355,7 +372,7 @@ public class MinimapController : MonoBehaviour
 
     private void Update()
     {
-        if (!inicializado || !utilizarAtalhos)
+        if (!inicializado || !mapaDesbloqueado || !utilizarAtalhos)
             return;
 
 #if ENABLE_INPUT_SYSTEM
@@ -365,10 +382,10 @@ public class MinimapController : MonoBehaviour
         if (teclado == null)
             return;
 
-        if (teclaExpandir != Key.None &&
-            teclado[teclaExpandir].wasPressedThisFrame)
+        if (teclaAlternarEpoca != Key.None &&
+            teclado[teclaAlternarEpoca].wasPressedThisFrame)
         {
-            AlternarTamanho();
+            AlternarEpocaMapa();
         }
 
         if (teclaVisibilidade != Key.None &&
@@ -385,8 +402,8 @@ public class MinimapController : MonoBehaviour
 
 #elif ENABLE_LEGACY_INPUT_MANAGER
 
-        if (Input.GetKeyDown(teclaExpandir))
-            AlternarTamanho();
+        if (Input.GetKeyDown(teclaAlternarEpoca))
+            AlternarEpocaMapa();
 
         if (Input.GetKeyDown(teclaVisibilidade))
             AlternarVisibilidade();
@@ -409,8 +426,13 @@ public class MinimapController : MonoBehaviour
         if (!inicializado)
             return;
 
+        if (!epocaAplicada || ultimaEpocaAplicada != mapaNoPassado)
+        {
+            DefinirEpocaMapa(mapaNoPassado);
+        }
+
         AtualizarVisibilidade();
-        if (!mapaVisivel || jogador == null || cameraPrincipal == null ||
+        if (!MapaVisivel || jogador == null || cameraPrincipal == null ||
             cameraMinimapa == null || !cameraMinimapa.gameObject.activeInHierarchy)
         {
             SolicitarRenderizacao();
@@ -470,7 +492,7 @@ public class MinimapController : MonoBehaviour
         if (cameraMinimapa == null || cameraMinimapa == cameraPrincipal)
             return;
         bool deveRenderizar = isActiveAndEnabled && inicializado &&
-            mapaVisivel && renderizarNesteFrame;
+            MapaVisivel && renderizarNesteFrame;
         if (cameraMinimapa.enabled != deveRenderizar)
             cameraMinimapa.enabled = deveRenderizar;
     }
@@ -1024,18 +1046,18 @@ public class MinimapController : MonoBehaviour
 
     private void AtualizarVisibilidade()
     {
+        bool visivel = MapaVisivel && isActiveAndEnabled;
         if (cameraMinimapa != null && cameraMinimapa != cameraPrincipal &&
-            cameraMinimapa.enabled != mapaVisivel)
+            cameraMinimapa.enabled != visivel)
         {
-            cameraMinimapa.enabled = mapaVisivel;
+            cameraMinimapa.enabled = visivel;
         }
 
         if (interfaceMinimapa != null &&
-            interfaceMinimapa.gameObject.activeSelf != mapaVisivel)
+            interfaceMinimapa.gameObject != gameObject &&
+            interfaceMinimapa.gameObject.activeSelf != visivel)
         {
-            interfaceMinimapa.gameObject.SetActive(
-                mapaVisivel
-            );
+            interfaceMinimapa.gameObject.SetActive(visivel);
         }
     }
 
@@ -1067,7 +1089,25 @@ public class MinimapController : MonoBehaviour
 
     public void AlternarVisibilidade()
     {
+        if (!mapaDesbloqueado) return;
         DefinirVisibilidade(!mapaVisivel);
+    }
+
+    // Bloqueio de progressao independente da visibilidade escolhida pelo jogador.
+    // O controlador continua reutilizavel em projetos sem coleta da fada.
+    public void DefinirDesbloqueado(bool desbloqueado)
+    {
+        if (mapaDesbloqueado == desbloqueado) return;
+        mapaDesbloqueado = desbloqueado;
+        if (desbloqueado)
+            mapaVisivel = true;
+        else
+        {
+            renderizarNesteFrame = false;
+            CancelarPulso();
+        }
+        SolicitarRenderizacao();
+        if (inicializado) AtualizarVisibilidade();
     }
 
 
@@ -1089,33 +1129,53 @@ public class MinimapController : MonoBehaviour
     }
 
 
-    // Altera somente as duas layers temporais do minimapa.
-    // Preserva todas as outras layers ja configuradas na camera.
+    // Compatibilidade: chamadas existentes de TimeTravel nao mudam
+    // o mapa quando o modo independente estiver ativo.
     public void DefinirLinhaTemporal(bool noPassado)
+    {
+        if (seguirLinhaTemporalJogador)
+            DefinirEpocaMapa(noPassado);
+    }
+
+    // Entrada explicita para TAB, UI e outros controles do mapa.
+    public void AlternarEpocaMapa()
+    {
+        if (!mapaDesbloqueado) return;
+        DefinirEpocaMapa(!mapaNoPassado);
+    }
+
+    public void DefinirEpocaMapa(bool noPassado)
     {
         if (cameraMinimapa == null || cameraMinimapa == cameraPrincipal)
             return;
 
         int layerPassado = LayerMask.NameToLayer("MinimapPast");
         int layerFuturo = LayerMask.NameToLayer("MinimapFuture");
-
-        // Evita alterar a mascara se a configuracao estiver incompleta.
         if (layerPassado < 0 || layerFuturo < 0)
+        {
+            Debug.LogWarning("Minimapa: configure as layers MinimapPast e MinimapFuture.", this);
+            // Mantem a selecao anterior quando nao for possivel aplicar a mascara.
+            mapaNoPassado = ultimaEpocaAplicada;
+            epocaAplicada = true;
             return;
+        }
 
         int mascaraPassado = 1 << layerPassado;
         int mascaraFuturo = 1 << layerFuturo;
-
         int mascara = cameraMinimapa.cullingMask;
         mascara &= ~(mascaraPassado | mascaraFuturo);
         mascara |= noPassado ? mascaraPassado : mascaraFuturo;
-
         cameraMinimapa.cullingMask = mascara;
 
-        // Atualiza a imagem no proximo LateUpdate, sem esperar o limite de FPS.
-        // Nao habilita a camera se o minimapa estiver oculto.
+        bool mudou = epocaAplicada && ultimaEpocaAplicada != noPassado;
+        mapaNoPassado = noPassado;
+        ultimaEpocaAplicada = noPassado;
+        epocaAplicada = true;
         proximaRenderizacao = -1;
+        if (mudou)
+            EpocaMapaAlterada?.Invoke(mapaNoPassado);
     }
+
 
     // Compatibilidade com os metodos anteriores.
 

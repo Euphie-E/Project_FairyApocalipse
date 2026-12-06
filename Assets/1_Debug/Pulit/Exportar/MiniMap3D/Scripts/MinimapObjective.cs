@@ -5,7 +5,16 @@ using UnityEngine.UI;
 [DefaultExecutionOrder(1100)]
 public class MinimapObjective : MonoBehaviour
 {
+    public enum LinhaTemporalObjetivo
+    {
+        AutomaticoPorHierarquia = 0,
+        Comum = 1,
+        Passado = 2,
+        Futuro = 3
+    }
+
     [Header("Referencias")]
+    [SerializeField] private MinimapController controller;
     [SerializeField] private Transform jogador;
     [SerializeField] private Camera cameraMinimapa;
     [SerializeField] private RectTransform interfaceMinimapa;
@@ -21,6 +30,11 @@ public class MinimapObjective : MonoBehaviour
     [Min(0.1f)]
     [SerializeField] private float alcanceMaximo = 50f;
 
+    [Header("Linha Temporal")]
+    [SerializeField]
+    private LinhaTemporalObjetivo linhaTemporal =
+        LinhaTemporalObjetivo.AutomaticoPorHierarquia;
+
     [Header("Indicadores de Borda")]
     [SerializeField] private bool mostrarIndicadorBorda = true;
 
@@ -35,6 +49,7 @@ public class MinimapObjective : MonoBehaviour
     {
         public Renderer renderer;
         public Image indicador;
+        public LinhaTemporalObjetivo epocaHierarquia;
 
         public int propriedadeSobrescrita = -1;
     }
@@ -66,10 +81,63 @@ public class MinimapObjective : MonoBehaviour
     private void Awake()
     {
         bloco = new MaterialPropertyBlock();
-
+        ResolverReferencias();
         RefreshRenderers();
+        if (controller == null)
+            Debug.LogWarning("MinimapObjective: associe o MinimapController para filtrar objetivos temporais.", this);
     }
 
+
+    private void ResolverReferencias()
+    {
+        if (controller == null)
+            controller = GetComponentInParent<MinimapController>(true);
+
+        if (controller == null) return;
+        if (jogador == null) jogador = controller.Jogador;
+        if (cameraMinimapa == null) cameraMinimapa = controller.CameraMinimapa;
+        if (interfaceMinimapa == null) interfaceMinimapa = controller.InterfaceMinimapa;
+    }
+
+    // A epoca automatica e calculada ao montar o cache, nao a cada frame.
+    private LinhaTemporalObjetivo IdentificarEpoca(Transform alvo)
+    {
+        Transform limite = controller != null ? controller.transform : transform;
+        for (Transform t = alvo; t != null; t = t.parent)
+        {
+            if (t == limite && t != transform) break;
+            string nome = t.name;
+            if (string.Equals(nome, "Past", System.StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(nome, "Passado", System.StringComparison.OrdinalIgnoreCase))
+                return LinhaTemporalObjetivo.Passado;
+            if (string.Equals(nome, "Future", System.StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(nome, "Futuro", System.StringComparison.OrdinalIgnoreCase))
+                return LinhaTemporalObjetivo.Futuro;
+            if (string.Equals(nome, "Common", System.StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(nome, "Comum", System.StringComparison.OrdinalIgnoreCase))
+                return LinhaTemporalObjetivo.Comum;
+            if (t == limite) break;
+        }
+        return LinhaTemporalObjetivo.Comum;
+    }
+
+    private bool PertenceAoGrupo(Renderer renderer)
+    {
+        // Um grupo filho com seu proprio script tem controle exclusivo.
+        for (Transform t = renderer.transform; t != null && t != transform; t = t.parent)
+            if (t.GetComponent<MinimapObjective>() != null) return false;
+        return true;
+    }
+
+    private bool EpocaVisivel(Objetivo objetivo, bool noPassado)
+    {
+        LinhaTemporalObjetivo epoca = linhaTemporal == LinhaTemporalObjetivo.AutomaticoPorHierarquia
+            ? objetivo.epocaHierarquia : linhaTemporal;
+        if (epoca == LinhaTemporalObjetivo.Comum) return true;
+        if (controller == null) return false;
+        return noPassado ? epoca == LinhaTemporalObjetivo.Passado
+                         : epoca == LinhaTemporalObjetivo.Futuro;
+    }
 
     private void LateUpdate()
     {
@@ -85,8 +153,10 @@ public class MinimapObjective : MonoBehaviour
             objetivoAtivo &&
             jogador != null &&
             cameraMinimapa != null &&
-            cameraMinimapa.isActiveAndEnabled;
+            cameraMinimapa.isActiveAndEnabled &&
+            (controller == null || (controller.isActiveAndEnabled && controller.MapaVisivel));
 
+        bool noPassado = controller != null && controller.MapaNoPassado;
         float alcanceQuadrado =
             alcanceMaximo * alcanceMaximo;
 
@@ -99,7 +169,9 @@ public class MinimapObjective : MonoBehaviour
             }
 
             if (!grupoVisivel ||
-                !objetivo.renderer.gameObject.activeInHierarchy)
+                !EpocaVisivel(objetivo, noPassado) ||
+                !objetivo.renderer.gameObject.activeInHierarchy ||
+                (cameraMinimapa.cullingMask & (1 << objetivo.renderer.gameObject.layer)) == 0)
             {
                 objetivo.renderer.enabled = false;
 
@@ -129,6 +201,8 @@ public class MinimapObjective : MonoBehaviour
 
     public void RefreshRenderers()
     {
+        if (!Application.isPlaying) return;
+        ResolverReferencias();
         foreach (Objetivo objetivo in objetivos)
             RestaurarCorMaterial(objetivo);
 
@@ -141,9 +215,11 @@ public class MinimapObjective : MonoBehaviour
 
         foreach (Renderer r in renderers)
         {
+            if (!PertenceAoGrupo(r)) continue;
             Objetivo objetivo = new Objetivo
             {
                 renderer = r,
+                epocaHierarquia = IdentificarEpoca(r.transform),
                 indicador = CriarIndicador(r.gameObject.name)
             };
 
