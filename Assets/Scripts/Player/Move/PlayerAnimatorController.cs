@@ -38,10 +38,11 @@ public class PlayerAnimatorController : MonoBehaviour
         if (PlayerStateController.Instance.currentPlayerState == PlayerStateController.PlayerState.Walking)
             isGrounded = movement.animatorGrounded;
         else if (PlayerStateController.Instance.currentPlayerState == PlayerStateController.PlayerState.Cutscene)
-            isGrounded = cutsceneMovement.IsGrounded;
+            isGrounded = true;
         bool isSwinging = swing.isSwinging;
         float swingDir = swing.swingDir;
 
+        //animator.SetBool("isAnimatorWorking", true);
         animator.SetFloat("Speed", speed, 0.1f, Time.deltaTime);
         animator.SetFloat("VerticalSpeed", movement.verticalVelocity, 0.1f, Time.deltaTime);
         animator.SetBool("isGrounded", isGrounded);

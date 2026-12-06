@@ -78,6 +78,25 @@ public class BossController : MonoBehaviour
 
     private bool impactTriggered;
 
+    [Header("Weak Impact - Player Displacement")]
+
+    [SerializeField]
+    private PlayerMovement weakImpactPlayer;
+
+    [SerializeField]
+    private Transform weakImpactOrigin;
+
+    [SerializeField, Min(0f)]
+    private float weakImpactGroundSpeed = 2.2f;
+
+    [SerializeField, Min(0f)]
+    private float weakImpactAirSpeed = 0.7f;
+
+    [Header("Weak Impact - Rockfall")]
+
+    [SerializeField]
+    private ParticleSystem[] weakImpactRockfalls;
+
     private void Awake()
     {
         if (animator == null)
@@ -367,18 +386,52 @@ public class BossController : MonoBehaviour
 
     private void DoWeakImpact()
     {
-        Debug.Log("IMPACTO FRACO por tempo em " + (Time.time - attackStartTime).ToString("F2") + " s");
+        Debug.Log(
+            "IMPACTO FRACO por tempo em " +
+            (Time.time - attackStartTime).ToString("F2") +
+            " s"
+        );
 
         onWeakEarthquake?.Invoke();
 
+        // VFX existente
         if (weakEarthquakeVFX != null)
         {
             weakEarthquakeVFX.Stop();
             weakEarthquakeVFX.Play();
         }
 
+        // Camera Shake existente
         if (cameraShake != null)
-            cameraShake.Shake(weakShakeMagnitude, weakShakeDuration, weakShakeFrequency);
+        {
+            cameraShake.Shake(
+                weakShakeMagnitude,
+                weakShakeDuration,
+                weakShakeFrequency
+            );
+        }
+
+        // NOVO: Deslocamento da menina
+        if (weakImpactPlayer != null &&
+            weakImpactOrigin != null)
+        {
+            weakImpactPlayer.StartWeakImpact(
+                weakImpactOrigin,
+                weakShakeDuration,
+                weakImpactGroundSpeed,
+                weakImpactAirSpeed
+            );
+        }
+
+        // NOVO: Queda de pedras nas bordas
+        if (weakImpactRockfalls != null)
+        {
+            foreach (ParticleSystem rocks in weakImpactRockfalls)
+            {
+                if (rocks != null)
+                    rocks.Play();
+            }
+        }
     }
 
     public void Event_WeakEarthquake()

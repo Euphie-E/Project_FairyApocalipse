@@ -5,6 +5,7 @@ public class CutsceneManager : MonoBehaviour
 {
     public static CutsceneManager Instance;
     public bool startCutscene = true;
+    [SerializeField] private Animator girlAnimator;
 
     [Header("Starting")]
     [SerializeField] private PlayableDirector startingCutscene;
@@ -61,10 +62,14 @@ public class CutsceneManager : MonoBehaviour
             return;
 
         midgameCutscenes[cutsceneID].Play();
+
+        girlAnimator.SetBool("isGrounded", true);
     }
 
     public void PlayCutscene(CutsceneType type)
     {
+        CutsceneStartSettings();
+
         switch (type)
         {
             case CutsceneType.Starting:
@@ -74,6 +79,8 @@ public class CutsceneManager : MonoBehaviour
                 PlayEndingCutscene();
                 break;
         }
+
+        girlAnimator.SetBool("isGrounded", true);
     }
 
     private void CutsceneStartSettings()

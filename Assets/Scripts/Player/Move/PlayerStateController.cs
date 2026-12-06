@@ -82,12 +82,12 @@ public class PlayerStateController : MonoBehaviour
     public void StartCutsceneState()
     {
         currentPlayerState = PlayerState.Cutscene;
-        playerMovement.enabled = false;
+        playerMovement.StopMovement();
     }
 
     public void StopCutsceneState()
     {
         currentPlayerState = PlayerState.Walking;
-        playerMovement.enabled = true;
+        playerMovement.AllowMovement();
     }
 }
