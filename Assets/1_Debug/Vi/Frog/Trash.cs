@@ -48,7 +48,7 @@ public class Trash : MonoBehaviour
             pileStates[life].SetActive(false);
             pileStatesEffects[life]?.PlayEffects();
             
-            if (LickArea != null) LickArea.SetActive(false);
+            if (LickArea != null) Destroy(LickArea);
 
             if (manager != null) manager.DestroyPile(trashAura);
         }
