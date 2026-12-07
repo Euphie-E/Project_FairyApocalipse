@@ -7,7 +7,7 @@ public class InitialMenuController : MonoBehaviour
     public GameObject[] blockLevel;
     public void Start()
     {
-        if(DataManager.GetI()?.complete[0]??false)
+        if(DataManager.GetI() != null && DataManager.GetI().complete[0])
             blockLevel[0].SetActive(false);
         transition = FindFirstObjectByType<TransitionController>();
     }
