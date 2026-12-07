@@ -97,7 +97,7 @@ public class TongueController : MonoBehaviour
 
     void Update()
     {
-        Debug.Log(animator.speed);
+//        Debug.Log(animator.speed);
         if (isLicking/*  && animator.GetCurrentAnimatorStateInfo(0).IsName("Lick") */) 
         {
             if (isGoing)

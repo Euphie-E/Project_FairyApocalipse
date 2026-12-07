@@ -31,19 +31,12 @@ public class MenuController : MonoBehaviour
         
         timeTravel = LevelManager.Get().Player.GetComponent<TimeTravel>();
         iconTimeTravel.sprite = iconTimeAvalible;
-    }
-    void OnEnable()
-    {
         PlayerInput.Instance?.AddAction(Pause, 6);
-    }
-    void OnDisable()
-    {
-        PlayerInput.Instance?.RemoveAction(Pause, 6);
     }
 
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.Escape))
+        /* if(Input.GetKeyDown(KeyCode.Escape))
         {
             if (pausePanel.activeSelf)
             {
@@ -54,7 +47,7 @@ public class MenuController : MonoBehaviour
                 PauseEffect();
             }
             
-        }
+        } */
 
         TimeTravelIcon();
         
