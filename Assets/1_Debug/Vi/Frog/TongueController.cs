@@ -63,6 +63,7 @@ public class TongueController : MonoBehaviour
 
     public void Go()
     {
+        Debug.Log("zerei");
         animator.speed = 0f;
         isGoing = true;
     }
@@ -86,6 +87,7 @@ public class TongueController : MonoBehaviour
 
     void Update()
     {
+        Debug.Log(animator.speed);
         if (isLicking/*  && animator.GetCurrentAnimatorStateInfo(0).IsName("Lick") */) 
         {
             if (isGoing)
@@ -118,6 +120,7 @@ public class TongueController : MonoBehaviour
 
                 if (progress <= 0.05f)
                 {
+                    Debug.Log("voltei");
                     animator.speed = 1f;
                 }
             }
