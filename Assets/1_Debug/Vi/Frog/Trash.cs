@@ -7,6 +7,7 @@ public class Trash : MonoBehaviour
     [SerializeField] GameObject[] pileStates;
     [SerializeField] TrashStateEffects[] pileStatesEffects;
     [SerializeField] GameObject trashAura;
+    [SerializeField] GameObject LickArea;
 
     public bool IsAlive => life > 0;
 
@@ -27,7 +28,10 @@ public class Trash : MonoBehaviour
 
     public void TakeDamage()
     {
+        //Debug.Log("Começou a tomar dano e tinha " + life + " de vida");
         if (life < 0) return;
+
+        //Debug.Log("Continuou a tomar dano e tenho " + life + " de vida");
 
         life--;
 
@@ -44,6 +48,8 @@ public class Trash : MonoBehaviour
             pileStates[life].SetActive(false);
             pileStatesEffects[life]?.PlayEffects();
             
+            if (LickArea != null) LickArea.SetActive(false);
+
             if (manager != null) manager.DestroyPile(trashAura);
         }
     }

@@ -13,7 +13,7 @@ public class TongueTip : MonoBehaviour
 
         else if (other.CompareTag("Weak Spot"))
         {
-            Debug.Log("Entrou");
+//            Debug.Log("Entrou");
             other.GetComponent<WeakSpot>().TakeDamage();
         }
 
