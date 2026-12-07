@@ -104,6 +104,10 @@ public class DataManager : MonoBehaviour
 
         //GnomeProgress.NotifyChanged();
     }
+    public void Save()
+    {
+        SaveData();
+    }
 
     IEnumerator Cycle()
     {
