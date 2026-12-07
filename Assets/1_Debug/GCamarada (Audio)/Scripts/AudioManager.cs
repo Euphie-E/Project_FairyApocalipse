@@ -93,6 +93,11 @@ namespace GCamarada
 
             switch (cena)
             {
+                case 0:
+
+                    PlayFullMusic("fase0");
+
+                    break;
                 case 1:
 
                     PlayFullMusic("fase1");
@@ -100,6 +105,8 @@ namespace GCamarada
                     StartCoroutine(StartAmbientWithFade("AmbienteFuturo"));
                     StartCoroutine(StartAmbientWithFade("Ambiente"));
                     StartCoroutine(StartAmbientWithFade("Ambiente1"));
+                    StartCoroutine(StartAmbientWithFade("ambienceFuture02"));
+                    StartCoroutine(StartAmbientWithFade("ambienceFuture03"));
 
                     break;
 
@@ -108,7 +115,12 @@ namespace GCamarada
                     PlayFullMusic("fase2");
 
                     // Adicionar os ambientes da fase 2 aqui.
+                    StartCoroutine(StartAmbientWithFade("AmbienteFuturo"));
                     StartCoroutine(StartAmbientWithFade("Ambientefase2"));
+                    StartCoroutine(StartAmbientWithFade("ambienceFase02_pass"));
+                    StartCoroutine(StartAmbientWithFade("ambienceFuture02"));
+                    StartCoroutine(StartAmbientWithFade("aguaFase02"));
+
 
                     break;
             }
