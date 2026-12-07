@@ -14,7 +14,7 @@ public class PauseData : MonoBehaviour
                 sliders[c].SetValueWithoutNotify(a[c]);
             }
         floats = new float[sliders.Length];
-        for (int c = 0; c < a.Length; c++)
+        for (int c = 0; c < floats.Length; c++)
         {
             floats[c] = sliders[c].value;
         }
