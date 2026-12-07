@@ -1,5 +1,7 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.SceneManagement;
 
 public class CutsceneManager : MonoBehaviour
 {
@@ -76,7 +78,10 @@ public class CutsceneManager : MonoBehaviour
                 PlayStartingCutscene();
                 break;
             case CutsceneType.Ending:
-                PlayEndingCutscene();
+                if (SceneManager.GetActiveScene().name == "01Spring")
+                    StartCoroutine(FinalCutscene());
+                else
+                    StartCoroutine(FinalCutscene2());
                 break;
         }
 
@@ -92,5 +97,23 @@ public class CutsceneManager : MonoBehaviour
     {
         PlayerStateController.Instance.StartMovement();
         PlayerStateController.Instance.StopCutsceneState();
+    }
+
+    IEnumerator FinalCutscene()
+    {
+        PlayEndingCutscene();
+
+        yield return new WaitForSeconds(19f);
+
+        TransitionController.instance.NextLevel();
+    }
+
+    IEnumerator FinalCutscene2()
+    {
+        PlayEndingCutscene();
+
+        yield return new WaitForSeconds(22f);
+
+        TransitionController.instance.Epside(0);
     }
 }
