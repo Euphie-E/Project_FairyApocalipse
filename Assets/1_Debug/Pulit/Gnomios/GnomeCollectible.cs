@@ -34,6 +34,7 @@ public class GnomeCollectible : MonoBehaviour
                 GnomeHUD.Self.RefreshHUD();
             }
         }
+        GCamarada.AudioManager.I?.PlayClip("gnomio");
         gameObject.SetActive(false);
     }
 }

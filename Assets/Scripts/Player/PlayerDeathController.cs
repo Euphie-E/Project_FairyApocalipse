@@ -226,14 +226,15 @@ public class PlayerDeathController : MonoBehaviour
 
         PlayDeathDissolve();
 
+        
         if (deathVFX != null)
         {
             deathVFX.Stop();
             deathVFX.Reinit();
             deathVFX.Play();
         }
-
         deathSequenceCoroutine = StartCoroutine(DeathSequenceRoutine());
+        GCamarada.AudioManager.I?.PlayClip("morte");
     }
 
     private IEnumerator DeathSequenceRoutine()

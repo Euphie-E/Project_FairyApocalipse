@@ -26,8 +26,10 @@ public class FairyAmberPickup : MonoBehaviour
     {
         GCamarada.AudioManager.I?.PlayClip("fadinha uiui2");
     }
+
     private void OnTriggerEnter(Collider other)
     {
+        GCamarada.AudioManager.I?.PlayClip("ambar");
         if (collected) return;
         if (other.CompareTag("Player"))
         {
