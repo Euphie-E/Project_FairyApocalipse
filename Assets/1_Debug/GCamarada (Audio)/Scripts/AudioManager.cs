@@ -84,6 +84,14 @@ namespace GCamarada
 
         private void Start()
         {
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex == 1)
+            {
+                PlayFullMusic("fase1");
+                StartCoroutine(StartAmbientWithFade("AmbienteFuturo"));
+                StartCoroutine(StartAmbientWithFade("Ambiente"));
+                StartCoroutine(StartAmbientWithFade("Ambiente1"));
+            }
+
             if (timeTravel != null)
             {
                 UpdateMusicTimeline(
