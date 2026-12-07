@@ -168,19 +168,49 @@ public class BossAudioController : MonoBehaviour
     // =========================
 
     private void PlaySound(
-        AudioSource source,
-        AudioClip clip,
-        float volume)
+    AudioSource source,
+    AudioClip clip,
+    float volume)
     {
-        if (!temporalActive || !isActiveAndEnabled)
-            return;
+        Debug.Log($"[BossAudio] Evento recebido: {gameObject.name}");
 
-        if (source == null || clip == null)
+        if (!temporalActive)
+        {
+            Debug.LogWarning("[BossAudio] Linha temporal inativa!");
             return;
+        }
+
+        if (!isActiveAndEnabled)
+        {
+            Debug.LogWarning("[BossAudio] Controller desativado!");
+            return;
+        }
+
+        if (source == null)
+        {
+            Debug.LogError("[BossAudio] Audio Source ausente!");
+            return;
+        }
+
+        if (clip == null)
+        {
+            Debug.LogError("[BossAudio] Audio Clip ausente!");
+            return;
+        }
 
         source.PlayOneShot(clip, volume);
+
+        Debug.Log($"[BossAudio] Reproduzindo: {clip.name}");
     }
 
+    [ContextMenu("TESTAR AUDIO DO BOSS")]
+    private void TestarAudio()
+    {
+        PlayWeakGrowl();
+        PlayStrongGrowl();
+        PlayTailCenter();
+        PlayPawLeft();
+    }
     private void RefreshLoop()
     {
         if (mouthLoop == null)
