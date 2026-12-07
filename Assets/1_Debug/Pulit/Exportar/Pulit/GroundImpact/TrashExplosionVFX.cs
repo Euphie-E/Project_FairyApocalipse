@@ -26,6 +26,7 @@ public class TrashExplosionVFX : MonoBehaviour
 
             // Reproduz novamente
             ps.Play(true);
+            GCamarada.AudioManager.I?.PlayClip("lixao");
         }
     }
 }

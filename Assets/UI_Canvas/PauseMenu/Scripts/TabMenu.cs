@@ -16,15 +16,11 @@ public class TabMenu : MonoBehaviour
     [Header("Event to call")]
     public UnityEvent<int> OnPageIndexChanged;
 
+    private bool initialized;
+
     private void Initialize()
     {
         toggleGroup = GetComponentInChildren<ToggleGroup>();
-
-        //tabs.Clear();
-        //pages.Clear();
-
-        //tabs.AddRange(GetComponentsInChildren<Toggle>());
-        //pages.AddRange(GetComponentsInChildren<CanvasGroup>());
     }
 
     private void Reset()
@@ -35,12 +31,13 @@ public class TabMenu : MonoBehaviour
     private void OnValidate()
     {
         Initialize();
-        OpenPage(pageIndex);
-        if (tabs.Count > 0 && pageIndex < tabs.Count)
-            tabs[pageIndex].SetIsOnWithoutNotify(true);
+        if (tabs.Count == 0) return;
+
+        pageIndex = Mathf.Clamp(pageIndex, 0, tabs.Count - 1);
+        tabs[pageIndex].SetIsOnWithoutNotify(true);
     }
 
-   private void Awake()
+    private void Awake()
     {
         if (toggleGroup == null)
             toggleGroup = GetComponentInChildren<ToggleGroup>();
@@ -58,11 +55,27 @@ public class TabMenu : MonoBehaviour
             tabs[i].group = toggleGroup;
         }
 
+        initialized = true;
+    }
+
+    private void OnEnable()
+    {
+        // Roda TODA vez que o objeto é ativado (botão abrir a tela).
+        if (!initialized)
+            return;
+
+        ForcarPaginaZero();
+    }
+
+    private void ForcarPaginaZero()
+    {
         if (tabs.Count == 0 || pages.Count == 0) return;
 
         pageIndex = 0;
+
         if (tabs[0] != null)
             tabs[0].SetIsOnWithoutNotify(true);
+
         OpenPage(0);
     }
 
@@ -70,7 +83,8 @@ public class TabMenu : MonoBehaviour
     {
         foreach (var toggle in tabs)
         {
-            toggle.onValueChanged.RemoveListener(CheckForTab);
+            if (toggle != null)
+                toggle.onValueChanged.RemoveListener(CheckForTab);
         }
     }
 
@@ -78,6 +92,7 @@ public class TabMenu : MonoBehaviour
     {
         for (int i = 0; i < tabs.Count; i++)
         {
+            if (tabs[i] == null) continue;
             if (!tabs[i].isOn) continue;
             pageIndex = i;
         }
@@ -95,7 +110,6 @@ public class TabMenu : MonoBehaviour
 
             if (pages[i] == null) continue;
 
-            // Em vez de alpha/interactable/blocksRaycasts, ativa/desativa o GameObject.
             if (pages[i].gameObject.activeSelf != isActivePage)
                 pages[i].gameObject.SetActive(isActivePage);
         }
@@ -119,6 +133,7 @@ public class TabMenu : MonoBehaviour
     {
         EnsureIndexIsInRange(page);
 
-        tabs[pageIndex].isOn = true;
+        if (tabs.Count > 0 && pageIndex < tabs.Count && tabs[pageIndex] != null)
+            tabs[pageIndex].isOn = true;
     }
 }
