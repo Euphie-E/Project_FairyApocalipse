@@ -12,7 +12,8 @@ public class TrashManager : MonoBehaviour
         
         if (piles <= 0)
         {
-            TransitionController.instance.Epside(0);
+            //TransitionController.instance.Epside(0);
+            CutsceneManager.Instance.PlayCutscene(CutsceneManager.CutsceneType.Ending);
         }
     }
 }
