@@ -7,22 +7,22 @@ public class TabMenu : MonoBehaviour
 {
     [Header("Current Index")]
     [SerializeField] private int pageIndex = 0;
-    
+
     [Header("Components")]
     [SerializeField] private ToggleGroup toggleGroup;
     [SerializeField] private List<Toggle> tabs = new List<Toggle>();
     [SerializeField] private List<CanvasGroup> pages = new List<CanvasGroup>();
-    
+
     [Header("Event to call")]
     public UnityEvent<int> OnPageIndexChanged;
 
     private void Initialize()
     {
         toggleGroup = GetComponentInChildren<ToggleGroup>();
-        
+
         //tabs.Clear();
         //pages.Clear();
-        
+
         //tabs.AddRange(GetComponentsInChildren<Toggle>());
         //pages.AddRange(GetComponentsInChildren<CanvasGroup>());
     }
@@ -36,9 +36,10 @@ public class TabMenu : MonoBehaviour
     {
         Initialize();
         OpenPage(pageIndex);
-        tabs[pageIndex].SetIsOnWithoutNotify(true);
+        if (tabs.Count > 0 && pageIndex < tabs.Count)
+            tabs[pageIndex].SetIsOnWithoutNotify(true);
     }
-    
+
     private void Awake()
     {
         foreach (var toggle in tabs)
@@ -55,7 +56,7 @@ public class TabMenu : MonoBehaviour
             toggle.onValueChanged.RemoveListener(CheckForTab);
         }
     }
-    
+
     private void CheckForTab(bool value)
     {
         for (int i = 0; i < tabs.Count; i++)
@@ -63,30 +64,25 @@ public class TabMenu : MonoBehaviour
             if (!tabs[i].isOn) continue;
             pageIndex = i;
         }
-        
+
         OpenPage(pageIndex);
     }
-    
+
     private void OpenPage(int index)
     {
         EnsureIndexIsInRange(index);
-        
+
         for (int i = 0; i < pages.Count; i++)
         {
             bool isActivePage = (i == pageIndex);
-            
-            if (isActivePage)
-            {
-                pages[i].alpha = 1.0f;
-            }
-            else
-            {
-                pages[i].alpha = 0.0f;
-            }
-            pages[i].interactable = isActivePage;
-            pages[i].blocksRaycasts = isActivePage;
+
+            if (pages[i] == null) continue;
+
+            // Em vez de alpha/interactable/blocksRaycasts, ativa/desativa o GameObject.
+            if (pages[i].gameObject.activeSelf != isActivePage)
+                pages[i].gameObject.SetActive(isActivePage);
         }
-        
+
         if (Application.isPlaying)
             OnPageIndexChanged?.Invoke(pageIndex);
     }
@@ -98,14 +94,14 @@ public class TabMenu : MonoBehaviour
             Debug.Log("Esqueceu das Paginas né?");
             return;
         }
-        
+
         pageIndex = Mathf.Clamp(index, 0, pages.Count - 1);
     }
-    
+
     public void JumpToPage(int page)
     {
         EnsureIndexIsInRange(page);
-        
+
         tabs[pageIndex].isOn = true;
     }
 }
