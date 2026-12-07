@@ -59,6 +59,10 @@ public class TimeTravel : MonoBehaviour
     [SerializeField] private AudioSource travelAudioSource;
     [SerializeField] private float travelSoundDuration = 3f;
 
+    [Header("Boss Audio")]
+    [SerializeField] private BossAudioController bossPastAudio;
+    [SerializeField] private BossAudioController bossFutureAudio;
+
 
     public void SetTravelBlocked(bool blocked)
     {
@@ -111,6 +115,7 @@ public class TimeTravel : MonoBehaviour
 
         // O jogador inicia no futuro.
         SincronizarMinimapa(false);
+        SincronizarBossAudio(false);
     }
 
     /* private void OnEnable()
@@ -227,6 +232,7 @@ public class TimeTravel : MonoBehaviour
         // Visual do passado
         pastCamera.enabled = true;
         SincronizarMinimapa(true);
+        SincronizarBossAudio(true);
         //timeDome.enabled = true;
         if (DataManager.Instance != null)
             DataManager.Instance.AddData(DataManager.Data.TimeTravel, 1);
@@ -286,6 +292,7 @@ public class TimeTravel : MonoBehaviour
         // Visual do passado desligado
         pastCamera.enabled = false;
         SincronizarMinimapa(false);
+        SincronizarBossAudio(false);
         //timeDome.enabled = false;
 
 
@@ -298,6 +305,15 @@ public class TimeTravel : MonoBehaviour
     {
         if (minimapController != null)
             minimapController.DefinirLinhaTemporal(noPassado);
+    }
+
+    private void SincronizarBossAudio(bool noPassado)
+    {
+        if (bossPastAudio != null)
+            bossPastAudio.SetTemporalActive(noPassado);
+
+        if (bossFutureAudio != null)
+            bossFutureAudio.SetTemporalActive(!noPassado);
     }
 
     private void SetMainCameraToFuture()
@@ -390,6 +406,7 @@ public class TimeTravel : MonoBehaviour
 
         // Restaura tambem a linha temporal do minimapa.
         SincronizarMinimapa(false);
+        SincronizarBossAudio(false);
 
         // Reseta o shader
         if (timeTravelMaterial != null)
