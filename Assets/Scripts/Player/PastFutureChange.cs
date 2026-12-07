@@ -75,7 +75,9 @@ public class PastFutureChange : Interactable
 
             if (isFinal)
             {
-                TransitionController.instance.NextLevel();
+                //TransitionController.instance.NextLevel();
+
+                CutsceneManager.Instance.PlayCutscene(CutsceneManager.CutsceneType.Ending);
             }
 
             DisableAll(pastObject);
