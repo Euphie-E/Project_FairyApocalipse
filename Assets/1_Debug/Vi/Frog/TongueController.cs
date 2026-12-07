@@ -19,11 +19,17 @@ public class TongueController : MonoBehaviour
     private Vector3[] targetPositions;
     private Vector3[] originalPositions;
 
+    [Header("Audio")]
+    [SerializeField] private FrogAudioController frogAudio;
+
     void Start()
     {
         frog = GetComponent<Frog>();
         originalPositions = new Vector3[bones.Length];
         targetPositions = new Vector3[bones.Length];
+
+        if (frogAudio == null)
+            frogAudio = GetComponent<FrogAudioController>();
 
         for (int i = 0; i < bones.Length; i++)
         {
@@ -56,6 +62,8 @@ public class TongueController : MonoBehaviour
 
         progress = 0f;
 
+        frogAudio?.PlayTonguePrepare();
+
         animator.SetTrigger("Lick");
         isLicking = true;
         //isGoing = true;
@@ -66,6 +74,8 @@ public class TongueController : MonoBehaviour
         Debug.Log("zerei");
         animator.speed = 0f;
         isGoing = true;
+
+        frogAudio?.PlayTongueExtend();
     }
 
     /* private void CalculateTargetPositions(Transform player)
@@ -103,6 +113,8 @@ public class TongueController : MonoBehaviour
                 if (progress >= 1f)
                 {
                     isGoing = false;
+
+                    frogAudio?.PlayTongueRetract();
                 }
 
                 /* Debug.Log("progress: " + progress); */
@@ -142,7 +154,12 @@ public class TongueController : MonoBehaviour
 
     public void OnCollision()
     {
-        if (isGoing == true) isGoing = false;
+        if (isGoing == true)
+        {
+            isGoing = false;
+
+            frogAudio?.PlayTongueImpactThenRetract();
+        }
     }
 
     void OnDrawGizmos()

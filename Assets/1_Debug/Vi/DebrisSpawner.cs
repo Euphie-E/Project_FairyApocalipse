@@ -14,12 +14,17 @@ public class DebrisSpawner : MonoBehaviour
     
     private ShadowEffect shadowEffect;
     private ParticleSystem trail;
-
+    [Header("Tear Audio")]
+    [SerializeField] private AudioSource fallingAudio;
     void Start()
     {
         
         rockDebris = transform.GetChild(0);
         rockDebrisRB = rockDebris.GetComponent<Rigidbody>();
+        if (fallingAudio == null)
+        {
+            fallingAudio = rockDebris.GetComponent<AudioSource>();
+        }
         rockDebris.gameObject.SetActive(false);
 
         shadowEffect = rockDebris.transform.GetChild(0).GetComponent<ShadowEffect>();
@@ -48,6 +53,11 @@ public class DebrisSpawner : MonoBehaviour
         }
 
         rockDebris.gameObject.SetActive(true);
+        if (fallingAudio != null)
+        {
+            fallingAudio.Stop();
+            fallingAudio.Play();
+        }
     }
 
 }

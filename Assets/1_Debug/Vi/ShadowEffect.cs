@@ -29,8 +29,11 @@ public class ShadowEffect : MonoBehaviour
         if (isFalling)
         {
             float opacity = 1 - ((transform.position.y - floorHeight) / differenceHeight);
-            if (opacity <= 1) decalProjector.fadeFactor = opacity;
-            else decalProjector.fadeFactor = 1;
+
+            if (opacity <= 1)
+                decalProjector.fadeFactor = opacity;
+            else
+                decalProjector.fadeFactor = 1;
         }
     }
 
@@ -41,5 +44,4 @@ public class ShadowEffect : MonoBehaviour
         startHeight = transform.position.y;
         floorHeight = startHeight - differenceHeight;
     }
-
 }
