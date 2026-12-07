@@ -2234,10 +2234,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
+    m_SelectOnUp: {fileID: 8007935920748555666}
+    m_SelectOnDown: {fileID: 2239644876514230081}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -5501,6 +5501,18 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6895537347392359751, guid: 81d452969c9a45c45ba20f4658022d2f, type: 3}
+      propertyPath: m_Navigation.m_Mode
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6895537347392359751, guid: 81d452969c9a45c45ba20f4658022d2f, type: 3}
+      propertyPath: m_Navigation.m_SelectOnUp
+      value: 
+      objectReference: {fileID: 8157312921421307672}
+    - target: {fileID: 6895537347392359751, guid: 81d452969c9a45c45ba20f4658022d2f, type: 3}
+      propertyPath: m_Navigation.m_SelectOnDown
+      value: 
+      objectReference: {fileID: 6149041199902394269}
+    - target: {fileID: 6895537347392359751, guid: 81d452969c9a45c45ba20f4658022d2f, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -6034,6 +6046,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
+--- !u!114 &2239644876514230081 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6722603057396542679, guid: 81d452969c9a45c45ba20f4658022d2f, type: 3}
+  m_PrefabInstance: {fileID: 4782729323326215062}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!224 &2274719264570359680 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6759559873966386198, guid: 81d452969c9a45c45ba20f4658022d2f, type: 3}
@@ -6077,6 +6100,17 @@ CanvasGroup:
   m_CorrespondingSourceObject: {fileID: 3445613788357481385, guid: 81d452969c9a45c45ba20f4658022d2f, type: 3}
   m_PrefabInstance: {fileID: 4782729323326215062}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8007935920748555666 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3278142997115108868, guid: 81d452969c9a45c45ba20f4658022d2f, type: 3}
+  m_PrefabInstance: {fileID: 4782729323326215062}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!114 &8157312921421307672 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3705110211039677582, guid: 81d452969c9a45c45ba20f4658022d2f, type: 3}

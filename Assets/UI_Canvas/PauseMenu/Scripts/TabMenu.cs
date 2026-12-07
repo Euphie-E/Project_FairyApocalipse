@@ -40,13 +40,30 @@ public class TabMenu : MonoBehaviour
             tabs[pageIndex].SetIsOnWithoutNotify(true);
     }
 
-    private void Awake()
+   private void Awake()
     {
-        foreach (var toggle in tabs)
+        if (toggleGroup == null)
+            toggleGroup = GetComponentInChildren<ToggleGroup>();
+
+        if (tabs.Count == 0 || pages.Count == 0)
         {
-            toggle.onValueChanged.AddListener(CheckForTab);
-            toggle.group = toggleGroup;
+            Debug.LogWarning("TabMenu: listas 'tabs' e/ou 'pages' vazias.", this);
+            return;
         }
+
+        for (int i = 0; i < tabs.Count; i++)
+        {
+            if (tabs[i] == null) continue;
+            tabs[i].onValueChanged.AddListener(CheckForTab);
+            tabs[i].group = toggleGroup;
+        }
+
+        if (tabs.Count == 0 || pages.Count == 0) return;
+
+        pageIndex = 0;
+        if (tabs[0] != null)
+            tabs[0].SetIsOnWithoutNotify(true);
+        OpenPage(0);
     }
 
     private void OnDestroy()
