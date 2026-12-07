@@ -98,6 +98,7 @@ public class PlantBranchGrowth : MonoBehaviour
         );
 
         AplicarCrescimento(progresso);
+        GCamarada.AudioManager.I?.PlayClip("Folha");
 
         // Ativa o collider pelo tempo configurado
         if (colliderGalho != null)

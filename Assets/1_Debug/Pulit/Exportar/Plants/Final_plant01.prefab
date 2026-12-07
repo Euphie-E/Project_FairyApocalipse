@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantTrunkGrowth
   troncoRenderer: {fileID: 1184432694646642511}
-  duracao: 12
+  duracao: 8
   curvaCrescimento:
     serializedVersion: 2
     m_Curve:
@@ -116,6 +116,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  arvoreMinimap: {fileID: 0}
 --- !u!1 &5404093743598851552
 GameObject:
   m_ObjectHideFlags: 0
@@ -319,6 +320,10 @@ PrefabInstance:
       propertyPath: tronco
       value: 
       objectReference: {fileID: 4483416319208571850}
+    - target: {fileID: 380173493097459819, guid: d42693b52a8c53942b30643794301265, type: 3}
+      propertyPath: duracao
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 669811131514676448, guid: d42693b52a8c53942b30643794301265, type: 3}
       propertyPath: tronco
       value: 
@@ -335,6 +340,10 @@ PrefabInstance:
       propertyPath: tronco
       value: 
       objectReference: {fileID: 4483416319208571850}
+    - target: {fileID: 929703613574122080, guid: d42693b52a8c53942b30643794301265, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.78
+      objectReference: {fileID: 0}
     - target: {fileID: 946971029743861090, guid: d42693b52a8c53942b30643794301265, type: 3}
       propertyPath: tronco
       value: 
@@ -343,6 +352,10 @@ PrefabInstance:
       propertyPath: tronco
       value: 
       objectReference: {fileID: 4483416319208571850}
+    - target: {fileID: 985795873507942126, guid: d42693b52a8c53942b30643794301265, type: 3}
+      propertyPath: duracao
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 986262832831768049, guid: d42693b52a8c53942b30643794301265, type: 3}
       propertyPath: tronco
       value: 
@@ -359,6 +372,10 @@ PrefabInstance:
       propertyPath: tronco
       value: 
       objectReference: {fileID: 4483416319208571850}
+    - target: {fileID: 1150707287564959971, guid: d42693b52a8c53942b30643794301265, type: 3}
+      propertyPath: duracao
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1208562454886303498, guid: d42693b52a8c53942b30643794301265, type: 3}
       propertyPath: tronco
       value: 
@@ -395,6 +412,10 @@ PrefabInstance:
       propertyPath: tronco
       value: 
       objectReference: {fileID: 4483416319208571850}
+    - target: {fileID: 1714005569542291154, guid: d42693b52a8c53942b30643794301265, type: 3}
+      propertyPath: duracao
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1721876801105232665, guid: d42693b52a8c53942b30643794301265, type: 3}
       propertyPath: tronco
       value: 
@@ -403,10 +424,18 @@ PrefabInstance:
       propertyPath: tronco
       value: 
       objectReference: {fileID: 4483416319208571850}
+    - target: {fileID: 1724681176452637639, guid: d42693b52a8c53942b30643794301265, type: 3}
+      propertyPath: duracao
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1756152411553811847, guid: d42693b52a8c53942b30643794301265, type: 3}
       propertyPath: tronco
       value: 
       objectReference: {fileID: 4483416319208571850}
+    - target: {fileID: 1756152411553811847, guid: d42693b52a8c53942b30643794301265, type: 3}
+      propertyPath: duracao
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1836602581003146732, guid: d42693b52a8c53942b30643794301265, type: 3}
       propertyPath: tronco
       value: 
@@ -447,6 +476,10 @@ PrefabInstance:
       propertyPath: tronco
       value: 
       objectReference: {fileID: 4483416319208571850}
+    - target: {fileID: 3540986127531007991, guid: d42693b52a8c53942b30643794301265, type: 3}
+      propertyPath: duracao
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3613131613391411247, guid: d42693b52a8c53942b30643794301265, type: 3}
       propertyPath: tronco
       value: 
@@ -455,6 +488,10 @@ PrefabInstance:
       propertyPath: tronco
       value: 
       objectReference: {fileID: 4483416319208571850}
+    - target: {fileID: 3799778112087509955, guid: d42693b52a8c53942b30643794301265, type: 3}
+      propertyPath: duracao
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3888041933740108119, guid: d42693b52a8c53942b30643794301265, type: 3}
       propertyPath: tronco
       value: 
@@ -467,10 +504,18 @@ PrefabInstance:
       propertyPath: tronco
       value: 
       objectReference: {fileID: 4483416319208571850}
+    - target: {fileID: 3999351423754026842, guid: d42693b52a8c53942b30643794301265, type: 3}
+      propertyPath: duracao
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4014129972063491127, guid: d42693b52a8c53942b30643794301265, type: 3}
       propertyPath: tronco
       value: 
       objectReference: {fileID: 4483416319208571850}
+    - target: {fileID: 4014129972063491127, guid: d42693b52a8c53942b30643794301265, type: 3}
+      propertyPath: duracao
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4048936634418913170, guid: d42693b52a8c53942b30643794301265, type: 3}
       propertyPath: tronco
       value: 
@@ -491,6 +536,10 @@ PrefabInstance:
       propertyPath: tronco
       value: 
       objectReference: {fileID: 4483416319208571850}
+    - target: {fileID: 4145743431502782938, guid: d42693b52a8c53942b30643794301265, type: 3}
+      propertyPath: duracao
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4342828501550164047, guid: d42693b52a8c53942b30643794301265, type: 3}
       propertyPath: tronco
       value: 
@@ -583,6 +632,10 @@ PrefabInstance:
       propertyPath: tronco
       value: 
       objectReference: {fileID: 4483416319208571850}
+    - target: {fileID: 6669469415658230847, guid: d42693b52a8c53942b30643794301265, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.12
+      objectReference: {fileID: 0}
     - target: {fileID: 6719045503016685266, guid: d42693b52a8c53942b30643794301265, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -631,6 +684,10 @@ PrefabInstance:
       propertyPath: tronco
       value: 
       objectReference: {fileID: 4483416319208571850}
+    - target: {fileID: 7112272828725635094, guid: d42693b52a8c53942b30643794301265, type: 3}
+      propertyPath: duracao
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7173456361667868848, guid: d42693b52a8c53942b30643794301265, type: 3}
       propertyPath: tronco
       value: 
@@ -639,10 +696,18 @@ PrefabInstance:
       propertyPath: tronco
       value: 
       objectReference: {fileID: 4483416319208571850}
+    - target: {fileID: 7183452499060035522, guid: d42693b52a8c53942b30643794301265, type: 3}
+      propertyPath: duracao
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7211874194477483187, guid: d42693b52a8c53942b30643794301265, type: 3}
       propertyPath: tronco
       value: 
       objectReference: {fileID: 4483416319208571850}
+    - target: {fileID: 7211874194477483187, guid: d42693b52a8c53942b30643794301265, type: 3}
+      propertyPath: duracao
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7239535267464090393, guid: d42693b52a8c53942b30643794301265, type: 3}
       propertyPath: tronco
       value: 
@@ -667,6 +732,10 @@ PrefabInstance:
       propertyPath: tronco
       value: 
       objectReference: {fileID: 4483416319208571850}
+    - target: {fileID: 7902160850842848574, guid: d42693b52a8c53942b30643794301265, type: 3}
+      propertyPath: duracao
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7949701812473556779, guid: d42693b52a8c53942b30643794301265, type: 3}
       propertyPath: tronco
       value: 
