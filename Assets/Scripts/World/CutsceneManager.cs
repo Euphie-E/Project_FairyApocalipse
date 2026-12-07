@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Playables;
 
@@ -76,7 +77,7 @@ public class CutsceneManager : MonoBehaviour
                 PlayStartingCutscene();
                 break;
             case CutsceneType.Ending:
-                PlayEndingCutscene();
+                StartCoroutine(FinalCutscene());
                 break;
         }
 
@@ -92,5 +93,14 @@ public class CutsceneManager : MonoBehaviour
     {
         PlayerStateController.Instance.StartMovement();
         PlayerStateController.Instance.StopCutsceneState();
+    }
+
+    IEnumerator FinalCutscene()
+    {
+        PlayEndingCutscene();
+
+        yield return new WaitForSeconds(19f);
+
+        TransitionController.instance.NextLevel();
     }
 }
