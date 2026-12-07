@@ -156,6 +156,7 @@ public class PlantTrunkGrowth : MonoBehaviour
         );
 
         DefinirCrescimento(crescimento);
+        
         AplicarRotacao(progresso);
 
         if (progresso >= 1f)
@@ -188,7 +189,9 @@ public class PlantTrunkGrowth : MonoBehaviour
         DefinirCrescimento(0f);
         AplicarRotacao(0f);
 
-        GCamarada.AudioManager.I?.PlayClip("Folha");
+     
+
+
     }
 
     public void DefinirCrescimento(float valor)

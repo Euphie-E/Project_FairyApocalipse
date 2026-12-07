@@ -27,7 +27,7 @@ public class PlayerMovement : MonoBehaviour, IMushroomBounceReceiver
     PlayerDeathController deathController;
 
     [Header("Movement")]
-    public bool canMove { get; private set; }
+    public bool canMove { get; private set; } = true;
     [SerializeField] private float maxSpeed = 6f;
     [SerializeField] private float acceleration = 25f;
     [SerializeField] private float deceleration = 30f;
