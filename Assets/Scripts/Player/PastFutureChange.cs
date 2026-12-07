@@ -67,6 +67,11 @@ public class PastFutureChange : Interactable
             else
             {
                 plantedSeed = PlayerPocket.Instance.UseSeed();
+
+                if (!isFinal)
+                {
+                    GCamarada.AudioManager.I?.PlayClip("arvore");
+                }
             }
 
             planted = true;
