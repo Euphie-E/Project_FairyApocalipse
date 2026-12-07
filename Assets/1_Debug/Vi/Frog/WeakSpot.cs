@@ -7,6 +7,7 @@ public class WeakSpot : MonoBehaviour
 
     public void TakeDamage()
     {
+        Debug.Log("tomei mas meu takedamaged é: " + takedDamage);
         if (!takedDamage)
         {
             trash.TakeDamage();

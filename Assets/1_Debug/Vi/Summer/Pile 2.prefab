@@ -753,6 +753,7 @@ MonoBehaviour:
   - {fileID: 4379941956957572475}
   pileStatesEffects: []
   trashAura: {fileID: 8225667503673725505}
+  LickArea: {fileID: 0}
 --- !u!1001 &27882003376032221
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5497,58 +5498,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1827607685012006199, guid: 63002a22d6c1b0c40bbe60513bfe7307, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7378555144519221214}
-    - targetCorrespondingSourceObject: {fileID: 1827607685012006199, guid: 63002a22d6c1b0c40bbe60513bfe7307, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3207049600831871190}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 63002a22d6c1b0c40bbe60513bfe7307, type: 3}
 --- !u!4 &2309239724777333786 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1303553692436955021, guid: 63002a22d6c1b0c40bbe60513bfe7307, type: 3}
   m_PrefabInstance: {fileID: 3610539339186477975}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &3118674468652891808 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1827607685012006199, guid: 63002a22d6c1b0c40bbe60513bfe7307, type: 3}
-  m_PrefabInstance: {fileID: 3610539339186477975}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &7378555144519221214
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3118674468652891808}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2, y: 2, z: 0.10000028}
-  m_Center: {x: 0, y: 0, z: -0.0000019073486}
---- !u!114 &3207049600831871190
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3118674468652891808}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce74cdb585f4d8741a0aaa8594b1bcd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeakSpot
-  trash: {fileID: 0}
 --- !u!1001 &3611409294516099767
 PrefabInstance:
   m_ObjectHideFlags: 0

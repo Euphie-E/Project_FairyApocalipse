@@ -63,7 +63,7 @@ public class FrogLick : IFrogState
     public void HandleRotate()
     {
         Quaternion target = Quaternion.LookRotation(correctAim);
-        Debug.Log("rotation: " + frog.transform.rotation + "\nnew rotation: " + Quaternion.RotateTowards(frog.transform.rotation, target, frog.rotationSpeed * Time.deltaTime));
+//        Debug.Log("rotation: " + frog.transform.rotation + "\nnew rotation: " + Quaternion.RotateTowards(frog.transform.rotation, target, frog.rotationSpeed * Time.deltaTime));
         frog.transform.rotation = Quaternion.RotateTowards(frog.transform.rotation, target, frog.rotationSpeed * Time.deltaTime);
     }
 

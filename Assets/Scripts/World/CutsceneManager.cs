@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class CutsceneManager : MonoBehaviour
 {
+    public TimeTravel timeTravel;
     public static CutsceneManager Instance;
     public bool startCutscene = true;
     [SerializeField] private Animator girlAnimator;
@@ -91,12 +92,20 @@ public class CutsceneManager : MonoBehaviour
     private void CutsceneStartSettings()
     {
         PlayerStateController.Instance.StartCutsceneState();
+
+        if (timeTravel.isTravelling)
+        {
+            timeTravel.ForceReturnToFuture();
+            timeTravel.SetTravelBlocked(true);
+        }
+            
     }
 
     public void EndCutscene()
     {
         PlayerStateController.Instance.StartMovement();
         PlayerStateController.Instance.StopCutsceneState();
+        timeTravel.SetTravelBlocked(false);
     }
 
     IEnumerator FinalCutscene()

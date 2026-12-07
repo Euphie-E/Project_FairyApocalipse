@@ -84,21 +84,34 @@ namespace GCamarada
 
         private void Start()
         {
-            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex == 1)
-            {
-                PlayFullMusic("fase1");
-                StartCoroutine(StartAmbientWithFade("AmbienteFuturo"));
-                StartCoroutine(StartAmbientWithFade("Ambiente"));
-                StartCoroutine(StartAmbientWithFade("Ambiente1"));
-            }
+            int cena = UnityEngine.SceneManagement.SceneManager
+                .GetActiveScene().buildIndex;
 
-            if (timeTravel != null)
+            UpdateMusicTimeline(
+                timeTravel != null && timeTravel.isTravelling
+            );
+
+            switch (cena)
             {
-                UpdateMusicTimeline(
-                    timeTravel.isTravelling
-                );
+                case 1:
+
+                    PlayFullMusic("fase1");
+
+                    StartCoroutine(StartAmbientWithFade("AmbienteFuturo"));
+                    StartCoroutine(StartAmbientWithFade("Ambiente"));
+                    StartCoroutine(StartAmbientWithFade("Ambiente1"));
+
+                    break;
+
+                case 2:
+
+                    PlayFullMusic("fase2");
+
+                    // Adicionar os ambientes da fase 2 aqui.
+                    StartCoroutine(StartAmbientWithFade("Ambientefase2"));
+
+                    break;
             }
-            StartCoroutine(StartAmbientWithFade("AmbienteFuturo"));
         }
 
         private void OnDestroy()

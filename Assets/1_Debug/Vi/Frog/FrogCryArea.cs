@@ -18,4 +18,9 @@ public class FrogCryArea : MonoBehaviour
             frog.ChangeState(new FrogIdle(frog));
         }
     }
+
+    void OnDestroy()
+    {
+        frog.ChangeState(new FrogIdle(frog));
+    }
 }
