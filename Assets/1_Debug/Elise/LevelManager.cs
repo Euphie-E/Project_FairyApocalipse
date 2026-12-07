@@ -71,12 +71,12 @@ public class LevelManager : MonoBehaviour
                     Checkpoints.Sort((P1, P2) => P1.saveData.ID.CompareTo(P2.saveData.ID));
                     break;
                 case Savable.Types.PastFutureChange:
-                    if(PastFutureChange.Any(id => id.saveData.ID == s.saveData.ID))
+                    /* if(PastFutureChange.Any(id => id.saveData.ID == s.saveData.ID))
                     {
                         Error(s,"Duplicate ID: "+ s.saveData.ID,s.gameObject);
                         return;
                     }
-                    PastFutureChange.Add(s);
+                    PastFutureChange.Add(s); */
                     break;
                 default:
                     break;
