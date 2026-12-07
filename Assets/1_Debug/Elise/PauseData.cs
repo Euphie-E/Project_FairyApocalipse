@@ -11,8 +11,6 @@ public class PauseData : MonoBehaviour
         if(a != null && a.Length == sliders.Length)
             for (int c = 0; c < a.Length; c++)
             {
-                sliders[c].maxValue = 100;
-                sliders[c].minValue = 0;
                 sliders[c].SetValueWithoutNotify(a[c]);
             }
         floats = new float[sliders.Length];
