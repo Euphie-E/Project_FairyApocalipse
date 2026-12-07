@@ -108,6 +108,7 @@ namespace GCamarada
                     PlayFullMusic("fase2");
 
                     // Adicionar os ambientes da fase 2 aqui.
+                    StartCoroutine(StartAmbientWithFade("AmbienteFuturo"));
                     StartCoroutine(StartAmbientWithFade("Ambientefase2"));
 
                     break;
