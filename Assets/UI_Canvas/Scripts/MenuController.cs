@@ -77,6 +77,14 @@ public class MenuController : MonoBehaviour
     
     void Pause(InputAction.CallbackContext ctx)
     {
+        if (pausePanel.activeSelf)
+        {
+            UnPauseEffect();
+        }
+        else
+        {
+            PauseEffect();
+        }
         return;
     }
 
