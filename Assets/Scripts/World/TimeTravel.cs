@@ -63,28 +63,6 @@ public class TimeTravel : MonoBehaviour
     [SerializeField] private BossAudioController bossPastAudio;
     [SerializeField] private BossAudioController bossFutureAudio;
 
-    [Header("Ambientes - Cena Index 1")]
-    [SerializeField]
-    private string[] ambientePastCena1 =
-{
-    "Ambiente",
-    "Ambiente1"
-};
-
-    [SerializeField]
-    private string[] ambienteFutureCena1 =
-    {
-    "AmbienteFuturo"
-};
-
-    [Header("Ambientes - Cena Index 2")]
-    [SerializeField]
-    private string[] ambientePastCena2 =
-        new string[0];
-
-    [SerializeField]
-    private string[] ambienteFutureCena2 =
-        new string[0];
     public void SetTravelBlocked(bool blocked)
     {
         TravelBlocked = blocked;
@@ -137,7 +115,7 @@ public class TimeTravel : MonoBehaviour
         // O jogador inicia no futuro.
         SincronizarMinimapa(false);
         SincronizarBossAudio(false);
-        SincronizarAmbientes(false);
+        GCamarada.AudioManager.I?.UpdateMusicTimeline(false);
     }
 
     /* private void OnEnable()
@@ -148,9 +126,8 @@ public class TimeTravel : MonoBehaviour
     private void OnDisable()
     {
         StopTravelSound();
-        PararTodosAmbientes();
         // playerMap.Disable();
-    } 
+    }
 
     private void Update()
     {
@@ -239,7 +216,7 @@ public class TimeTravel : MonoBehaviour
         isTravelling = true;
         travelDurationTimer = travelDuration;
 
-        SincronizarAmbientes(true);
+        GCamarada.AudioManager.I?.UpdateMusicTimeline(true);
 
         PlayTravelSound();
         Debug.Log("Viajei pro passado");
@@ -259,7 +236,7 @@ public class TimeTravel : MonoBehaviour
         if (DataManager.Instance != null)
             DataManager.Instance.AddData(DataManager.Data.TimeTravel, 1);
     }
-  
+
     private void PlayTravelSound()
     {
         if (travelAudioSource == null) return;
@@ -296,7 +273,6 @@ public class TimeTravel : MonoBehaviour
         if (!force && !CheckTravel()) return;
         isTravelling = false;
         GCamarada.AudioManager.I?.UpdateMusicTimeline(false);
-        SincronizarAmbientes(false);
         Debug.Log("Voltei pro futuro");
 
         // Física do futuro
@@ -310,7 +286,6 @@ public class TimeTravel : MonoBehaviour
         pastCamera.enabled = false;
         SincronizarMinimapa(false);
         SincronizarBossAudio(false);
-        SincronizarAmbientes(false);
         //timeDome.enabled = false;
 
 
@@ -332,63 +307,6 @@ public class TimeTravel : MonoBehaviour
 
         if (bossFutureAudio != null)
             bossFutureAudio.SetTemporalActive(!noPassado);
-    }
-
-    private void SincronizarAmbientes(bool noPassado)
-    {
-        PararTodosAmbientes();
-
-        int cena = SceneManager.GetActiveScene().buildIndex;
-
-        switch (cena)
-        {
-            case 1:
-                TocarAmbientes(noPassado
-                    ? ambientePastCena1
-                    : ambienteFutureCena1);
-                break;
-
-            case 2:
-                TocarAmbientes(noPassado
-                    ? ambientePastCena2
-                    : ambienteFutureCena2);
-                break;
-        }
-    }
-
-    private void TocarAmbientes(string[] ambientes)
-    {
-        if (ambientes == null) return;
-
-        foreach (string ambiente in ambientes)
-        {
-            if (!string.IsNullOrWhiteSpace(ambiente))
-            {
-                GCamarada.AudioManager.I?.PlayClip(ambiente, true);
-            }
-        }
-    }
-
-    private void PararAmbientes(string[] ambientes)
-    {
-        if (ambientes == null) return;
-
-        foreach (string ambiente in ambientes)
-        {
-            if (!string.IsNullOrWhiteSpace(ambiente))
-            {
-                GCamarada.AudioManager.I?.StopClip(ambiente);
-            }
-        }
-    }
-
-    private void PararTodosAmbientes()
-    {
-        PararAmbientes(ambientePastCena1);
-        PararAmbientes(ambienteFutureCena1);
-
-        PararAmbientes(ambientePastCena2);
-        PararAmbientes(ambienteFutureCena2);
     }
 
     private void SetMainCameraToFuture()
@@ -482,7 +400,6 @@ public class TimeTravel : MonoBehaviour
         // Restaura tambem a linha temporal do minimapa.
         SincronizarMinimapa(false);
         SincronizarBossAudio(false);
-        SincronizarAmbientes(false);
 
         // Reseta o shader
         if (timeTravelMaterial != null)
