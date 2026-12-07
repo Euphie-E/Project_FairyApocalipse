@@ -2856,6 +2856,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MenuParallax
   offsetMultiplier: 0.4
   smoothTime: 0.3
+--- !u!1 &905109781 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5573843702503291108, guid: 919865054a568f74ebdd5e96209c7e3b, type: 3}
+  m_PrefabInstance: {fileID: 6852374542215760702}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1071421763
 GameObject:
   m_ObjectHideFlags: 0
@@ -3504,6 +3509,61 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MenuParallax
   offsetMultiplier: 0.6
   smoothTime: 0.3
+--- !u!1 &1382539630
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1382539632}
+  - component: {fileID: 1382539631}
+  m_Layer: 0
+  m_Name: DataManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1382539631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1382539630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b8f8a69e27b7874e905d237e0861e61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DataManager
+  gnomes: 0000000000000000000000000000
+  diario: 
+  meca: 
+  complete: 
+  floats: []
+  ENVIRONMENT: 1
+  scenes:
+  - 
+  - 
+  - 
+  - 
+--- !u!4 &1382539632
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1382539630}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 998.5043, y: 287.72055, z: -250.72498}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1463432983
 GameObject:
   m_ObjectHideFlags: 0
@@ -3757,6 +3817,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InitialMenuController
   transition: {fileID: 0}
+  blockLevel:
+  - {fileID: 905109781}
 --- !u!1 &1594562374
 GameObject:
   m_ObjectHideFlags: 0
@@ -11936,7 +11998,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3027848089742638756, guid: e92b60a749d224c44904a3f8d8614262, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5269982452777344587, guid: e92b60a749d224c44904a3f8d8614262, type: 3}
       propertyPath: m_LocalPosition.x
@@ -57631,3 +57693,4 @@ SceneRoots:
   - {fileID: 2914557129384610254}
   - {fileID: 1173461708990700083}
   - {fileID: 1913625641}
+  - {fileID: 1382539632}

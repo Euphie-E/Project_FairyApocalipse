@@ -63,7 +63,6 @@ public class TimeTravel : MonoBehaviour
     [SerializeField] private BossAudioController bossPastAudio;
     [SerializeField] private BossAudioController bossFutureAudio;
 
-
     public void SetTravelBlocked(bool blocked)
     {
         TravelBlocked = blocked;
@@ -116,17 +115,19 @@ public class TimeTravel : MonoBehaviour
         // O jogador inicia no futuro.
         SincronizarMinimapa(false);
         SincronizarBossAudio(false);
+        GCamarada.AudioManager.I?.UpdateMusicTimeline(false);
     }
 
     /* private void OnEnable()
     {
         playerMap.Enable();
     }
-
+    */
     private void OnDisable()
     {
-        playerMap.Disable();
-    } */
+        StopTravelSound();
+        // playerMap.Disable();
+    }
 
     private void Update()
     {
@@ -215,9 +216,7 @@ public class TimeTravel : MonoBehaviour
         isTravelling = true;
         travelDurationTimer = travelDuration;
 
-        GCamarada.AudioManager.I?.PlayClip("Ambiente", true);
-        GCamarada.AudioManager.I?.PlayClip("Ambiente1", true);
-        GCamarada.AudioManager.I?.StopClip("AmbienteFuturo");
+        GCamarada.AudioManager.I?.UpdateMusicTimeline(true);
 
         PlayTravelSound();
         Debug.Log("Viajei pro passado");
@@ -237,10 +236,7 @@ public class TimeTravel : MonoBehaviour
         if (DataManager.Instance != null)
             DataManager.Instance.AddData(DataManager.Data.TimeTravel, 1);
     }
-    private void OnDisable()
-    {
-        StopTravelSound();
-    }
+
     private void PlayTravelSound()
     {
         if (travelAudioSource == null) return;
@@ -277,9 +273,6 @@ public class TimeTravel : MonoBehaviour
         if (!force && !CheckTravel()) return;
         isTravelling = false;
         GCamarada.AudioManager.I?.UpdateMusicTimeline(false);
-        GCamarada.AudioManager.I?.StopClip("Ambiente");
-        GCamarada.AudioManager.I?.StopClip("Ambiente1");
-        GCamarada.AudioManager.I?.PlayClip("AmbienteFuturo", true);
         Debug.Log("Voltei pro futuro");
 
         // Física do futuro

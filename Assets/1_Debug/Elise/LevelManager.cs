@@ -9,7 +9,7 @@ public class LevelManager : MonoBehaviour
     static LevelManager Instance;
     private void Start()
     {
-        if(AudioManager.I != null) AudioManager.I.PlayFullMusic();
+        // if(AudioManager.I != null) AudioManager.I.PlayFullMusic();
     }
     public static LevelManager Get()
     {
