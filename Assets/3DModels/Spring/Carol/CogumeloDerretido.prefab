@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 1595431125875627514}
   - component: {fileID: 8037151655311184769}
   - component: {fileID: 3051574364240626074}
+  - component: {fileID: 4857404266909240344}
+  - component: {fileID: 3374606987615280002}
   m_Layer: 0
   m_Name: CogumeloDerretido
   m_TagString: Untagged
@@ -55,10 +57,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 1.2146297
-  m_Height: 2.9617784
+  m_Radius: 0.9300816
+  m_Height: 1.8800001
   m_Direction: 1
-  m_Center: {x: 0, y: 0.3887434, z: 0}
+  m_Center: {x: -0.1699183, y: 0.3887434, z: -0.119999886}
 --- !u!65 &1595431125875627514
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -78,8 +80,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1.0286419, z: 1}
-  m_Center: {x: 0, y: 1.9382459, z: 0}
+  m_Size: {x: 0.72785723, y: 1.0286419, z: 1}
+  m_Center: {x: 0.1360714, y: 1.9382459, z: 0}
 --- !u!65 &8037151655311184769
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -120,8 +122,54 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 3.4702854, y: 1.6073481, z: 2.676653}
-  m_Center: {x: 0, y: 2.770424, z: 0}
+  m_Size: {x: 3.1434698, y: 1.607348, z: 2.676653}
+  m_Center: {x: 0.16340786, y: 2.770424, z: 0}
+--- !u!136 &4857404266909240344
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7672763435178145924}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.6
+  m_Height: 1.63
+  m_Direction: 1
+  m_Center: {x: 0.13, y: 0.92, z: -0.12}
+--- !u!136 &3374606987615280002
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7672763435178145924}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.3905721
+  m_Height: 1.2668643
+  m_Direction: 2
+  m_Center: {x: 0.69000006, y: 0.22618634, z: -0.13343203}
 --- !u!1001 &6205767905540049289
 PrefabInstance:
   m_ObjectHideFlags: 0
