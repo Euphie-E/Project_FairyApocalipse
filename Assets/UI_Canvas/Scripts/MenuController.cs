@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 public class MenuController : MonoBehaviour
 {
@@ -15,7 +16,7 @@ public class MenuController : MonoBehaviour
 
     public ArchiveEntries archiveEntries, mechanicEntries;
     public int indexArchive, indexMechanic;
-
+    public GameObject backbutton;
     void Start()
     {
         pausePanel.SetActive(false);
@@ -77,6 +78,15 @@ public class MenuController : MonoBehaviour
     
     void Pause(InputAction.CallbackContext ctx)
     {
+        if (pausePanel.activeSelf)
+        {
+            UnPauseEffect();
+        }
+        else
+        {
+            FindAnyObjectByType<EventSystem>().SetSelectedGameObject(backbutton);
+            PauseEffect();
+        }
         return;
     }
 
