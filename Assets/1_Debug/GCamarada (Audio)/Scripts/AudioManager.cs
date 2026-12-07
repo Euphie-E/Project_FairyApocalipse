@@ -93,6 +93,11 @@ namespace GCamarada
 
             switch (cena)
             {
+                case 0:
+
+                    PlayFullMusic("fase0");
+
+                    break;
                 case 1:
 
                     PlayFullMusic("fase1");
