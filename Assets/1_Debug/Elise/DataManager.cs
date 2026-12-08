@@ -262,18 +262,19 @@ public class DataManager : MonoBehaviour
 
     public void LoadGame()
     {
-        if (!File.Exists(savePath))
+        if (File.Exists(savePath))
+        {
+            string json = File.ReadAllText(savePath);
+            playerDataGroup = JsonUtility.FromJson<PlayerDataGroup>(json);;
+        }
+        else
         {
             playerDataGroup =  new PlayerDataGroup(5); 
-            return;
         }
 
         // 2. Read the raw text from the file
-        string json = File.ReadAllText(savePath);
 
         // 3. Convert the JSON string back into your C# object type
-        PlayerDataGroup data = JsonUtility.FromJson<PlayerDataGroup>(json);
-        playerDataGroup = data;
         if(playerDataGroup.group == null || playerDataGroup.group.Length == 0) playerDataGroup = new PlayerDataGroup(5);
         meca = playerDataGroup.Meca;
         if(meca==null || meca.Length == 0) meca = new bool[10]; 
